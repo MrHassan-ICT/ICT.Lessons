@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Hassan ICT · Interactive Lessons</title>
+<meta name="description" content="Interactive ICT lessons for Grades 4 to 9 by Mr. Hassan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16213a; --muted:#5b6785; --bg:#f6f7fb; --card:#ffffff; --line:#e4e8f2;
+  --hero1:#1d3a8a; --hero2:#3a63d8; --sun:#ffd23f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(22,33,58,.96);backdrop-filter:blur(6px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.2rem}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:1rem}
+.top nav{display:flex;gap:6px}
+.top nav a{color:#cfd7ee;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{width:420px;height:420px;right:-120px;top:-160px}
+.hero::after{width:260px;height:260px;right:220px;bottom:-170px}
+.hero .wrap{position:relative;padding-top:64px;padding-bottom:84px}
+.pill{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:.8rem;padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(2.3rem,5.5vw,3.8rem);line-height:1.05;max-width:720px}
+.hero h1 span{color:var(--sun)}
+.hero p{margin-top:16px;font-size:1.12rem;max-width:600px;color:#e3e9ff}
+.stats{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 20px;min-width:120px}
+.stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.7rem;line-height:1}
+.stat small{color:#d5ddfa;font-weight:600}
+
+/* Controls */
+.controls{margin-top:-30px;position:relative;z-index:2}
+.panel{background:var(--card);border-radius:20px;box-shadow:0 12px 30px rgba(22,33,58,.12);padding:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:0 14px}
+.search:focus-within{border-color:var(--hero2)}
+.search input{border:0;background:transparent;outline:0;font:inherit;font-size:1rem;padding:12px 0;width:100%;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.chip:hover{border-color:var(--hero2);color:var(--hero2)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Cards */
+.section-title{font-family:"Baloo 2",sans-serif;font-size:1.7rem;margin:44px 0 6px}
+.section-sub{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;padding-bottom:60px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(22,33,58,.14)}
+.cover{height:150px;position:relative;display:flex;align-items:flex-end;padding:18px;color:#fff;background:var(--c1)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.28),transparent 55%)}
+.icon{position:absolute;right:18px;top:16px;font-size:3.4rem;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.grade{position:relative;z-index:1;background:rgba(255,255,255,.95);color:var(--c1);font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px}
+.body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.body h3{font-family:"Baloo 2",sans-serif;font-size:1.4rem;line-height:1.15}
+.body .unit{color:var(--c1);font-weight:800;font-size:.85rem;margin-top:2px}
+.body p{color:var(--muted);margin:10px 0 14px;font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{background:var(--soft);color:var(--c1);font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:8px}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--c1);color:#fff;font-weight:800;padding:12px;border-radius:14px;transition:filter .2s}
+.card:hover .go{filter:brightness(1.1)}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0 70px;font-weight:700}
+
+/* Footer */
+footer{background:var(--ink);color:#aab4cf;text-align:center;padding:28px 20px;font-size:.92rem}
+footer b{color:#fff}
+
+@media (max-width:640px){
+  .top nav{display:none}
+  .hero .wrap{padding-top:44px;padding-bottom:70px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo">ICT</span> Mr. Hassan ICT</a>
+    <nav>
+      <a href="#lessons">Lessons</a>
+      <a href="#lessons" data-jump="all">All grades</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">Interactive ICT Lessons</span>
+    <h1>Learn, build and <span>play</span> with technology</h1>
+    <p>Pick your grade, open your lesson and learn step by step with activities, thinking keys and a quick assessment at the end.</p>
+    <div class="stats">
+      <div class="stat"><b id="countLessons">6</b><small>Lessons</small></div>
+      <div class="stat"><b>4 – 9</b><small>Grades</small></div>
+      <div class="stat"><b>100%</b><small>Interactive</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap controls">
+  <div class="panel">
+    <label class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="Search lessons: Python, Scratch, robots..." aria-label="Search lessons">
+    </label>
+    <div class="chips" id="chips">
+      <button class="chip on" data-g="all">All</button>
+      <button class="chip" data-g="4">Grade 4</button>
+      <button class="chip" data-g="5">Grade 5</button>
+      <button class="chip" data-g="6">Grade 6</button>
+      <button class="chip" data-g="7">Grade 7</button>
+      <button class="chip" data-g="8">Grade 8</button>
+      <button class="chip" data-g="9">Grade 9</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="lessons">
+  <h2 class="section-title">Choose your lesson</h2>
+  <p class="section-sub">Click a card to start. Each lesson opens as an interactive page.</p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No lessons match your search. Try another word.</div>
+</main>
+
+<footer>
+  <b>Mr. Hassan ICT</b> · Interactive lessons for Grades 4 – 9
+</footer>
+
+<script>
+const lessons = [
+  {g:4, file:"Grade4-Learning more with Scratch_ Unit 3.html", icon:"🐱", c1:"#f07b1a", soft:"#fff1e4",
+   title:"Learning more with Scratch", unit:"Unit 3",
+   desc:"Make your sprites think! Teach them to make choices, count points and draw beautiful patterns.",
+   tags:["Conditions","Variables","Nested loops","Star game"]},
+  {g:5, file:"Grade 5 video production.html", icon:"🎬", c1:"#d6336c", soft:"#fde8ef",
+   title:"Lights, Camera, Story!", unit:"Video production",
+   desc:"Plan, film and edit like real producers, and tell a story with moving pictures and sound.",
+   tags:["Story","Characters","Storyboard","Script","Camera"]},
+  {g:6, file:"Grade6-Python-Unit 2.html", icon:"🐍", c1:"#2f6fd6", soft:"#e6efff",
+   title:"Python everywhere", unit:"Unit 2",
+   desc:"See how doctors, bankers, game makers and teachers use Python, then write programs of your own.",
+   tags:["Health","Finance","Gaming","Education"]},
+  {g:7, file:"Grade7-JavaScript.html", icon:"⚡", c1:"#c99a00", soft:"#fff6d6",
+   title:"JavaScript brings the page to life", unit:"Lessons 1.4 & 1.5",
+   desc:"HTML builds it, CSS dresses it and JavaScript makes it react. Complete challenges and earn XP.",
+   tags:["Variables","if / else","Loops","Functions"]},
+  {g:8, file:"Grade8-Chapter3-Ethical technology and digital citizenship.html", icon:"🛡️", c1:"#0f9d76", soft:"#e2f7f0",
+   title:"Ethical technology & digital citizenship", unit:"Chapter 3",
+   desc:"Use technology responsibly: stay safe online, respect others and make ethical digital choices.",
+   tags:["Online safety","Ethics","Digital footprint"]},
+  {g:9, file:"Grade9-Introduction to robotics_ Unit 2.html", icon:"🤖", c1:"#6a4bd8", soft:"#efeafe",
+   title:"Introduction to robotics", unit:"Unit 2",
+   desc:"Discover how robots sense, think and act, and explore the parts that bring a robot to life.",
+   tags:["Sensors","Motors","Programming robots"]}
+];
+
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+document.getElementById('countLessons').textContent = lessons.length;
+
+grid.innerHTML = lessons.map(l => `
+  <a class="card" href="${encodeURI(l.file)}" data-g="${l.g}"
+     data-text="${(l.title+' '+l.unit+' '+l.desc+' '+l.tags.join(' ')+' grade '+l.g).toLowerCase()}"
+     style="--c1:${l.c1};--soft:${l.soft}">
+    <div class="cover">
+      <span class="icon" aria-hidden="true">${l.icon}</span>
+      <span class="grade">Grade ${l.g}</span>
+    </div>
+    <div class="body">
+      <h3>${l.title}</h3>
+      <div class="unit">${l.unit}</div>
+      <p>${l.desc}</p>
+      <div class="tags">${l.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      <span class="go">Start lesson →</span>
+    </div>
+  </a>`).join('');
+
+let grade = 'all';
+const q = document.getElementById('q');
+function filter(){
+  const term = q.value.trim().toLowerCase();
+  let shown = 0;
+  grid.querySelectorAll('.card').forEach(c => {
+    const ok = (grade==='all' || c.dataset.g===grade) && (!term || c.dataset.text.includes(term));
+    c.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  empty.style.display = shown ? 'none' : 'block';
+}
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); grade = b.dataset.g; filter();
+});
+q.addEventListener('input', filter);
+</script>
+</body>
+</html>
