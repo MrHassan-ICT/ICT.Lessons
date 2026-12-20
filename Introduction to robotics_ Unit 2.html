@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to robotics: Unit 2</title>
+<meta name="claude:search" content="An interactive Grade 8 ICT lesson on robotics: robot components (sensors, actuators, control system, power, end-effector, chassis), types of robots, programming robots with Python-style code, sensors, challenges and future trends. Students explore a clickable robot diagram, program a robot on a grid, test touch, light and sound sensors in a lab, use thinking keys and finish with a scored assessment. It looks like a steel-grey robotics control panel with red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#16191c);--ink:light-dark(#111416,#eef1f3);--soft:light-dark(#545d64,#a8b2b9);--card:light-dark(#fff,#1f2327);--panel:light-dark(#d5dbe0,#23292e);--line:light-dark(#c7cfd5,#343c43);--red:#e8251a;--red2:light-dark(#c81d13,#ff6a5f);--good:light-dark(#1f8a4c,#5fd68f);--bad:light-dark(#c1121f,#ff7b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .45em}h2{font-size:clamp(28px,4.3vw,42px)}h3{font-size:21px}
+section{padding:56px 16px}.wrap{max-width:1140px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:800}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+textarea,input,select{font:16px Inter,sans-serif;width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:6px;padding:3px 10px;background:var(--red);color:#fff}
+.key{border-left:6px solid var(--red);background:color-mix(in srgb,var(--red) 6%,var(--card));border-radius:12px;padding:16px 18px;margin:22px 0}.key b.k{font-family:"Inter Tight";color:var(--red2);font-size:18px}
+.fb{font-weight:800;min-height:1.5em;margin-top:8px}.ok{color:var(--good)}.no{color:var(--bad)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.sr{position:absolute;left:-9999px}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.r>span{flex:1 1 260px;font-weight:700}.r select{width:auto;flex:0 1 280px}
+pre,code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#111416;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:8px 12px;border-radius:6px}nav a:hover{background:var(--red)}
+#stars{margin-left:auto;flex:none;background:var(--red);color:#fff;border-radius:6px;padding:8px 14px;font-weight:800;font-size:14px}
+</style>
+<nav aria-label="Lesson sections"><a href="#start">Start</a><a href="#parts">2.1 Components</a><a href="#types">2.1 Types</a><a href="#code">2.2 Programming</a><a href="#sim">Robot grid</a><a href="#sensors">Sensor lab</a><a href="#future">Future</a><a href="#keys">Thinking keys</a><a href="#quiz">Assessment</a><span id="stars">Stars: 0</span></nav>
+
+<style>
+#start{background:var(--panel);padding-top:40px}
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.hero h1{font-size:clamp(40px,7vw,60px)}
+.ls{display:grid;gap:8px;margin-top:16px}
+.ls a{display:block;background:var(--card);color:var(--ink);text-decoration:none;border-radius:10px;padding:10px 14px;border-left:6px solid var(--red)}
+</style>
+<section id="start">
+<div class="wrap hero">
+<div>
+<span class="tag">Grade 8 ICT · Unit 2</span>
+<h1>Introduction to robotics</h1>
+<p style="font-size:18px">Robotics is about building machines that can work on their own or with little human help. It mixes <b>computer science</b>, <b>engineering</b> and <b>artificial intelligence</b>.</p>
+<div class="ls"><a href="#parts"><b>Lesson 2.1</b> · Robotics and its components</a><a href="#code"><b>Lesson 2.2</b> · Project on robotic programming</a></div>
+</div>
+<div class="player" data-clip="intro"></div>
+</div>
+</section>
+
+<style>
+.player{background:#0e1012;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#fff}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity .6s}.frame.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:600 clamp(14px,2.1vw,18px)/1.35 "Inter Tight",sans-serif;text-align:center}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;border-radius:6px;padding:2px 10px;font:700 13px "Inter Tight"}
+.ctrl{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1c2024}
+.ctrl button{background:#fff;color:#111;border:0;min-width:44px;padding:6px 12px}
+.bar{flex:1;height:6px;background:#3a4148;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red)}
+.ctrl small{font-size:13px;color:#bbc;flex:none}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes drive{0%,100%{transform:translateX(-140px)}50%{transform:translateX(140px)}}
+@keyframes arm{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(20deg)}}
+@keyframes beam{0%,100%{opacity:.2}50%{opacity:.9}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hover{50%{transform:translateY(-14px)}}
+@keyframes swarm{0%{transform:translate(0,0)}50%{transform:translate(var(--x),var(--y))}100%{transform:translate(0,0)}}
+.on .p1,.on .p2,.on .p3,.on .p4{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out both}
+.on .p2{animation-delay:.9s}.on .p3{animation-delay:1.8s}.on .p4{animation-delay:2.7s}
+.on .dv{animation:drive 4s ease-in-out infinite}
+.on .am{transform-box:fill-box;transform-origin:0 50%;animation:arm 2.2s ease-in-out infinite}
+.on .bm{animation:beam 1s ease-in-out infinite}
+.on .sp{transform-box:fill-box;transform-origin:center;animation:spin .25s linear infinite}
+.on .hv{animation:hover 1.6s ease-in-out infinite}
+.on .sw{animation:swarm 3s ease-in-out infinite}
+</style>
+
+<style>#warm{background:#111416;color:#fff}#warm .key{background:#1f2327;color:#fff}#warm textarea{background:#16191c;color:#fff;border-color:#343c43}#warm .key b.k{color:#ff6a5f}</style>
+<section id="warm">
+<div class="wrap">
+<span class="tag">Warm-up</span>
+<h2>Is your washing machine a robot?</h2>
+<div class="grid">
+<div class="key"><b class="k">Question Key</b><p>Ask a deep question about robots that cannot be answered with yes or no. Example: <i>What makes a machine a robot and not just a tool?</i></p><textarea id="w1" rows="3"></textarea></div>
+<div class="key"><b class="k">In Common Key</b><p>What do a human and a robot have in common? List as many things as you can.</p><textarea id="w2" rows="3"></textarea></div>
+</div>
+</div>
+</section>
+
+<style>
+.kw{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:16px 0}
+.flip{perspective:800px;background:none;border:0;padding:0;min-height:130px}
+.flip .in{position:relative;min-height:130px;transition:transform .5s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .ba{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flip .fa{background:#111416;color:#fff;font:700 18px "Inter Tight";border-bottom:5px solid var(--red)}
+.flip .ba{background:var(--card);border:2px solid var(--red);transform:rotateY(180deg);font-weight:600;font-size:14px;line-height:1.35}
+.bot{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+#botSvg{width:100%;height:auto;background:var(--panel);border-radius:16px}
+#botSvg .hot{cursor:pointer}
+#botSvg .hot:hover>*,#botSvg .hot.sel>*{stroke:#e8251a;stroke-width:5}
+.pinfo{min-height:220px}
+.pinfo .ex{background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:10px}
+.plist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.plist button{font-size:14px;min-height:38px;padding:4px 10px}
+.plist button.seen{background:#111416;color:#fff}
+.dev{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dev button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.dgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.dgrid div{background:var(--panel);border-radius:10px;padding:12px}
+.dgrid b{display:block;font-family:"Inter Tight";color:var(--red2)}
+</style>
+<section id="parts">
+<div class="wrap">
+<span class="tag">Lesson 2.1 · Components of a robot</span>
+<h2>Inside a robot: sense, think, act</h2>
+<div class="two">
+<div class="player" data-clip="sta"></div>
+<div><h3 style="margin-top:0">Key words: tap to flip</h3><div class="kw" data-kw="k21" style="margin-top:0"></div></div>
+</div>
+<h3 style="margin-top:26px">Explore the robot: tap each part</h3>
+<div class="bot">
+<svg id="botSvg" viewBox="0 0 420 380" role="group" aria-label="Robot diagram with clickable parts">
+<g class="hot" data-p="6" tabindex="0" role="button" aria-label="Communication interface"><line x1="210" y1="30" x2="210" y2="62" stroke="#111" stroke-width="4"/><circle cx="210" cy="26" r="10" fill="#e8251a" stroke="#111" stroke-width="3"/></g>
+<g class="hot" data-p="0" tabindex="0" role="button" aria-label="Sensors"><rect x="150" y="62" width="120" height="70" rx="16" fill="#eef1f3" stroke="#111" stroke-width="3"/><circle cx="185" cy="97" r="14" fill="#111" stroke="#111" stroke-width="3"/><circle cx="235" cy="97" r="14" fill="#111" stroke="#111" stroke-width="3"/><circle cx="185" cy="97" r="5" fill="#4fd1ff"/><circle cx="235" cy="97" r="5" fill="#4fd1ff"/></g>
+<g class="hot" data-p="5" tabindex="0" role="button" aria-label="Chassis and frame"><rect x="130" y="145" width="160" height="130" rx="14" fill="#9aa6af" stroke="#111" stroke-width="3"/></g>
+<g class="hot" data-p="2" tabindex="0" role="button" aria-label="Control system"><rect x="175" y="160" width="70" height="46" rx="6" fill="#111" stroke="#111" stroke-width="3"/><path d="M185 172 H235 M185 183 H225 M185 194 H230" stroke="#5fd68f" stroke-width="3"/></g>
+<g class="hot" data-p="3" tabindex="0" role="button" aria-label="Power supply"><rect x="180" y="220" width="60" height="38" rx="5" fill="#f4c430" stroke="#111" stroke-width="3"/><rect x="240" y="230" width="7" height="18" fill="#111"/><path d="M205 228 L198 241 H212 L205 252" stroke="#111" stroke-width="3" fill="none"/></g>
+<g class="hot" data-p="1" tabindex="0" role="button" aria-label="Actuators"><rect x="290" y="160" width="80" height="22" rx="10" fill="#c7cfd5" stroke="#111" stroke-width="3"/><circle cx="295" cy="171" r="12" fill="#e8251a" stroke="#111" stroke-width="3"/><circle cx="150" cy="300" r="26" fill="#333" stroke="#111" stroke-width="3"/><circle cx="270" cy="300" r="26" fill="#333" stroke="#111" stroke-width="3"/></g>
+<g class="hot" data-p="4" tabindex="0" role="button" aria-label="End-effector"><path d="M370 160 L398 146 M370 182 L398 196" stroke="#111" stroke-width="8" stroke-linecap="round"/><circle cx="372" cy="171" r="8" fill="#eef1f3" stroke="#111" stroke-width="3"/></g>
+<g class="hot" data-p="7" tabindex="0" role="button" aria-label="Software"><rect x="18" y="150" width="92" height="70" rx="8" fill="#fff" stroke="#111" stroke-width="3"/><text x="64" y="180" text-anchor="middle" font-family="JetBrains Mono" font-size="13">if see:</text><text x="64" y="200" text-anchor="middle" font-family="JetBrains Mono" font-size="13">stop()</text><path d="M110 185 H130" stroke="#111" stroke-width="3" stroke-dasharray="5 4"/></g>
+<text x="210" y="365" text-anchor="middle" font-family="Inter" font-size="14" fill="currentColor">Tap a part · red outline = selected</text>
+</svg>
+<div class="card pinfo" id="pinfo" aria-live="polite"><h3>Tap a part of the robot</h3><p>There are 8 parts to discover. Each one has a job, just like parts of your body.</p></div>
+</div>
+<div class="plist" id="plist"></div>
+
+<div class="card" style="margin-top:24px">
+<h3>Human vs robot</h3>
+<p>Match each part of the human body to the robot part that does the same job.</p>
+<div id="hvr"></div><button id="hvrChk">Check</button><div class="fb" id="hvrFb" aria-live="polite"></div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>Activity: robots around us</h3>
+<p>Choose a device and see its sensors, actuators, power and control system.</p>
+<div class="dev" id="dev"></div>
+<div class="dgrid" id="devOut" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+#types{background:var(--panel)}
+.tgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tgrid div{background:var(--card);border-radius:12px;padding:14px;border-top:5px solid var(--red)}
+.tgrid b{font-family:"Inter Tight";font-size:18px;display:block}
+table.d{border-collapse:collapse;width:100%;font-size:15px}table.d th,table.d td{border:1px solid var(--line);padding:8px;text-align:start}table.d th{background:#111416;color:#fff}
+</style>
+<section id="types">
+<div class="wrap">
+<span class="tag">Lesson 2.1 · Types of robots</span>
+<h2>Five types of robots</h2>
+<div class="two">
+<div class="player" data-clip="types"></div>
+<div class="tgrid">
+<div><b>Industrial</b>Assembling, welding and painting in factories.</div>
+<div><b>Service</b>Help humans with repetitive or hazardous jobs.</div>
+<div><b>Medical</b>Surgery, diagnosis and patient care with high precision.</div>
+<div><b>Autonomous vehicles</b>Self-driving cars using robotics and AI for road safety.</div>
+<div><b>Agricultural</b>Planting, harvesting and monitoring crops.</div>
+</div>
+</div>
+<div class="scroll card" style="margin-top:20px;padding:10px"><table class="d"><thead><tr><th>Type</th><th>Main job</th><th>Example</th></tr></thead><tbody>
+<tr><td>Industrial</td><td>Manufacturing tasks</td><td>Car assembly line arm</td></tr><tr><td>Service</td><td>Assist people</td><td>Hotel delivery robot</td></tr><tr><td>Medical</td><td>Surgery and care</td><td>Surgical robot</td></tr><tr><td>Autonomous vehicle</td><td>Drive safely without a driver</td><td>Self-driving car</td></tr><tr><td>Agricultural</td><td>Farming tasks</td><td>Crop-monitoring drone</td></tr></tbody></table></div>
+<p><b>Fun fact:</b> farm robots can herd livestock on their own, making large farms safer and more efficient for farmers and animals.</p>
+<div class="card"><h3>Activity: classify the robot</h3><div id="cls"></div><button id="clsChk">Check</button><div class="fb" id="clsFb" aria-live="polite"></div></div>
+</div>
+</section>
+
+<style>
+#code{background:var(--bg)}
+.codebox{background:#0e1012;color:#e6edf3;border-radius:14px;overflow:hidden}
+.codebox .hd{background:#1c2024;padding:6px 12px;font:700 13px "JetBrains Mono";color:#ff6a5f}
+.codebox pre{margin:0;padding:14px 16px;font-size:14.5px;line-height:1.6;overflow-x:auto}
+.kwd{color:#ff7ab2}.str{color:#ffd479}.com{color:#8b98a9}.num{color:#9ad0ff}.fn{color:#7ee0d0}
+.langs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.langs div{background:var(--panel);border-radius:12px;padding:14px}.langs b{font-family:"Inter Tight";font-size:18px;display:block}
+</style>
+<section id="code">
+<div class="wrap">
+<span class="tag">Lesson 2.2 · Programming robots</span>
+<h2>Programming a robot is like guiding a friend</h2>
+<p>You give clear steps in a language it understands. Instead of "Pick up that cup", we write <code>robot.pickUp(cup)</code>.</p>
+<div class="two">
+<div class="player" data-clip="code"></div>
+<div><h3 style="margin-top:0">Key words: tap to flip</h3><div class="kw" data-kw="k22" style="margin-top:0"></div></div>
+</div>
+<div class="langs" style="margin-top:20px">
+<div><b>Python</b>Easy, with many tools. Good for object recognition.</div>
+<div><b>JavaScript</b>Good for large projects and managing data.</div>
+<div><b>C++</b>Fast and precise. Used for direct robot control.</div>
+</div>
+<div class="two" style="margin-top:22px">
+<div class="codebox"><div class="hd">basics.py</div><pre><span class="com"># Give instructions</span>
+robot.<span class="fn">go_to</span>(<span class="str">"kitchen"</span>)
+robot.<span class="fn">grab</span>(<span class="str">"red ball"</span>)
+
+<span class="com"># Variables store information</span>
+size = <span class="str">"big"</span>
+color = <span class="str">"blue"</span>
+
+<span class="com"># Control structures make decisions</span>
+<span class="kwd">if</span> color == <span class="str">"red"</span>:
+    robot.<span class="fn">stop</span>()
+<span class="kwd">else</span>:
+    robot.<span class="fn">moveForward</span>()</pre></div>
+<div class="codebox"><div class="hd">sense_move_test.py</div><pre><span class="com"># Sensing and responding</span>
+<span class="kwd">if</span> robot.camera.<span class="fn">seesObstacle</span>():
+    robot.<span class="fn">stop</span>()
+
+<span class="com"># Making things move</span>
+robot.<span class="fn">moveArmUp</span>()
+robot.<span class="fn">driveForward</span>()
+
+<span class="com"># Testing and fixing</span>
+<span class="kwd">if</span> robot.<span class="fn">canGrab</span>(cup):
+    robot.<span class="fn">grab</span>(cup)</pre></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Read the code</h3><p>In <b>basics.py</b>, <code>color = "blue"</code>. What will the robot do?</p>
+<div class="r" id="rc"><button data-a="0">robot.stop()</button><button data-a="1">robot.moveForward()</button><button data-a="2">Nothing</button></div><div class="fb" id="rcFb" aria-live="polite"></div></div>
+</div>
+</section>
+
+<style>
+#sim{background:#111416;color:#fff}
+#sim .card{background:#1f2327;border-color:#343c43;color:#fff}
+.gridw{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:#343c43;padding:3px;border-radius:12px;position:relative;aspect-ratio:7/5}
+.cell{background:#eef1f3;border-radius:4px;position:relative;display:grid;place-items:center;font:700 11px Inter;color:#545d64}
+.cell.ob{background:#9aa6af}
+.cell.desk{background:#f4c430;color:#111}
+.cell.door{background:#5fd68f;color:#111}
+#rbt{position:absolute;z-index:2;width:calc((100% - 24px)/7);height:calc((100% - 18px)/5);transition:left .45s,top .45s,transform .45s;pointer-events:none}
+#rbt svg{position:absolute;inset:10%;width:80%;height:80%}
+.cmds{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.cmds button{font:700 13px "JetBrains Mono";min-height:40px;padding:4px 10px;background:#1f2327;color:#fff;border-color:#545d64}
+#prog{font:15px/1.6 "JetBrains Mono",monospace;background:#0e1012;color:#e6edf3;border-color:#343c43;min-height:220px}
+.run{display:flex;flex-wrap:wrap;gap:8px}
+.run .go{background:var(--red);color:#fff;border-color:var(--red)}
+#simLog{font:14px/1.5 "JetBrains Mono",monospace;background:#0e1012;border-radius:10px;padding:10px;min-height:80px;white-space:pre-wrap;color:#5fd68f;margin-top:10px;max-height:200px;overflow:auto}
+</style>
+<section id="sim">
+<div class="wrap">
+<span class="tag">Unplugged activity, now plugged in</span>
+<h2>Program the robot: from the door to the desk</h2>
+<p>The robot follows <b>only exact commands</b>. Move it from the green door to the yellow desk, then <code>pickUp(book)</code>. Grey squares are chairs. Add one <code>if</code> statement if you can!</p>
+<div class="two">
+<div>
+<div class="gridw" id="gridw"><div id="rbt"><svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="24" rx="6" fill="#e8251a" stroke="#111" stroke-width="2"/><circle cx="15" cy="18" r="3" fill="#fff"/><circle cx="25" cy="18" r="3" fill="#fff"/><path d="M20 2 L28 9 H12Z" fill="#111"/></svg></div></div>
+<p style="font-size:14px;color:#a8b2b9;margin-top:8px">The black triangle shows which way the robot faces. It starts facing right (east).</p>
+</div>
+<div>
+<div class="cmds" id="cmds"></div>
+<label for="prog" class="sr">Robot program</label><textarea id="prog" rows="9" spellcheck="false"></textarea>
+<div class="run"><button class="go" id="runP">Run ▶</button><button id="clrP">Clear</button><button id="solP">Show a sample solution</button></div>
+<div id="simLog" aria-live="polite">Commands: moveForward(n) · turnLeft() · turnRight() · pickUp(book) · if pathBlocked(): turnRight()</div>
+</div>
+</div>
+<div class="key" style="background:#1f2327"><b class="k" style="color:#ff6a5f">Reflection Key: debug</b><p>Which command did not work the first time? How did you fix it? What did the robot teach you about giving exact instructions?</p><textarea id="k-debug" rows="3" style="background:#16191c;color:#fff;border-color:#343c43"></textarea></div>
+</div>
+</section>
+
+<style>
+#sensors{background:var(--panel)}
+.lab{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.sens{background:var(--card);border-radius:16px;padding:16px;border:2px solid var(--line)}
+.sens svg{width:100%;height:auto;background:#eef1f3;border-radius:10px}
+.sens pre{background:#0e1012;color:#e6edf3;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:10px 0 0;overflow-x:auto}
+.sens pre .hi{background:rgba(232,37,26,.45);border-radius:3px}
+input[type=range]{padding:0;border:0;accent-color:var(--red);min-height:32px}
+.steps6{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:16px 0}
+.steps6 div{background:#111416;color:#fff;border-radius:10px;padding:12px}.steps6 b{display:block;color:#ff6a5f;font-family:"Inter Tight";font-size:17px}
+.order{list-style:none;padding:0}
+.order li{display:flex;align-items:center;gap:6px;margin:5px 0;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 6px}
+.order li span{flex:1;font-weight:700}.order button{min-height:40px;min-width:44px;padding:4px}
+</style>
+<section id="sensors">
+<div class="wrap">
+<span class="tag">Lesson 2.2 · Sensors</span>
+<h2>Sensor lab: read, compare, act</h2>
+<p>Every sensor program does three things: <b>read</b> the sensor value, <b>compare</b> it with a threshold, then <b>choose</b> an action. Change the values and watch the highlighted line.</p>
+<div class="lab">
+<div class="sens"><h3>Light sensor</h3><svg id="sL" viewBox="0 0 300 120"></svg><label for="iL"><b>Brightness: <span id="vL">70</span></b></label><input type="range" id="iL" min="0" max="100" value="70"><pre id="cL"></pre></div>
+<div class="sens"><h3>Sound sensor</h3><svg id="sS" viewBox="0 0 300 120"></svg><label for="iS"><b>Loudness: <span id="vS">10</span></b></label><input type="range" id="iS" min="0" max="100" value="10"><pre id="cS"></pre></div>
+<div class="sens"><h3>Touch sensor</h3><svg id="sT" viewBox="0 0 300 120"></svg><button id="iT" aria-pressed="false" style="width:100%">Touch the bumper</button><pre id="cT"></pre></div>
+</div>
+<h3 style="margin-top:28px">Connecting and using sensors in 6 steps</h3>
+<div class="steps6">
+<div><b>1 Identify</b>Touch, light or sound sensor</div><div><b>2 Connect</b>Plug into the correct port</div><div><b>3 Power</b>Most sensors get power from the robot</div><div><b>4 Code</b>Write the program in Python or Scratch</div><div><b>5 Test</b>Try it in a safe, clear space</div><div><b>6 Adjust</b>Fix code and experiment</div>
+</div>
+<div class="card"><h3>Put the steps in order</h3><ol class="order" id="ord"></ol><button id="ordChk">Check order</button><div class="fb" id="ordFb" aria-live="polite"></div></div>
+</div>
+</section>
+
+<style>
+#future{background:var(--bg)}
+.cs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cs div{border-radius:14px;padding:16px}.cs b{font-family:"Inter Tight";font-size:19px;display:block;margin-bottom:6px}
+.cs ul{margin:0;padding-left:18px}
+.fut{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
+.fut div{background:#111416;color:#fff;border-radius:12px;padding:14px}.fut b{color:#ff6a5f;font-family:"Inter Tight";display:block}
+</style>
+<section id="future">
+<div class="wrap">
+<span class="tag">Lesson 2.2 · Challenges and the future</span>
+<h2>Where robotics is going next</h2>
+<div class="two">
+<div class="player" data-clip="future"></div>
+<div class="cs" style="grid-template-columns:1fr">
+<div style="background:#ffe1de;color:#111"><b>Challenges</b><ul><li>Sensory precision</li><li>Human-robot interaction</li><li>Autonomy in changing places</li><li>Ethical and legal questions: privacy, security</li></ul></div>
+<div style="background:#d4f3e1;color:#111"><b>Successes</b><ul><li>Industrial automation</li><li>Medical advances: surgery, telepresence</li><li>Space exploration: Mars rovers</li><li>Self-driving cars and drones</li></ul></div>
+</div>
+</div>
+<div class="fut">
+<div><b>Advanced AI</b>Robots that understand complex human instructions.</div>
+<div><b>Biomimicry and soft robotics</b>Human-like movement: prosthetics and exoskeletons.</div>
+<div><b>Swarm robotics</b>Many robots for search and rescue or exploration.</div>
+<div><b>Human augmentation</b>Enhancing physical abilities; brain-machine interfaces.</div>
+<div><b>Everyday assistants</b>Help with chores and support people with special needs.</div>
+</div>
+<p style="margin-top:16px"><b>Fun fact:</b> RoboCup is an international robotics competition. Its goal is a team of robots that can beat the FIFA World Cup-winning human team.</p>
+<div class="card"><h3>Challenge or success?</h3><div id="cvs"></div><button id="cvsChk">Check</button><div class="fb" id="cvsFb" aria-live="polite"></div></div>
+</div>
+</section>
+
+<style>
+.kg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.kc{border-radius:16px;padding:18px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.kc h3{margin:0;font-size:20px}.kc .t{font-size:13px;font-weight:800;border-radius:6px;padding:2px 10px;align-self:flex-start}
+.crit{background:#111416;color:#fff}.crea{background:#ffe1de;color:#8a1209}
+.dec{width:100%;border-collapse:collapse;font-size:15px}.dec th,.dec td{border:1px solid var(--line);padding:4px;text-align:center}.dec td:first-child{text-align:start}.dec select{padding:4px;min-height:36px}
+</style>
+<section id="keys" style="background:var(--panel)">
+<div class="wrap">
+<span class="tag">Thinking keys station</span>
+<h2>Unlock your thinking about robots</h2>
+<div class="kg" id="kg"></div>
+<div class="kc" style="margin-top:16px"><span class="t crit">Critical · Decision Key</span><h3>Which robot should our school build first?</h3><p>Score each idea from 1 to 5. The highest total wins.</p>
+<div class="scroll"><table class="dec" id="dec"><thead><tr><th>Robot idea</th><th>Useful</th><th>Easy to build</th><th>Safe</th><th>Total</th></tr></thead><tbody></tbody></table></div><div class="fb" id="decFb"></div></div>
+</div>
+</section>
+
+<style>
+#quiz{background:#111416;color:#fff}#quiz .card{background:#1f2327;border-color:#343c43;color:#fff}
+#quiz select,#quiz textarea{background:#fff;color:#111}
+.q{margin-bottom:20px}.qt{font-weight:800;margin-bottom:8px}
+#quiz pre{background:#000;color:#e6edf3;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 8px;overflow-x:auto}
+.opts{display:grid;gap:8px}.opts button{text-align:start;background:#fff;color:#111;border-color:#fff}
+.opts button.right{background:#5fd68f;border-color:#5fd68f}.opts button.wrong{background:#ff7b84;border-color:#ff7b84}
+.score{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:20px}
+.score div{background:var(--red);color:#fff;border-radius:12px;padding:14px}.score b{display:block;font:700 38px "Inter Tight"}
+.rub{width:100%;border-collapse:collapse;min-width:640px}.rub th,.rub td{border:1px solid #343c43;padding:8px;text-align:start;color:#fff}
+.rub label{display:flex;gap:6px;cursor:pointer}.rub input{width:auto;margin-top:5px}
+</style>
+<section id="quiz">
+<div class="wrap">
+<span class="tag">Assessment</span>
+<h2>Show what you know</h2>
+<div class="card"><h3>Part A · Match the key word to its meaning</h3><div id="wsA"></div><button id="chkA" style="margin-top:10px;background:var(--red);color:#fff;border-color:var(--red)">Check Part A</button><div class="fb" id="fbA"></div></div>
+<div class="card" style="margin-top:18px"><h3>Part B · Multiple choice and code reading</h3><div id="mcq"></div></div>
+<div class="score" aria-live="polite"><div>Part A<b id="sA">0/10</b></div><div>Part B<b id="sB">0/12</b></div><div>Activities<b id="sX">0/7</b></div><div>Total stars<b id="sT">0</b></div></div>
+<div class="card" style="margin-top:18px"><h3>Part C · Short answers</h3>
+<label for="sa1"><b>1. Explain how a robot vacuum uses sensors, actuators and its control system together.</b></label><textarea id="sa1" rows="2"></textarea>
+<label for="sa2" style="display:block;margin-top:10px"><b>2. Why do we test robot code in a safe, clear space?</b></label><textarea id="sa2" rows="2"></textarea>
+<label for="sa3" style="display:block;margin-top:10px"><b>3. What is swarm robotics? Give one use.</b></label><textarea id="sa3" rows="2"></textarea>
+<label for="sa4" style="display:block;margin-top:10px"><b>4. Give one ethical challenge in robotics and explain it.</b></label><textarea id="sa4" rows="2"></textarea>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Teacher: model answers</summary><p>1. Sensors detect walls, dirt and stairs; the control system decides where to go; actuators (motors) drive wheels and brushes; batteries power it. 2. To find and fix problems without hurting people or damaging the robot. 3. Many robots working together on one task, e.g. search and rescue or exploration. 4. Privacy and security: robots with cameras collect data that could be misused; also who is responsible if a robot causes harm.</p></details></div>
+<div class="card" style="margin-top:18px"><h3>Part D · Rubrics Key: assess yourself</h3><div class="scroll"><table class="rub"><thead><tr><th>Skill</th><th>Developing</th><th>Secure</th><th>Excellent</th></tr></thead><tbody id="rub"></tbody></table></div></div>
+<div class="card" style="margin-top:18px"><h3>Part E · Reflection Key: exit ticket</h3>
+<label for="r1"><b>What did I do well in this unit?</b></label><textarea id="r1" rows="2"></textarea>
+<label for="r2" style="display:block;margin-top:10px"><b>How can I improve my robot program next time?</b></label><textarea id="r2" rows="2"></textarea>
+<p style="margin-top:14px">Next unit: <b>Unit 3, Robotics in Various Sectors</b>. Revise the key words before the next lesson.</p></div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={parts:0,hvr:0,cls:0,rc:0,sim:0,ord:0,cvs:0,A:0,B:0};
+function upd(){const x=S.parts+S.hvr+S.cls+S.rc+S.sim+S.ord+S.cvs;$('sA').textContent=S.A+'/10';$('sB').textContent=S.B+'/12';$('sX').textContent=x+'/7';$('sT').textContent=x+S.A+S.B;$('stars').textContent='Stars: '+(x+S.A+S.B)}
+const star=k=>{if(!S[k]){S[k]=1;upd()}};
+
+/* ---------- silent clips ---------- */
+const T=(x,y,s,t,c='#fff',a='middle')=>`<text x="${x}" y="${y}" font-family="Inter Tight" font-weight="700" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const bot=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-40" y="-60" width="80" height="60" rx="12" fill="#e8251a" stroke="#111" stroke-width="3"/><circle cx="-16" cy="-32" r="8" fill="#fff"/><circle cx="16" cy="-32" r="8" fill="#fff"/><rect x="-50" y="0" width="100" height="16" rx="6" fill="#545d64"/><circle cx="-30" cy="22" r="12" fill="#111"/><circle cx="30" cy="22" r="12" fill="#111"/></g>`;
+const clips={
+intro:[
+{b:'Robotics',c:'Machines that work on their own or with little help',s:`<rect width="640" height="360" fill="#d5dbe0"/><g class="dv">${bot(320,240)}</g>`},
+{b:'Mix',c:'Computer science + engineering + artificial intelligence',s:`<rect width="640" height="360" fill="#111416"/>${[['Computer science',170],['Engineering',320],['AI',470]].map((d,i)=>`<g class="p${i+1}"><circle cx="${d[1]}" cy="170" r="78" fill="#e8251a" opacity=".85"/>${T(d[1],176,i===0?15:18,d[0])}</g>`).join('')}`},
+{b:'Everywhere',c:'Factories, hospitals, farms, roads and even Mars',s:`<rect width="640" height="360" fill="#eef1f3"/><g class="p1"><rect x="60" y="200" width="20" height="100" fill="#545d64"/><g class="am" style="transform-origin:70px 200px"><rect x="70" y="190" width="110" height="18" rx="8" fill="#e8251a"/></g></g><g class="p2 hv"><rect x="280" y="110" width="80" height="20" rx="8" fill="#111"/><g transform="translate(280 110)"><ellipse class="sp" cx="0" cy="0" rx="26" ry="5" fill="#545d64"/></g><g transform="translate(360 110)"><ellipse class="sp" cx="0" cy="0" rx="26" ry="5" fill="#545d64"/></g></g><g class="p3">${bot(520,250,.8)}</g>`}],
+sta:[
+{b:'Sense',c:'Sensors gather information: cameras, infrared, touch',s:`<rect width="640" height="360" fill="#d5dbe0"/>${bot(200,240)}<path class="bm" d="M230 190 L520 120 L520 260Z" fill="#4fd1ff"/><rect x="500" y="170" width="60" height="70" fill="#545d64"/>${T(530,160,16,'wall','#111')}`},
+{b:'Think',c:'The control system is the brain: it processes the data',s:`<rect width="640" height="360" fill="#111416"/><g class="p1"><rect x="230" y="90" width="180" height="150" rx="14" fill="#1f2327" stroke="#5fd68f" stroke-width="4"/>${T(320,150,22,'if wall:','#5fd68f')}${T(320,190,22,'turn()','#5fd68f')}</g>`},
+{b:'Act',c:'Actuators create movement: motors turn the wheels',s:`<rect width="640" height="360" fill="#d5dbe0"/><g class="dv">${bot(320,240)}</g><g class="p2">${T(320,80,26,'turn → drive','#e8251a')}</g>`}],
+types:[
+{b:'Industrial',c:'Industrial: welding and painting car bodies',s:`<rect width="640" height="360" fill="#eef1f3"/><rect x="380" y="200" width="200" height="70" rx="20" fill="#2a6ff0"/><rect x="150" y="200" width="30" height="100" fill="#545d64"/><g class="am" style="transform-origin:165px 200px"><rect x="165" y="190" width="200" height="20" rx="8" fill="#e8251a"/><circle class="bm" cx="370" cy="200" r="14" fill="#ffd166"/></g>`},
+{b:'Medical',c:'Medical: precise robot arms help surgeons',s:`<rect width="640" height="360" fill="#e6f7f4"/><rect x="140" y="230" width="360" height="30" rx="8" fill="#9aa6af"/>${[220,320,420].map((x,i)=>`<g class="am" style="transform-origin:${x}px 60px;animation-delay:${i*.3}s"><rect x="${x-5}" y="60" width="10" height="140" fill="#545d64"/></g>`).join('')}`},
+{b:'Agricultural',c:'Agricultural: drones check if crops need water',s:`<rect width="640" height="360" fill="#bfe3a5"/>${Array.from({length:10},(_,i)=>`<path d="M${50+i*60} 330 Q${60+i*60} 270 ${70+i*60} 330" fill="#2e8b57"/>`).join('')}<g class="dv"><g class="hv"><rect x="280" y="100" width="80" height="18" rx="8" fill="#111"/><path class="bm" d="M300 118 L260 300 H380 L340 118Z" fill="#4fd1ff"/></g></g>`},
+{b:'Service',c:'Service: a hotel robot delivers towels to rooms',s:`<rect width="640" height="360" fill="#f3ede4"/>${[100,260,420].map(x=>`<rect x="${x}" y="80" width="90" height="170" fill="#c9a27a"/><circle cx="${x+75}" cy="170" r="5" fill="#111"/>`).join('')}<g class="dv">${bot(320,300,.7)}<rect x="296" y="232" width="48" height="20" fill="#fff" stroke="#111"/></g>`}],
+code:[
+{b:'Instruction',c:'Each line is one exact instruction',s:`<rect width="640" height="360" fill="#0e1012"/>${['robot.go_to("kitchen")','robot.grab("red ball")'].map((t,i)=>`<g class="p${i+1}">${T(120,130+i*60,26,t,'#7ee0d0','start')}</g>`).join('')}`},
+{b:'Variables',c:'Variables are the robot\'s memory',s:`<rect width="640" height="360" fill="#0e1012"/><g class="p1"><rect x="150" y="120" width="140" height="100" rx="10" fill="#1f2327" stroke="#ffd479" stroke-width="3"/>${T(220,110,18,'color','#ffd479')}${T(220,180,26,'"blue"','#fff')}</g><g class="p2"><rect x="350" y="120" width="140" height="100" rx="10" fill="#1f2327" stroke="#ffd479" stroke-width="3"/>${T(420,110,18,'size','#ffd479')}${T(420,180,26,'"big"','#fff')}</g>`},
+{b:'Decisions',c:'if / else gives the robot rules',s:`<rect width="640" height="360" fill="#d5dbe0"/><g class="p1">${T(320,80,26,'if color == "red": stop()','#111')}</g>${bot(200,260,.8)}<g class="p2"><circle cx="460" cy="230" r="40" fill="#2a6ff0"/>${T(460,300,18,'blue → moveForward()','#111')}</g>`}],
+future:[
+{b:'Swarm',c:'Swarm robotics: many robots on one task',s:`<rect width="640" height="360" fill="#111416"/>${Array.from({length:14},(_,i)=>`<circle class="sw" style="--x:${(i%5-2)*40}px;--y:${(i%3-1)*40}px;animation-delay:${i*.1}s" cx="${140+(i*67)%380}" cy="${90+(i*41)%180}" r="12" fill="#e8251a"/>`).join('')}`},
+{b:'Biomimicry',c:'Biomimicry: robots that copy nature',s:`<rect width="640" height="360" fill="#e6f7f4"/><g class="dv"><ellipse cx="320" cy="200" rx="90" ry="30" fill="#545d64"/>${[-60,-20,20,60].map((x,i)=>`<path class="am" style="animation-delay:${i*.2}s;transform-origin:${320+x}px 210px" d="M${320+x} 210 L${300+x} 260" stroke="#111" stroke-width="6"/>`).join('')}</g>`},
+{b:'Mars',c:'Space exploration: rovers drive on Mars',s:`<rect width="640" height="360" fill="#c4603a"/><circle cx="520" cy="70" r="30" fill="#f2c9a0"/><path d="M0 280 Q160 240 320 280 T640 270 V360 H0Z" fill="#8e3b22"/><g class="dv">${bot(320,250,.9)}<line x1="320" y1="190" x2="320" y2="150" stroke="#111" stroke-width="4"/><rect x="300" y="138" width="40" height="16" fill="#111"/></g>`}]};
+document.querySelectorAll('.player').forEach(p=>{
+ const f=clips[p.dataset.clip],D=4300;let i=0,t=0,run=false,tm;
+ p.innerHTML=`<div class="screen" role="img" aria-label="Silent animated clip">${f.map(x=>`<div class="frame"><svg viewBox="0 0 640 360">${x.s}</svg><div class="badge">${x.b}</div><div class="cap">${x.c}</div></div>`).join('')}</div><div class="ctrl"><button class="pp">Play</button><div class="bar"><i></i></div><small>Silent clip</small><button class="rp">Replay</button></div>`;
+ const fr=p.querySelectorAll('.frame'),bar=p.querySelector('.bar i'),pp=p.querySelector('.pp');
+ const show=n=>fr.forEach((e,j)=>{e.classList.remove('on');if(j===n){void e.offsetWidth;e.classList.add('on')}});
+ function tick(){t+=100;bar.style.width=((i*D+t)/(f.length*D)*100)+'%';if(t>=D){t=0;i++;if(i>=f.length){i=f.length-1;stop();bar.style.width='100%';return}show(i)}}
+ function play(){if(run)return;if(bar.style.width==='100%'){i=0;t=0;show(0)}run=true;pp.textContent='Pause';tm=setInterval(tick,100)}
+ function stop(){run=false;pp.textContent='Play';clearInterval(tm)}
+ pp.onclick=()=>run?stop():play();
+ p.querySelector('.rp').onclick=()=>{stop();i=0;t=0;bar.style.width='0';show(0);play()};
+ show(0);
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!p.dataset.seen){p.dataset.seen=1;play()}}),{threshold:.5}).observe(p);
+});
+
+/* ---------- key words ---------- */
+const KW={k21:[['Robotics','Building machines that work on their own or with little human help'],['Sensor','Gathers information about the environment, like a robot\'s senses'],['Actuator','Creates movement, such as a motor or servo'],['Control system','The robot\'s brain: processes sensor data and directs actuators'],['End-effector','The tool at the end of a robot arm, like a gripper or welder'],['Chassis','The frame that holds all the robot\'s parts']],
+k22:[['Robot\'s language','Code that tells a robot what to do, e.g. robot.pickUp(cup)'],['Method','An action an object can do, written with ( ) like moveForward()'],['Control structure','Rules such as if/else that decide what the robot does'],['Light sensor','Measures brightness so the robot can "see" light levels'],['Swarm robotics','Many robots working together on one task'],['Biomimicry','Designing robots that copy nature, such as animal movement']]};
+document.querySelectorAll('[data-kw]').forEach(d=>{d.innerHTML=KW[d.dataset.kw].map(k=>`<button class="flip" aria-label="${k[0]}: tap to see meaning"><div class="in"><div class="fa">${k[0]}</div><div class="ba">${k[1]}</div></div></button>`).join('');d.onclick=e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('f')}});
+
+/* ---------- robot parts ---------- */
+const parts=[['Sensors','The robot\'s senses: cameras, infrared and touch sensors gather information about the world.','A self-driving car detects obstacles.','Human eyes, ears and skin'],
+['Actuators','Create movement: motors and servos turn wheels and move arms.','A factory arm assembles products.','Human muscles'],
+['Control system','The robot\'s brain. It processes sensor data and tells the actuators what to do.','A drone adjusts rotor speeds to stay stable.','Human brain'],
+['Power supply','Gives the robot energy: batteries, outlets or other sources.','A robot vacuum uses rechargeable batteries.','Food for energy'],
+['End-effector','The tool at the end of the arm: a gripper, welder or paint sprayer.','A welding tool on a car factory arm.','Human hands'],
+['Chassis and frame','Holds all the parts in place: arms, wheels or a humanoid body.','The body of a delivery robot.','Human skeleton'],
+['Communication interface','Wi-Fi, Bluetooth or wires for remote control and sending data.','A drone receives commands from a controller.','Speaking and listening'],
+['Software','Operating systems and algorithms that define how the robot behaves. The controller (e.g. a CPU) interprets commands.','Code that tells a robot vacuum how to map a room.','Knowledge and habits']];
+const seen=new Set();
+$('plist').innerHTML=parts.map((p,i)=>`<button data-pp="${i}">${p[0]}</button>`).join('');
+function showP(i){const p=parts[i];seen.add(i);document.querySelectorAll('#botSvg .hot').forEach(g=>g.classList.toggle('sel',+g.dataset.p===i));$('plist').querySelectorAll('button').forEach(b=>b.classList.toggle('seen',seen.has(+b.dataset.pp)));
+ $('pinfo').innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p><div class="ex"><b>Real example:</b> ${p[2]}</div><div class="ex"><b>Human body match:</b> ${p[3]}</div><p style="font-size:14px;color:var(--soft)">Discovered ${seen.size} of 8 parts.</p>`;if(seen.size===8)star('parts')}
+document.querySelectorAll('#botSvg .hot').forEach(g=>{g.onclick=()=>showP(+g.dataset.p);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showP(+g.dataset.p)}}});
+$('plist').onclick=e=>{const b=e.target.closest('button');if(b)showP(+b.dataset.pp)};
+
+/* ---------- human vs robot ---------- */
+const hv=[['Eyes, ears and skin','Sensors'],['Muscles','Actuators'],['Brain','Control system'],['Food for energy','Power supply'],['Skeleton','Chassis and frame']];
+const hvO=['Actuators','Chassis and frame','Control system','Power supply','Sensors'];
+$('hvr').innerHTML=hv.map((h,i)=>`<div class="r"><span>${h[0]}</span><label for="hv${i}" class="sr">Robot part</label><select id="hv${i}"><option value="">Choose…</option>${hvO.map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('');
+$('hvrChk').onclick=()=>{let ok=0;hv.forEach((h,i)=>{const e=$('hv'+i),g=e.value===h[1];e.style.borderColor=g?'var(--good)':'var(--bad)';ok+=g});const fb=$('hvrFb'),all=ok===hv.length;fb.className='fb '+(all?'ok':'no');fb.textContent=all?'All matched! Star earned.':ok+' of 5 correct.';if(all)star('hvr')};
+
+/* ---------- robots around us ---------- */
+const dev={'Robot vacuum':['Bump sensors, cliff sensors to avoid stairs, dirt sensors','Wheel motors and spinning brushes','Rechargeable battery and a charging dock','Maps the room; if it bumps a wall it turns; returns to the dock when the battery is low'],'Drone':['Camera, GPS, gyroscope, height sensor','Four rotor motors','Rechargeable battery','Adjusts each rotor\'s speed many times a second to stay stable'],'Washing machine':['Water level sensor, temperature sensor, door lock sensor','Drum motor, water valves, pump','Mains electricity (wall outlet)','Follows the chosen program; if the water is too low, it fills more'],'Self-driving car':['Cameras, radar, lidar, GPS','Steering, brake and engine or electric motors','Fuel or a large battery','AI software decides to stop, turn or slow down from sensor data']};
+const dk=Object.keys(dev);
+$('dev').innerHTML=dk.map((d,i)=>`<button data-d="${i}">${d}</button>`).join('');
+function showD(i){$('dev').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));const d=dev[dk[i]];$('devOut').innerHTML=['Sensors','Actuators','Power supply','Control system'].map((h,j)=>`<div><b>${h}</b>${d[j]}</div>`).join('')}
+$('dev').onclick=e=>{const b=e.target.closest('button');if(b)showD(+b.dataset.d)};showD(0);
+
+/* ---------- classify ---------- */
+const types=['Industrial','Service','Medical','Autonomous vehicle','Agricultural'];
+const cls=[['A robot that delivers towels to hotel rooms',1],['A machine that paints cars in a factory',0],['A drone that checks if crops need water',4],['A robot arm that helps a surgeon',2],['A car that adapts to traffic without a driver',3]];
+$('cls').innerHTML=cls.map((c,i)=>`<div class="r"><span>${i+1}. ${c[0]}</span><label for="cl${i}" class="sr">Type</label><select id="cl${i}"><option value="">Choose a type…</option>${types.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></div>`).join('');
+$('clsChk').onclick=()=>{let ok=0;cls.forEach((c,i)=>{const e=$('cl'+i),g=e.value!==''&&+e.value===c[1];e.style.borderColor=g?'var(--good)':'var(--bad)';ok+=g});const fb=$('clsFb'),all=ok===cls.length;fb.className='fb '+(all?'ok':'no');fb.textContent=all?'Perfect classification! Star earned.':ok+' of 5 correct.';if(all)star('cls')};
+
+/* ---------- read code ---------- */
+$('rc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.a==='1',fb=$('rcFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Correct! color is "blue", not "red", so the else part runs: moveForward(). Star earned.':'Look again: is color equal to "red"?';if(ok)star('rc')};
+
+/* ---------- robot grid ---------- */
+const W=7,H=5,start={x:0,y:4,d:1},desk={x:6,y:0},obs=new Set(['3,1','3,2','3,3','3,4','5,2','1,1']);
+const gw=$('gridw');
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=document.createElement('div');c.className='cell'+(obs.has(x+','+y)?' ob':'')+(x===desk.x&&y===desk.y?' desk':'')+(x===start.x&&y===start.y?' door':'');c.textContent=x===desk.x&&y===desk.y?'desk':x===start.x&&y===start.y?'door':obs.has(x+','+y)?'chair':'';gw.appendChild(c)}
+const R=$('rbt');let rs={...start};
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+function place(){R.style.left=`calc(3px + ${rs.x}*((100% - 6px)/7))`;R.style.top=`calc(3px + ${rs.y}*((100% - 6px)/5))`;R.style.transform=`rotate(${rs.d*90}deg)`}
+place();
+const cmdL=['moveForward(1)','moveForward(2)','turnLeft()','turnRight()','pickUp(book)','if pathBlocked(): turnRight()'];
+$('cmds').innerHTML=cmdL.map(c=>`<button>${c}</button>`).join('');
+$('cmds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=$('prog');p.value+=(p.value&&!p.value.endsWith('\n')?'\n':'')+b.textContent;p.dispatchEvent(new Event('input',{bubbles:true}))};
+$('clrP').onclick=()=>{$('prog').value='';rs={...start};place();$('simLog').textContent='Cleared.'};
+$('solP').onclick=()=>{$('prog').value='moveForward(2)\nturnLeft()\nmoveForward(4)\nturnRight()\nif pathBlocked(): turnRight()\nmoveForward(4)\npickUp(book)';$('prog').dispatchEvent(new Event('input',{bubbles:true}))};
+const blocked=s=>{const nx=s.x+DX[s.d],ny=s.y+DY[s.d];return nx<0||ny<0||nx>=W||ny>=H||obs.has(nx+','+ny)};
+let running=false;
+$('runP').onclick=async()=>{if(running)return;running=true;rs={...start};place();const log=$('simLog');log.style.color='#5fd68f';log.textContent='>>> running…\n';
+ const lines=$('prog').value.split('\n').map(l=>l.trim()).filter(Boolean);let got=false,ifUsed=false;
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));const fail=(n,m)=>{log.style.color='#ff7b84';log.textContent+=`Line ${n}: ${m}\n# Debug: fix this line and run again.`;running=false};
+ await wait(300);
+ for(let n=0;n<lines.length;n++){let L=lines[n].replace(/^robot\./,'');let m;
+  if(m=L.match(/^if\s+pathBlocked\(\)\s*:\s*(turnLeft|turnRight)\(\)$/)){ifUsed=true;if(blocked(rs)){rs.d=(rs.d+(m[1]==='turnLeft'?3:1))%4;log.textContent+=`${lines[n]}  → blocked, so ${m[1]}()\n`}else log.textContent+=`${lines[n]}  → path clear, skip\n`;place();await wait(500);continue}
+  if(m=L.match(/^moveForward\((\d*)\)$/)){const k=+(m[1]||1);for(let s=0;s<k;s++){if(blocked(rs))return fail(n+1,'Bump! Something is in the way.');rs.x+=DX[rs.d];rs.y+=DY[rs.d];place();await wait(480)}log.textContent+=lines[n]+'\n';continue}
+  if(L==='turnLeft()'){rs.d=(rs.d+3)%4;place();log.textContent+=lines[n]+'\n';await wait(480);continue}
+  if(L==='turnRight()'){rs.d=(rs.d+1)%4;place();log.textContent+=lines[n]+'\n';await wait(480);continue}
+  if(/^pickUp\((book)?\)$/.test(L)){if(rs.x===desk.x&&rs.y===desk.y){got=true;log.textContent+=lines[n]+'  → picked up the book!\n'}else return fail(n+1,'There is no book here.');continue}
+  return fail(n+1,`"${lines[n]}" is not a command the robot understands.`)}
+ if(got){log.textContent+=`\nSuccess! The robot reached the desk and picked up the book.${ifUsed?' You used an if statement too!':''} Star earned.`;star('sim')}else log.textContent+='\nThe program ended, but the robot did not pick up the book.';running=false};
+
+/* ---------- sensor lab ---------- */
+const robotIcon=(x,rot=0,col='#e8251a')=>`<g transform="translate(${x} 70) rotate(${rot})"><rect x="-22" y="-18" width="44" height="32" rx="7" fill="${col}" stroke="#111" stroke-width="2"/><circle cx="-8" cy="-4" r="4" fill="#fff"/><circle cx="8" cy="-4" r="4" fill="#fff"/><circle cx="-14" cy="18" r="6" fill="#111"/><circle cx="14" cy="18" r="6" fill="#111"/></g>`;
+let lx=60,lt;
+function light(){const v=+$('iL').value;$('vL').textContent=v;const go=v>50;
+ $('cL').innerHTML=`brightness = robot.lightSensor.getBrightness()  <span class="com"># ${v}</span>\n<span class="${go?'hi':''}">if brightness > 50:\n    robot.moveForward()</span>\n<span class="${go?'':'hi'}">else:\n    robot.stop()</span>`;
+ $('sL').innerHTML=`<rect width="300" height="120" fill="rgb(${30+v*2},${30+v*2},${40+v*2})"/><circle cx="270" cy="22" r="14" fill="#ffd166" opacity="${v/100}"/>${robotIcon(lx)}<text x="8" y="112" font-size="13" font-family="Inter" fill="${v>50?'#111':'#fff'}">${go?'moving forward':'stopped'}</text>`}
+setInterval(()=>{if(+$('iL').value>50){lx=lx>270?30:lx+3;light()}},60);
+$('iL').addEventListener('input',light);light();
+let sa=0;
+function sound(){const v=+$('iS').value;$('vS').textContent=v;const t=v>30;if(t)sa=(sa+90)%360;
+ $('cS').innerHTML=`loudness = robot.soundSensor.getLoudness()  <span class="com"># ${v}</span>\n<span class="${t?'hi':''}">if loudness > 30:\n    robot.turnLeft()</span>`;
+ $('sS').innerHTML=`<rect width="300" height="120" fill="#eef1f3"/>${Array.from({length:Math.round(v/20)},(_,i)=>`<path d="M${40+i*14} ${70-12-i*4} Q${48+i*14} 70 ${40+i*14} ${70+12+i*4}" stroke="#e8251a" stroke-width="3" fill="none"/>`).join('')}<g style="transition:transform .4s">${robotIcon(190,-sa)}</g><text x="8" y="112" font-size="13" font-family="Inter">${t?'turned left!':'quiet: no turn'}</text>`}
+let sTm;$('iS').addEventListener('input',()=>{clearTimeout(sTm);sTm=setTimeout(sound,150)});sound();
+let touched=false;
+function touch(){$('iT').setAttribute('aria-pressed',touched);$('iT').textContent=touched?'Release the bumper':'Touch the bumper';
+ $('cT').innerHTML=`<span class="${touched?'hi':''}">if robot.touchSensor.isTouched():\n    robot.stop()</span>`;
+ $('sT').innerHTML=`<rect width="300" height="120" fill="#eef1f3"/>${robotIcon(150,0,touched?'#9aa6af':'#e8251a')}<rect x="122" y="40" width="56" height="8" rx="3" fill="${touched?'#e8251a':'#111'}"/>${touched?'<path d="M150 6 V34 M140 24 L150 36 L160 24" stroke="#111" stroke-width="3" fill="none"/>':''}<text x="8" y="112" font-size="13" font-family="Inter">${touched?'touched: STOP':'not touched'}</text>`}
+$('iT').onclick=()=>{touched=!touched;touch()};touch();
+
+/* ---------- order 6 steps ---------- */
+const st6=['Identify the sensor','Connect it to the correct port','Power it from the robot','Code the program','Test in a safe, clear space','Adjust: fix code and experiment'];
+let ord=[3,0,5,1,4,2];
+function oDraw(){$('ord').innerHTML=ord.map((k,i)=>`<li><span>${st6[k]}</span><button data-u="${i}" aria-label="Move up">↑</button><button data-d="${i}" aria-label="Move down">↓</button></li>`).join('')}
+$('ord').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u,d=b.dataset.d;if(u!==undefined&&+u>0){const i=+u;[ord[i-1],ord[i]]=[ord[i],ord[i-1]]}if(d!==undefined&&+d<ord.length-1){const i=+d;[ord[i+1],ord[i]]=[ord[i],ord[i+1]]}oDraw()};
+$('ordChk').onclick=()=>{const ok=ord.every((k,i)=>k===i),fb=$('ordFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Correct order! Star earned.':'Not yet. You can\'t code a sensor before it is connected and powered.';if(ok)star('ord')};oDraw();
+
+/* ---------- challenge or success ---------- */
+const cv=[['Mars rovers exploring space','S'],['Robots struggling with sensory precision','C'],['Robot-assisted surgery and telepresence','S'],['Making robots work in changing places','C'],['Privacy and security questions','C'],['Industrial automation in factories','S']];
+$('cvs').innerHTML=cv.map((c,i)=>`<div class="r"><span>${c[0]}</span><label for="cv${i}" class="sr">Challenge or success</label><select id="cv${i}"><option value="">Choose…</option><option value="C">Challenge</option><option value="S">Success</option></select></div>`).join('');
+$('cvsChk').onclick=()=>{let ok=0;cv.forEach((c,i)=>{const e=$('cv'+i),g=e.value===c[1];e.style.borderColor=g?'var(--good)':'var(--bad)';ok+=g});const fb=$('cvsFb'),all=ok===cv.length;fb.className='fb '+(all?'ok':'no');fb.textContent=all?'All correct! Star earned.':ok+' of 6 correct.';if(all)star('cvs')};
+
+/* ---------- thinking keys ---------- */
+const keys=[['crit','Perspectives Key','A factory replaces 10 workers with robots. How do the owner, the workers and the customers each see this?'],['crit','Consequences Key','A delivery robot\'s camera sensor stops working. What happens next? Write a chain of 3 consequences.'],['crit','Three Why\'s Key','"We test robot code in a safe, clear space." Why? Why? Why?'],['crit','Brick Wall Key','What walls stop robots from working well in changing places (rain, crowds, stairs)? Suggest ideas to get past them.'],['crea','BAR Key','Improve a robot vacuum. B: make one part Bigger. A: Add a new sensor or tool. R: Replace a part.'],['crea','Biomimicry (Combination Key)','Combine a robot with an animal. Which animal movement would you copy, and what job would it do?'],['crea','Predictions Key','What will robots do in your home 20 years from now?'],['crea','Inventions Key','Invent a robot that helps people with special needs. List its sensors, actuators and power supply.']];
+$('kg').innerHTML=keys.map((k,i)=>`<div class="kc"><span class="t ${k[0]}">${k[0]==='crit'?'Critical thinking':'Creative thinking'}</span><h3>${k[1]}</h3><p>${k[2]}</p><textarea id="key${i}" rows="3" aria-label="${k[1]} answer"></textarea></div>`).join('');
+const ideas=['Library book-sorting robot','Classroom delivery robot','Plant-watering robot'];
+document.querySelector('#dec tbody').innerHTML=ideas.map((d,r)=>`<tr><td>${d}</td>${[0,1,2].map(c=>`<td><select id="d${r}${c}" aria-label="${d} score ${c+1}">${[1,2,3,4,5].map(n=>`<option${n===3?' selected':''}>${n}</option>`).join('')}</select></td>`).join('')}<td><b id="dt${r}">9</b></td></tr>`).join('');
+function dec(){let best=-1,bi=0;ideas.forEach((d,r)=>{const t=[0,1,2].reduce((s,c)=>s+ +$(`d${r}${c}`).value,0);$('dt'+r).textContent=t;if(t>best){best=t;bi=r}});$('decFb').textContent='Build first: '+ideas[bi]+' ('+best+' points)'}
+$('dec').addEventListener('change',dec);dec();
+
+/* ---------- Part A ---------- */
+const A=[['Sensor','Gathers information about the environment'],['Actuator','Creates movement, such as a motor or servo'],['Control system','Processes sensor data and directs actuators'],['End-effector','The tool at the end of a robot arm'],['Chassis','The frame that holds all the robot\'s parts'],['Method','An action an object can do, written with ( )'],['Control structure','Rules such as if/else that decide what the robot does'],['Light sensor','Measures brightness'],['Swarm robotics','Many robots working together on one task'],['Biomimicry','Designing robots that copy nature']];
+const mix=[6,2,9,0,4,7,1,8,3,5];
+$('wsA').innerHTML=A.map((a,i)=>`<div class="r"><span>${i+1}. ${a[0]}</span><label for="wa${i}" class="sr">Meaning</label><select id="wa${i}" style="flex:0 1 420px"><option value="">Choose the meaning…</option>${mix.map(j=>`<option value="${j}">${A[j][1]}</option>`).join('')}</select></div>`).join('');
+$('chkA').onclick=()=>{let ok=0;A.forEach((a,i)=>{const s=$('wa'+i),g=s.value!==''&&+s.value===i;s.style.borderColor=g?'#5fd68f':'#ff7b84';ok+=g});S.A=ok;upd();$('fbA').style.color=ok===10?'#5fd68f':'#ff6a5f';$('fbA').textContent=ok+' of 10 correct.'};
+
+/* ---------- Part B ---------- */
+const qs=[['Which component acts as the robot\'s brain?',['Chassis','Control system','Power supply','End-effector'],1],
+['Which is an example of an actuator?',['A camera','A motor','A battery','Wi-Fi'],1],
+['A gripper at the end of a robot arm is called…',['an end-effector','a sensor','a chassis','software'],0],
+['Which type of robot welds car bodies?',['Medical','Industrial','Agricultural','Service'],1],
+['What do agricultural robots do?',['Perform surgery','Plant, harvest and monitor crops','Deliver towels','Paint cars'],1],
+['Which language is popular for object recognition?',['Python','HTML','C++ only','Excel'],0],
+['What does an if statement give a robot?',['Energy','Rules to make decisions','A new body','Wheels'],1],
+['<pre>brightness = 35\nif brightness > 50:\n    robot.moveForward()\nelse:\n    robot.stop()</pre>What does the robot do?',['moveForward()','stop()','turnLeft()','Both'],1],
+['<pre>loudness = 45\nif loudness > 30:\n    robot.turnLeft()</pre>What does the robot do?',['Nothing','turnLeft()','stop()','moveForward()'],1],
+['In the 6 sensor steps, what comes right after "Connect"?',['Code','Power','Test','Identify'],1],
+['What is swarm robotics?',['One giant robot','Many robots working together on one task','Robots that fly only','Robots made of bees'],1],
+['Which is an ethical challenge in robotics?',['Mars rovers','Privacy and security','Industrial automation','RoboCup'],1]];
+$('mcq').innerHTML=qs.map((q,i)=>`<div class="q"><div class="qt">${i+1}. ${q[0]}</div><div class="opts" data-q="${i}">${q[1].map((o,j)=>`<button data-o="${j}">${String.fromCharCode(97+j)}. ${o}</button>`).join('')}</div><div class="fb" id="qf${i}"></div></div>`).join('');
+const done=new Set();
+$('mcq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.parentElement.dataset.q;if(done.has(g))return;done.add(g);const c=qs[g][2],ok=+b.dataset.o===c;b.parentElement.children[c].classList.add('right');if(!ok)b.classList.add('wrong');const fb=$('qf'+g);fb.style.color=ok?'#5fd68f':'#ff7b84';fb.textContent=ok?'Correct!':'The right answer is shown in green.';if(ok)S.B++;upd()};
+
+/* ---------- rubric ---------- */
+const rub=[['Robot components','I can name some parts','I can explain each part\'s job','I can explain how parts work together in a real robot'],['Types of robots','I can name one type','I can classify robots into the five types','I can justify my classification with examples'],['Programming','I can read simple robot code','I can write commands with an if statement','I can debug my program and explain my fixes'],['Sensors and future','I know some sensors','I can explain read, compare, act','I can discuss challenges and future trends with examples']];
+$('rub').innerHTML=rub.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${[1,2,3].map(j=>`<td><label><input type="radio" name="rb${i}" id="rb${i}${j}">${r[j]}</label></td>`).join('')}</tr>`).join('');
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

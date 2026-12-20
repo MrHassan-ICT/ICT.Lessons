@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python everywhere: Grade 6 Unit 2</title>
+<meta name="claude:search" content="An interactive Grade 6 ICT lesson on Python in various sectors: healthcare, finance, gaming, education and future careers. Students watch silent animated clips, run simulated Python programs for a step-count histogram, a pocket-money budget, a stock chart, a text adventure and turtle art, use thinking keys, and finish with a scored assessment. It works like a digital workbook or coding e-learning module with code panels and a console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fc,#11161d);--ink:light-dark(#152033,#eef3fa);--soft:light-dark(#55627a,#a9b6c9);--card:light-dark(#fff,#1a2230);--line:light-dark(#dde4ee,#2d3848);--blue:#2f6db5;--blue2:light-dark(#2f6db5,#6aa8f0);--yel:#ffd43b;--teal:light-dark(#0b8a8a,#3fd0c9);--good:light-dark(#1f8a4c,#5fd68f);--bad:light-dark(#c1121f,#ff7b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:22px}
+section{padding:56px 16px}.wrap{max-width:1140px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:800}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+textarea,input,select{font:16px Nunito,sans-serif;width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px;background:var(--yel);color:#152033}
+.key{border-left:6px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card));border-radius:14px;padding:16px 18px;margin:22px 0}.key b.k{font-family:Fredoka;color:var(--teal);font-size:19px}
+.fb{font-weight:800;min-height:1.5em;margin-top:8px}.ok{color:var(--good)}.no{color:var(--bad)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+pre,code,.con{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#152033;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:8px 12px;border-radius:99px}nav a:hover{background:var(--blue)}
+#stars{margin-left:auto;flex:none;background:var(--yel);color:#152033;border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px}
+</style>
+<nav aria-label="Lesson sections"><a href="#start">Start</a><a href="#health">2.1 Health</a><a href="#finance">2.2 Finance</a><a href="#gaming">2.3 Gaming</a><a href="#edu">2.4 Education</a><a href="#future">Future</a><a href="#keys">Thinking keys</a><a href="#quiz">Assessment</a><span id="stars">Stars: 0</span></nav>
+
+<style>
+#start{background:var(--blue);color:#fff;padding-top:40px}
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.hero h1{font-size:clamp(40px,7vw,62px)}
+.units{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
+.units a{display:block;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;border-radius:12px;padding:10px 14px}
+.units b{color:var(--yel);font-family:Fredoka;display:block}
+.fun{background:var(--yel);color:#152033;border-radius:14px;padding:12px 16px;margin-top:16px;font-weight:600}
+</style>
+<section id="start">
+<div class="wrap hero">
+<div>
+<span class="tag">Grade 6 ICT · Unit 2</span>
+<h1>Python everywhere</h1>
+<p style="font-size:18px">Python is a programming language with simple, readable code. Doctors, bankers, game makers and teachers all use it. In this unit you will see how, and write programs of your own.</p>
+<div class="units">
+<a href="#health"><b>Lesson 2.1</b>Python in healthcare</a><a href="#finance"><b>Lesson 2.2</b>Python in finance</a><a href="#gaming"><b>Lesson 2.3</b>Python in gaming</a><a href="#edu"><b>Lesson 2.4</b>Education and the future</a>
+</div>
+<div class="fun"><b>Fun fact:</b> Python is not named after the snake! Its creator, Guido van Rossum, named it after a British comedy show, "Monty Python's Flying Circus".</div>
+</div>
+<div class="player" data-clip="intro"></div>
+</div>
+</section>
+
+<style>
+.player{background:#0d1320;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#fff}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d1320}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity .6s}.frame.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:600 clamp(14px,2.2vw,19px)/1.3 Fredoka,sans-serif;text-align:center}
+.badge{position:absolute;top:10px;left:10px;background:var(--yel);color:#152033;border-radius:8px;padding:2px 10px;font:600 14px Fredoka}
+.ctrl{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#152033}
+.ctrl button{background:#fff;color:#111;border:0;min-width:44px;padding:6px 12px}
+.bar{flex:1;height:8px;background:#3a465a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--yel)}
+.ctrl small{font-size:13px;color:#ccd;flex:none}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+@keyframes slide{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes type{from{width:0}to{width:100%}}
+@keyframes arm{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+.on .p1,.on .p2,.on .p3,.on .p4{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out both}
+.on .p2{animation-delay:.8s}.on .p3{animation-delay:1.6s}.on .p4{animation-delay:2.4s}
+.on .dr{stroke-dasharray:900;animation:draw 3s ease-out both}
+.on .bt{transform-box:fill-box;transform-origin:center;animation:beat 1s infinite}
+.on .sl{animation:slide .8s ease-out both}.on .sl2{animation:slide .8s ease-out .8s both}.on .sl3{animation:slide .8s ease-out 1.6s both}
+.on .sp{transform-box:fill-box;transform-origin:center;animation:spin 4s linear infinite}
+.on .bl{animation:blink 1s infinite}
+.on .gr{transform-box:fill-box;transform-origin:bottom;animation:grow 1s ease-out both}
+.on .ar{transform-box:fill-box;transform-origin:0 0;animation:arm 2s ease-in-out infinite}
+</style>
+
+<style>
+#warm{background:var(--yel);color:#152033}#warm .key{background:#fff;color:#152033}#warm textarea{background:#fff;color:#152033}
+</style>
+<section id="warm">
+<div class="wrap">
+<span class="tag" style="background:#152033;color:#fff">Warm-up</span>
+<h2>Where have you met Python without knowing it?</h2>
+<div class="grid">
+<div class="key"><b class="k">Question Key</b><p>Write a big question about this unit that cannot be answered with yes or no. Example: <i>How can one programming language help so many different jobs?</i></p><textarea id="w1" rows="3"></textarea></div>
+<div class="key"><b class="k">Information Key</b><p>List apps, games or devices you use every day. Which ones do you think use code to work with data?</p><textarea id="w2" rows="3"></textarea></div>
+</div>
+</div>
+</section>
+
+<style>
+.kw{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:18px 0}
+.flip{perspective:800px;min-height:120px;background:none;border:0;padding:0;text-align:start}
+.flip .in{position:relative;height:100%;min-height:120px;transition:transform .5s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .ba{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flip .fa{background:var(--blue);color:#fff;font:600 19px Fredoka}
+.flip .ba{background:var(--card);border:2px solid var(--blue);transform:rotateY(180deg);font-weight:600;font-size:15px}
+.code{background:#0d1320;color:#e6edf3;border-radius:14px;overflow:hidden}
+.code pre{margin:0;padding:14px 16px;font-size:14.5px;line-height:1.55;overflow-x:auto}
+.code .hd{display:flex;align-items:center;gap:8px;background:#1d2738;padding:6px 10px}
+.code .hd span{font:700 13px "JetBrains Mono";color:var(--yel);flex:1}
+.code .hd button{min-height:38px;padding:4px 14px;background:var(--yel);color:#152033;border:0}
+.con{background:#000;color:#7CFC9A;font-size:14.5px;padding:12px 16px;min-height:60px;white-space:pre-wrap;border-top:2px solid #1d2738}
+.kwd{color:#ff7ab2}.str{color:#ffd479}.com{color:#8b98a9}.num{color:#9ad0ff}.fn{color:#7ee0d0}
+table.d{border-collapse:collapse;width:100%;font-size:15px}
+table.d th,table.d td{border:1px solid var(--line);padding:6px 8px;text-align:center}table.d th{background:color-mix(in srgb,var(--blue) 15%,var(--card))}
+.chart{width:100%;height:auto;display:block}
+.qa{display:grid;gap:12px;margin-top:10px}
+.qa .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa .r p{flex:1 1 260px;margin:0;font-weight:700}
+.qa select{width:auto;flex:0 1 220px}
+</style>
+<section id="health">
+<div class="wrap">
+<span class="tag">Lesson 2.1 · Python in healthcare</span>
+<h2>Python helps doctors and scientists</h2>
+<div class="two">
+<div class="player" data-clip="health"></div>
+<div class="grid" style="grid-template-columns:1fr">
+<div class="card"><b>Medical research</b><br>Doctors analyse lots of medical data to diagnose faster. Scientists study DNA (genome sequencing) to create personalised medicine.</div>
+<div class="card"><b>Medical devices</b><br>Wearables track heart rate and sleep. Python helps small surgical robots work with precision and control.</div>
+<div class="card"><b>Drug discovery</b><br>Python handles big data fast, so years of work become months. It studies chemicals and patient responses to find new medicines.</div>
+</div>
+</div>
+<h3 style="margin-top:28px">Key words: tap to flip</h3>
+<div class="kw" data-kw="health"></div>
+
+<h3>Coding challenge: health data patterns</h3>
+<p>Data analysis has four steps: <b>Input</b> the data → <b>Calculate</b> averages, highest and lowest → <b>Visualise</b> with graphs → <b>Reflect</b> on the patterns. Run the program to draw a histogram of daily steps.</p>
+<div class="two">
+<div class="code"><div class="hd"><span>steps.py</span><button id="runH">Run ▶</button></div>
+<pre><span class="kwd">import</span> matplotlib.pyplot <span class="kwd">as</span> plt
+
+steps = [<span class="num">10000</span>, <span class="num">5000</span>, <span class="num">8000</span>, <span class="num">3000</span>, <span class="num">12000</span>,
+         <span class="num">7000</span>, <span class="num">4000</span>, <span class="num">5500</span>, <span class="num">9500</span>, <span class="num">3500</span>]
+
+plt.<span class="fn">hist</span>(steps, bins=<span class="num">5</span>)
+plt.<span class="fn">title</span>(<span class="str">"Distribution of Daily Steps"</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">"Steps"</span>)
+plt.<span class="fn">show</span>()
+
+<span class="fn">print</span>(<span class="str">"Average steps:"</span>, <span class="fn">sum</span>(steps) / <span class="fn">len</span>(steps))</pre>
+<div class="con" id="conH">&gt;&gt;&gt; press Run</div></div>
+<div class="card"><svg class="chart" id="histo" viewBox="0 0 420 260" role="img" aria-label="Histogram of daily steps"></svg>
+<p style="font-size:14px;color:var(--soft);margin:6px 0 0"><b>matplotlib</b> draws graphs · <b>bins=5</b> makes 5 bars · <b>sum() / len()</b> gives the average.</p></div>
+</div>
+
+<div class="card" style="margin-top:22px">
+<h3>Find the patterns</h3>
+<p style="font-size:14px;color:var(--soft)">Sample data from the student book (fictional people).</p>
+<div class="scroll"><table class="d"><thead><tr><th>ID</th><th>Age</th><th>Weight (kg)</th><th>Daily steps</th><th>Sleep (h)</th></tr></thead><tbody>
+<tr><td>1</td><td>28</td><td>70</td><td>10000</td><td>8</td></tr><tr><td>2</td><td>34</td><td>82</td><td>5000</td><td>6</td></tr><tr><td>4</td><td>50</td><td>90</td><td>3000</td><td>5</td></tr><tr><td>5</td><td>36</td><td>65</td><td>12000</td><td>8</td></tr><tr><td>7</td><td>41</td><td>80</td><td>4000</td><td>6</td></tr></tbody></table></div>
+<div class="qa" data-qa="health"></div>
+<div class="fb" id="fb-health" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>#finance{background:color-mix(in srgb,var(--yel) 18%,var(--bg))}
+.bud{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.bud label{font-weight:800;font-size:14px}
+.meter{height:26px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin-top:12px}
+.meter i{display:block;height:100%;transition:width .4s}
+</style>
+<section id="finance">
+<div class="wrap">
+<span class="tag">Lesson 2.2 · Python in finance</span>
+<h2>Python helps people manage money</h2>
+<div class="two">
+<div class="player" data-clip="finance"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+<div class="card"><b>Data analysis</b><br>Analyse financial data quickly and accurately.</div>
+<div class="card"><b>Algorithmic trading</b><br>A program follows rules to buy and sell stocks fast.</div>
+<div class="card"><b>Risk management</b><br>Finds and reduces possible money losses.</div>
+<div class="card"><b>Personal finance</b><br>Tracks spending and helps make budgets.</div>
+<div class="card"><b>Fraud detection</b><br>Spots unusual transactions to stop losses.</div>
+<div class="card"><b>Economic forecasting</b><br>Predicts future trends from past data.</div>
+</div>
+</div>
+<div class="fun" style="background:var(--blue);color:#fff;border-radius:14px;padding:12px 16px;margin-top:18px"><b>Fun fact:</b> Python is used in space too. NASA uses Python in some software that helps control and organise space missions.</div>
+<h3 style="margin-top:28px">Key words: tap to flip</h3>
+<div class="kw" data-kw="finance"></div>
+
+<h3>Class activity: pocket money budget</h3>
+<p>You get 50 riyals a week. Change the amounts and watch the Python code update itself.</p>
+<div class="two">
+<div class="card">
+<div class="bud">
+<div><label for="b0">Pocket money</label><input id="b0" type="number" min="0" value="50"></div>
+<div><label for="b1">Snacks</label><input id="b1" type="number" min="0" value="15"></div>
+<div><label for="b2">Games</label><input id="b2" type="number" min="0" value="10"></div>
+<div><label for="b3">Gift</label><input id="b3" type="number" min="0" value="12"></div>
+</div>
+<div class="meter" aria-hidden="true"><i id="m1" style="background:#ff7ab2"></i><i id="m2" style="background:var(--blue)"></i><i id="m3" style="background:#f4a261"></i><i id="m4" style="background:#5fd68f"></i></div>
+<p style="font-size:14px;color:var(--soft)">Pink snacks · blue games · orange gift · green saved</p>
+</div>
+<div class="code"><div class="hd"><span>budget.py</span><button id="runB">Run ▶</button></div><pre id="budCode"></pre><div class="con" id="conB">&gt;&gt;&gt; press Run</div></div>
+</div>
+
+<h3 style="margin-top:28px">Coding challenge: stock market patterns</h3>
+<div class="two">
+<div>
+<div class="scroll card" style="padding:10px"><table class="d"><thead><tr><th>Day</th><th>Opening</th><th>Closing</th><th>Volume traded</th></tr></thead><tbody>
+<tr><td>1</td><td>100</td><td>110</td><td>15000</td></tr><tr><td>2</td><td>110</td><td>108</td><td>18000</td></tr><tr><td>3</td><td>109</td><td>111</td><td>20000</td></tr><tr><td>4</td><td>112</td><td>115</td><td>25000</td></tr><tr><td>5</td><td>115</td><td>120</td><td>30000</td></tr></tbody></table></div>
+<p style="font-size:14px;color:var(--soft)">Fictional data from the student book.</p>
+<div class="code"><div class="hd"><span>stocks.py</span><button id="runS">Run ▶</button></div>
+<pre>closing = [<span class="num">110</span>, <span class="num">108</span>, <span class="num">111</span>, <span class="num">115</span>, <span class="num">120</span>]
+volume = [<span class="num">15000</span>, <span class="num">18000</span>, <span class="num">20000</span>, <span class="num">25000</span>, <span class="num">30000</span>]
+
+average_closing = <span class="fn">sum</span>(closing) / <span class="fn">len</span>(closing)
+highest_volume = <span class="fn">max</span>(volume)
+
+<span class="fn">print</span>(<span class="str">"Average closing price:"</span>, average_closing)
+<span class="fn">print</span>(<span class="str">"Highest volume traded:"</span>, highest_volume)
+plt.<span class="fn">plot</span>(days, opening, label=<span class="str">"Opening Price"</span>)
+plt.<span class="fn">plot</span>(days, closing, label=<span class="str">"Closing Price"</span>)
+plt.<span class="fn">bar</span>(days, volume)</pre>
+<div class="con" id="conS">&gt;&gt;&gt; press Run</div></div>
+</div>
+<div class="card"><svg class="chart" id="lineC" viewBox="0 0 420 230" role="img" aria-label="Line chart of opening and closing prices over 5 days"></svg><svg class="chart" id="barC" viewBox="0 0 420 170" role="img" aria-label="Bar chart of volume traded over 5 days" style="margin-top:10px"></svg></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Read the trends</h3><div class="qa" data-qa="finance"></div><div class="fb" id="fb-finance" aria-live="polite"></div></div>
+</div>
+</section>
+
+<style>
+.term{background:#000;border-radius:14px;overflow:hidden}
+.term .out{color:#7CFC9A;font:14.5px/1.6 "JetBrains Mono",monospace;padding:14px 16px;height:240px;overflow-y:auto;white-space:pre-wrap}
+.term form{display:flex;gap:8px;padding:8px;background:#1d2738}
+.term input{background:#000;color:#fff;border-color:#3a465a;font-family:"JetBrains Mono",monospace}
+.term button{background:var(--yel);color:#152033;border:0}
+.rooms{width:100%;border-collapse:collapse;min-width:640px}
+.rooms th,.rooms td{border:2px solid var(--line);padding:6px;vertical-align:top}.rooms th{background:var(--blue);color:#fff;font-family:Fredoka;font-weight:600}
+.rooms textarea{border:0;min-height:56px;padding:4px}
+</style>
+<section id="gaming">
+<div class="wrap">
+<span class="tag">Lesson 2.3 · Python in gaming</span>
+<h2>Why game makers love Python</h2>
+<p>Game developers use Python because it is powerful and easy to use. It helps design game levels, code game mechanics and build development tools.</p>
+<div class="two">
+<div class="player" data-clip="gaming"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+<div class="card"><b>Rapid prototyping</b><br>Make a quick test version to see if an idea works.</div>
+<div class="card"><b>Versatile libraries</b><br>Ready-made code for graphics, sound and user input.</div>
+<div class="card"><b>Cross-platform</b><br>Games run on different operating systems without big changes.</div>
+<div class="card"><b>Integration</b><br>Python works with other tools and languages.</div>
+</div>
+</div>
+<h3 style="margin-top:28px">Key words: tap to flip</h3>
+<div class="kw" data-kw="gaming"></div>
+
+<h3>Play the text adventure</h3>
+<p><b>input()</b> waits for the player, and <b>if / elif / else</b> decides the story. Run a program, then type your answer in the console.</p>
+<div class="two">
+<div class="code"><div class="hd"><span id="gName">cave.py</span><button data-g="cave">Run cave ▶</button><button data-g="quiz">Run quiz ▶</button></div><pre id="gCode"></pre></div>
+<div class="term"><div class="out" id="tOut" aria-live="polite">Press a Run button to start.</div><form id="tForm"><label for="tIn" style="position:absolute;left:-9999px">Your input</label><input id="tIn" autocomplete="off" placeholder="type here and press Enter" disabled><button>Enter</button></form></div>
+</div>
+
+<div class="card" style="margin-top:22px">
+<h3>Design your game: plan three rooms</h3>
+<p>Give your game a name and goal, write the rules, and plan what the player sees and types. Then try the challenge: add a <code>lives</code> variable that goes down after a bad choice and print "Game over" when it reaches 0.</p>
+<div class="grid" style="margin-bottom:12px"><div><label for="gn"><b>Game name</b></label><input id="gn"></div><div><label for="gg"><b>Goal</b></label><input id="gg"></div><div><label for="gr"><b>3 rules (game mechanics)</b></label><input id="gr"></div></div>
+<div class="scroll"><table class="rooms"><thead><tr><th>Room</th><th>What the player sees</th><th>Choices</th><th>What happens</th></tr></thead><tbody id="rooms"></tbody></table></div>
+<div class="key"><b class="k">Reflection Key: play-test party</b><p>Swap with a classmate and play their game. One thing you liked, and one idea to improve. Improving after feedback is rapid prototyping!</p><textarea id="pt" rows="2"></textarea></div>
+</div>
+</div>
+</section>
+
+<style>
+#edu{background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.tl{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+#turt{width:100%;aspect-ratio:1;background:#fffdf5;border-radius:14px;display:block;border:2px solid var(--line)}
+.sl{display:grid;gap:6px}.sl label{font-weight:800;font-size:14px}
+input[type=range]{padding:0;border:0;accent-color:var(--blue);min-height:32px}
+.subj{width:100%;border-collapse:collapse}.subj td,.subj th{border:2px solid var(--line);padding:6px;text-align:start;vertical-align:top}.subj th{background:var(--blue);color:#fff;font-family:Fredoka;font-weight:600}
+.subj textarea{border:0;padding:4px}
+</style>
+<section id="edu">
+<div class="wrap">
+<span class="tag">Lesson 2.4 · Python in education</span>
+<h2>Why schools teach Python</h2>
+<div class="grid">
+<div class="card"><b>Easy to learn</b><br>Simple, readable syntax for beginners.</div>
+<div class="card"><b>Versatile</b><br>From basic programs to data analysis and machine learning.</div>
+<div class="card"><b>Interactive</b><br>Tools mix code, text and multimedia with instant feedback.</div>
+</div>
+<p style="margin-top:16px"><b>Real-world examples:</b> interactive coding platforms with instant feedback · low-cost single-board computers for projects · data science portals with open data sets · moving from block coding to Python text.</p>
+<h3 style="margin-top:24px">Key words: tap to flip</h3>
+<div class="kw" data-kw="edu"></div>
+
+<h3>Math and art with Python</h3>
+<p>The <b>turtle</b> library draws on the screen. Change the numbers and press Draw to watch a silent drawing animation.</p>
+<div class="tl">
+<div class="code"><div class="hd"><span>art.py</span><button id="draw">Draw ▶</button></div><pre id="tCode"></pre></div>
+<div><canvas id="turt" width="600" height="600" role="img" aria-label="Turtle drawing"></canvas>
+<div class="sl" style="margin-top:10px"><label for="tR">Repeats: <span id="vR">36</span></label><input type="range" id="tR" min="3" max="72" value="36"><label for="tF">Forward: <span id="vF">100</span></label><input type="range" id="tF" min="40" max="200" value="100"><label for="tA">Turn right: <span id="vA">170</span>°</label><input type="range" id="tA" min="30" max="179" value="170"><label for="tC">Colour</label><select id="tC"><option value="#2f6db5">Blue</option><option value="#e63946">Red</option><option value="rainbow">Rainbow</option><option value="#1f8a4c">Green</option></select></div>
+<div class="grid" style="margin-top:8px;gap:8px"><button data-pre="36,100,170">Star burst</button><button data-pre="5,160,144">Star</button><button data-pre="36,120,100">Flower</button><button data-pre="4,150,90">Square</button></div>
+</div>
+</div>
+
+<div class="two" style="margin-top:24px">
+<div class="code"><div class="hd"><span>times.py</span><label for="tn" style="color:#fff;font-size:14px">Table of</label><input id="tn" type="number" value="7" min="1" max="20" style="width:76px;min-height:38px;padding:4px"><button id="runT">Run ▶</button></div>
+<pre><span class="com"># Math: multiplication table</span>
+<span class="kwd">for</span> n <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+    <span class="fn">print</span>(<span class="str">"<span id="tn1">7</span> x"</span>, n, <span class="str">"="</span>, <span id="tn2">7</span> * n)</pre><div class="con" id="conT">&gt;&gt;&gt; press Run</div></div>
+<div class="card"><h3>Python across subjects</h3><p>Think of a Python project for each subject.</p>
+<table class="subj"><thead><tr><th>Subject</th><th>Python project idea</th></tr></thead><tbody id="subj"></tbody></table>
+<p style="font-size:14px;color:var(--soft)">Examples: Math solves equations fast. Science graphs experiment data, like plant growth. Art draws patterns.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#future{background:#152033;color:#fff}
+#future .card{background:#1d2738;border-color:#2d3848;color:#fff}
+.car{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.car button{background:#1d2738;color:#fff;border-color:#2d3848;text-align:start;min-height:90px}
+.car button.on{background:var(--yel);color:#152033;border-color:var(--yel)}
+.dec{width:100%;border-collapse:collapse;font-size:15px}.dec th,.dec td{border:1px solid #2d3848;padding:4px;text-align:center}.dec td:first-child{text-align:start}.dec select{padding:4px;min-height:36px}
+</style>
+<section id="future">
+<div class="wrap">
+<span class="tag">Lesson 2.4 · The future of Python</span>
+<h2>Python will shape the jobs of tomorrow</h2>
+<div class="two">
+<div class="player" data-clip="future"></div>
+<div class="grid" style="grid-template-columns:1fr">
+<div class="card"><b>AI and machine learning</b><br>Python is a leading language for smart programs.</div>
+<div class="card"><b>Internet of Things (IoT)</b><br>Smart devices and systems connected to the Internet.</div>
+<div class="card"><b>Data science</b><br>Learning from big data to help decisions in business, health and government.</div>
+</div>
+</div>
+<h3 style="margin-top:28px">Python careers: pick one</h3>
+<div class="car" id="car"></div>
+<div class="card" style="margin-top:14px" aria-live="polite" id="carOut">Tap a career to see how Python helps.</div>
+<div class="key" style="background:#1d2738"><b class="k">Predictions Key</b><p>Imagine yourself 15 years from now. What is your job, and how does Python help you?</p><textarea id="fut" rows="3"></textarea></div>
+<div class="card"><b style="font-family:Fredoka;font-size:19px;color:var(--yel)">Decision Key: which career fits me?</b><p>Score each career from 1 (lowest) to 5 (best). The highest total is your best fit for now.</p>
+<div class="scroll"><table class="dec" id="dec"><thead><tr><th>Career</th><th>I enjoy it</th><th>I'm good at it</th><th>Helps people</th><th>Total</th></tr></thead><tbody></tbody></table></div><div class="fb" id="decFb"></div></div>
+</div>
+</section>
+
+<style>
+.kg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.kc{border-radius:18px;padding:18px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.kc h3{margin:0;font-size:21px}.kc .t{font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;align-self:flex-start}
+.crit{background:#dbe8f8;color:#173e6b}.crea{background:#fff1b8;color:#5c4500}
+</style>
+<section id="keys">
+<div class="wrap">
+<span class="tag">Thinking keys station</span>
+<h2>Unlock your thinking about Python</h2>
+<p>Critical keys help you judge and plan. Creative keys help you invent new ideas.</p>
+<div class="kg" id="kg"></div>
+</div>
+</section>
+
+<style>
+#quiz{background:#152033;color:#fff}#quiz .card{background:#1d2738;border-color:#2d3848;color:#fff}
+.q{margin-bottom:20px}.q p{font-weight:800;margin:0 0 8px}
+.opts{display:grid;gap:8px}.opts button{text-align:start;background:#fff;color:#152033;border-color:#fff}
+.opts button.right{background:#5fd68f;border-color:#5fd68f}.opts button.wrong{background:#ff7b84;border-color:#ff7b84}
+#quiz pre{background:#000;color:#e6edf3;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 8px;overflow-x:auto}
+.ws{display:grid;gap:10px}.ws .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ws .r span{flex:1 1 240px}.ws select{width:auto;flex:0 1 240px}
+.score{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-top:20px}
+.score div{background:var(--yel);color:#152033;border-radius:16px;padding:14px}.score b{display:block;font:700 40px Fredoka}
+.rub{width:100%;border-collapse:collapse;min-width:640px}.rub th,.rub td{border:1px solid #2d3848;padding:8px;text-align:start;color:#fff}
+.rub label{display:flex;gap:6px;cursor:pointer}.rub input{width:auto;margin-top:5px}
+</style>
+<section id="quiz">
+<div class="wrap">
+<span class="tag">Assessment</span>
+<h2>Show what you know</h2>
+<div class="card"><h3>Part A · Match each key word to its meaning</h3><div class="ws" id="wsA"></div><button id="chkA" style="margin-top:12px;background:var(--yel);color:#152033;border-color:var(--yel)">Check Part A</button><div class="fb" id="fbA"></div></div>
+<div class="card" style="margin-top:18px"><h3>Part B · Fill in the blanks</h3><p>Word bank: mechanics · prototype · Libraries · cross-platform · readable · turtle · Things · Intelligence</p><div class="ws" id="wsB"></div><button id="chkB" style="margin-top:12px;background:var(--yel);color:#152033;border-color:var(--yel)">Check Part B</button><div class="fb" id="fbB"></div></div>
+<div class="card" style="margin-top:18px"><h3>Part C · Multiple choice and code reading</h3><div id="mcq"></div></div>
+<div class="score" aria-live="polite"><div>Part A<b id="sA">0/8</b></div><div>Part B<b id="sB">0/8</b></div><div>Part C<b id="sC">0/12</b></div><div>Lesson activities<b id="sX">0/4</b></div></div>
+<div class="card" style="margin-top:18px"><h3>Part D · Short answers</h3>
+<label for="sa1"><b>1. Give two reasons Python is popular in gaming.</b></label><textarea id="sa1" rows="2"></textarea>
+<label for="sa2" style="display:block;margin-top:10px"><b>2. How could Python help in a science lesson?</b></label><textarea id="sa2" rows="2"></textarea>
+<label for="sa3" style="display:block;margin-top:10px"><b>3. Why is it good for games to be cross-platform?</b></label><textarea id="sa3" rows="2"></textarea>
+<label for="sa4" style="display:block;margin-top:10px"><b>4. Name two future fields where Python will be important.</b></label><textarea id="sa4" rows="2"></textarea>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Teacher: model answers</summary><p>1. Rapid prototyping, libraries, cross-platform, integration, easy to use. 2. Graph and analyse experiment data, like plant growth. 3. More people can play on different devices without rewriting the game. 4. AI and machine learning, IoT, data science.</p></details></div>
+<div class="card" style="margin-top:18px"><h3>Part E · Rubrics Key: assess yourself</h3><div class="scroll"><table class="rub"><thead><tr><th>Skill</th><th>Needs work</th><th>Good</th><th>Excellent</th></tr></thead><tbody id="rub"></tbody></table></div></div>
+<div class="card" style="margin-top:18px"><h3>Part F · Reflection Key: exit ticket</h3>
+<label for="r1"><b>What did I do well in this unit?</b></label><textarea id="r1" rows="2"></textarea>
+<label for="r2" style="display:block;margin-top:10px"><b>How can I improve my Python skills next time?</b></label><textarea id="r2" rows="2"></textarea>
+<p style="margin-top:14px">Next unit: <b>Unit 3, Design Principles of UI/UX</b>. Revise the key words before the next lesson.</p></div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={h:0,f:0,g:0,t:0,A:0,B:0,C:0};
+function upd(){const x=S.h+S.f+S.g+S.t;$('sA').textContent=S.A+'/8';$('sB').textContent=S.B+'/8';$('sC').textContent=S.C+'/12';$('sX').textContent=x+'/4';$('stars').textContent='Stars: '+(x+S.A+S.B+S.C)}
+
+/* ---------- silent clips ---------- */
+const T=(x,y,s,t,c='#fff',a='middle')=>`<text x="${x}" y="${y}" font-family="Fredoka" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const clips={
+intro:[
+{b:'Unit 2',c:'One language, many jobs',s:`<rect width="640" height="360" fill="#0d1320"/><g class="sl"><rect x="150" y="80" width="340" height="150" rx="14" fill="#1d2738"/>${T(175,125,22,'print("Hello, world!")','#ffd479','start')}${T(175,165,22,'&gt;&gt;&gt; Hello, world!','#7CFC9A','start')}</g><rect class="bl" x="400" y="190" width="14" height="24" fill="#7CFC9A"/>`},
+{b:'Sectors',c:'Healthcare, finance, gaming and education all use Python',s:`<rect width="640" height="360" fill="#2f6db5"/>${[['Health','#ff7b84',100],['Finance','#ffd43b',250],['Gaming','#7ee0d0',400],['Education','#c8b6ff',550]].map((d,i)=>`<g class="p${i+1}"><circle cx="${d[2]-10}" cy="150" r="58" fill="${d[1]}"/>${T(d[2]-10,158,22,d[0],'#152033')}</g>`).join('')}`},
+{b:'Why?',c:'Simple, readable code with ready-made libraries',s:`<rect width="640" height="360" fill="#0d1320"/>${['import matplotlib','import turtle','import pandas'].map((t,i)=>`<g class="sl${i?i+1:''}">${T(180,110+i*55,28,t,'#ff7ab2','start')}</g>`).join('')}`}],
+health:[
+{b:'Wearables',c:'A smart watch tracks heart rate and sleep',s:`<rect width="640" height="360" fill="#ffe3e6"/><rect x="270" y="60" width="100" height="240" rx="20" fill="#3a465a"/><rect x="250" y="110" width="140" height="140" rx="26" fill="#152033"/><path class="bt" d="M320 200 L290 170 A18 18 0 0 1 320 150 A18 18 0 0 1 350 170Z" fill="#ff4d6d"/>${T(320,240,20,'72 bpm','#7CFC9A')}<path class="dr" d="M20 300 H200 L215 270 L230 330 L245 290 H620" stroke="#ff4d6d" stroke-width="4" fill="none"/>`},
+{b:'Genome',c:'Scientists read DNA to make personalised medicine',s:`<rect width="640" height="360" fill="#0d1320"/><g class="sp" style="transform-origin:320px 170px">${Array.from({length:12},(_,i)=>`<line x1="${110+i*38}" y1="${170+60*Math.sin(i/1.6)}" x2="${110+i*38}" y2="${170-60*Math.sin(i/1.6)}" stroke="${i%2?'#7ee0d0':'#ffd43b'}" stroke-width="6"/><circle cx="${110+i*38}" cy="${170+60*Math.sin(i/1.6)}" r="9" fill="#ff7ab2"/><circle cx="${110+i*38}" cy="${170-60*Math.sin(i/1.6)}" r="9" fill="#9ad0ff"/>`).join('')}</g>`},
+{b:'Robotic surgery',c:'Python helps tiny robots move with precision',s:`<rect width="640" height="360" fill="#dbe8f8"/><rect x="100" y="260" width="440" height="30" rx="8" fill="#8fa3bf"/><rect x="150" y="60" width="30" height="200" fill="#3a465a"/><g class="ar" style="transform-origin:165px 80px"><rect x="165" y="70" width="230" height="22" rx="10" fill="#2f6db5"/><rect x="385" y="80" width="12" height="120" fill="#2f6db5"/><path d="M380 200 L391 230 L402 200Z" fill="#ffd43b"/></g>`},
+{b:'Drug discovery',c:'Big data turns years of research into months',s:`<rect width="640" height="360" fill="#fff8e1"/>${Array.from({length:24},(_,i)=>`<circle class="p${i%4+1}" cx="${80+(i%8)*68}" cy="${90+Math.floor(i/8)*70}" r="16" fill="${i===13?'#1f8a4c':'#cfd8e3'}"/>`).join('')}<g class="p4"><circle cx="420" cy="160" r="30" fill="none" stroke="#1f8a4c" stroke-width="6"/>${T(420,230,24,'Match found!','#1f8a4c')}</g>`}],
+finance:[
+{b:'Data',c:'Python analyses money data quickly',s:`<rect width="640" height="360" fill="#0d1320"/>${[80,120,100,160,140,200].map((h,i)=>`<rect class="gr" style="animation-delay:${i*.2}s" x="${120+i*70}" y="${300-h}" width="46" height="${h}" fill="#ffd43b"/>`).join('')}`},
+{b:'Trading',c:'Algorithmic trading: rules decide when to buy and sell',s:`<rect width="640" height="360" fill="#0d1320"/><path d="M40 300 H600 M40 40 V300" stroke="#3a465a" stroke-width="3"/><path class="dr" d="M40 260 L120 230 L180 250 L260 180 L320 200 L400 130 L470 150 L560 70" stroke="#5fd68f" stroke-width="6" fill="none"/><g class="p3">${T(260,165,20,'BUY','#5fd68f')}</g><g class="p4">${T(560,55,20,'SELL','#ff7b84')}</g>`},
+{b:'Fraud',c:'Fraud detection spots an unusual payment',s:''}],
+gaming:[
+{b:'Idea',c:'Start with a game idea',s:`<rect width="640" height="360" fill="#2f6db5"/><g class="p1"><circle cx="320" cy="150" r="60" fill="#ffd43b"/><rect x="295" y="205" width="50" height="34" rx="6" fill="#152033"/></g>`},
+{b:'Prototype',c:'Rapid prototyping: build a quick test version',s:`<rect width="640" height="360" fill="#0d1320"/>${['Idea','Prototype','Test','Improve'].map((t,i)=>`<g class="p${i+1}"><circle cx="${110+i*140}" cy="170" r="50" fill="${['#ffd43b','#7ee0d0','#ff7ab2','#9ad0ff'][i]}"/>${T(110+i*140,177,19,t,'#152033')}</g>`).join('')}<path class="dr" d="M165 170 H195 M305 170 H335 M445 170 H475 M530 220 Q320 330 110 220" stroke="#fff" stroke-width="4" fill="none"/>`},
+{b:'Cross-platform',c:'The same game runs on different systems',s:`<rect width="640" height="360" fill="#dbe8f8"/><g class="p1"><rect x="60" y="100" width="190" height="120" rx="8" fill="#152033"/><rect x="40" y="220" width="230" height="14" rx="4" fill="#3a465a"/></g><g class="p2"><rect x="300" y="90" width="90" height="160" rx="16" fill="#152033"/></g><g class="p3"><rect x="430" y="110" width="170" height="110" rx="10" fill="#152033"/></g>${[155,345,515].map((x,i)=>`<g class="p${i+1}"><path d="M${x-16} ${i===1?170:160} l16 -22 l16 22 Z" fill="#ffd43b"/><circle cx="${x}" cy="${i===1?185:175}" r="8" fill="#ff7ab2"/></g>`).join('')}`}],
+future:[
+{b:'AI',c:'AI and machine learning: smart programs',s:`<rect width="640" height="360" fill="#0d1320"/>${[[200,100],[200,180],[200,260],[320,140],[320,220],[440,180]].map(([x,y],i)=>`<circle class="p${i%4+1}" cx="${x}" cy="${y}" r="20" fill="#7ee0d0"/>`).join('')}<path class="dr" d="M200 100 L320 140 L440 180 M200 180 L320 220 L440 180 M200 260 L320 220 M200 100 L320 220 M200 260 L320 140" stroke="#ffd43b" stroke-width="3" fill="none"/>`},
+{b:'IoT',c:'Internet of Things: everyday devices online',s:`<rect width="640" height="360" fill="#2f6db5"/><circle cx="320" cy="170" r="40" fill="#fff"/>${T(320,178,22,'Cloud','#2f6db5')}${[['Lamp',120,80],['Fridge',520,80],['Watch',120,270],['Car',520,270]].map((d,i)=>`<g class="p${i+1}"><line x1="320" y1="170" x2="${d[1]}" y2="${d[2]}" stroke="#ffd43b" stroke-width="3" stroke-dasharray="8 6"/><circle cx="${d[1]}" cy="${d[2]}" r="36" fill="#ffd43b"/>${T(d[1],d[2]+7,18,d[0],'#152033')}</g>`).join('')}`},
+{b:'Careers',c:'Developer, data analyst, AI engineer, game developer, scientist',s:`<rect width="640" height="360" fill="#ffd43b"/>${['Developer','Data analyst','AI engineer','Game dev','Scientist'].map((t,i)=>`<g class="p${i%4+1}"><rect x="${30+i*120}" y="130" width="110" height="80" rx="12" fill="#152033"/>${T(85+i*120,177,16,t)}</g>`).join('')}`}]
+};
+/* fix fraud frame y attribute generated above */
+clips.finance[2].s=`<rect width="640" height="360" fill="#0d1320"/>${['Snacks 12','Bus 5','Book 20','?? 9000','Lunch 15'].map((t,i)=>`<g class="sl${i%3?i%3+1:''}"><rect x="150" y="${40+i*52}" width="340" height="42" rx="8" fill="${i===3?'#ff4d6d':'#1d2738'}"/>${T(170,68+i*52,20,t,'#fff','start')}</g>`).join('')}<g class="bl">${T(560,215,60,'!','#ff4d6d')}</g>`;
+document.querySelectorAll('.player').forEach(p=>{
+ const f=clips[p.dataset.clip],D=4200;let i=0,t=0,run=false,tm;
+ p.innerHTML=`<div class="screen" role="img" aria-label="Silent animated clip">${f.map(x=>`<div class="frame"><svg viewBox="0 0 640 360">${x.s}</svg><div class="badge">${x.b}</div><div class="cap">${x.c}</div></div>`).join('')}</div><div class="ctrl"><button class="pp">Play</button><div class="bar"><i></i></div><small>Silent clip</small><button class="rp">Replay</button></div>`;
+ const fr=p.querySelectorAll('.frame'),bar=p.querySelector('.bar i'),pp=p.querySelector('.pp');
+ const show=n=>fr.forEach((e,j)=>{e.classList.remove('on');if(j===n){void e.offsetWidth;e.classList.add('on')}});
+ function tick(){t+=100;bar.style.width=((i*D+t)/(f.length*D)*100)+'%';if(t>=D){t=0;i++;if(i>=f.length){i=f.length-1;stop();bar.style.width='100%';return}show(i)}}
+ function play(){if(run)return;if(bar.style.width==='100%'){i=0;t=0;show(0)}run=true;pp.textContent='Pause';tm=setInterval(tick,100)}
+ function stop(){run=false;pp.textContent='Play';clearInterval(tm)}
+ pp.onclick=()=>run?stop():play();
+ p.querySelector('.rp').onclick=()=>{stop();i=0;t=0;bar.style.width='0';show(0);play()};
+ show(0);
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!p.dataset.seen){p.dataset.seen=1;play()}}),{threshold:.5}).observe(p);
+});
+
+/* ---------- key word flip cards ---------- */
+const KW={
+health:[['Data','Facts and numbers collected about something'],['Genome sequencing','Reading a person\'s DNA to understand their body'],['Personalised medicine','Treatment made to suit one patient'],['Wearable device','A gadget you wear that tracks health, such as heart rate'],['Histogram','A bar graph that shows how often values appear'],['Library','Ready-made code you can import, such as matplotlib']],
+finance:[['Finance','Managing money, banks and investments'],['Stock','A small share of a company people can buy and sell'],['Algorithmic trading','Rules in a program buy and sell stocks automatically'],['Risk management','Finding and reducing possible money losses'],['Fraud detection','Spotting unusual transactions that may be dishonest'],['Forecasting','Predicting future trends from past data']],
+gaming:[['Game mechanics','The rules of how a game works'],['Prototype','A quick test version of a project'],['Library','Pre-written code for tasks such as graphics and sound'],['Cross-platform','Runs on different operating systems without big changes'],['Integration','Working together with other tools and languages'],['input()','Asks the player to type something']],
+edu:[['Interactive learning','Learning by doing, with instant feedback'],['Single-board computer','A small, low-cost computer used to learn coding'],['Data science','Using data to find useful information'],['Artificial Intelligence (AI)','Computers doing tasks that need human-like thinking'],['Internet of Things (IoT)','Everyday devices connected to the Internet'],['Career','A job you train for and do for a long time']]};
+document.querySelectorAll('[data-kw]').forEach(d=>{d.innerHTML=KW[d.dataset.kw].map(k=>`<button class="flip" aria-label="${k[0]}: tap to see meaning"><div class="in"><div class="fa">${k[0]}</div><div class="ba">${k[1]}</div></div></button>`).join('');d.onclick=e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('f')}});
+
+/* ---------- pattern questions ---------- */
+const QA={
+health:[['Which person walks the most?',['ID 1','ID 5','ID 7'],1],['Which person walks the least?',['ID 2','ID 4','ID 7'],1],['Do people who walk more sleep more?',['Yes, they sleep more','No, they sleep less','There is no data'],0],['What is the average of the 10 step values in the code?',['6750','7500','10000'],0]],
+finance:[['Did the price go up or down overall?',['Up','Down','Stayed the same'],0],['On which day did the closing price drop?',['Day 2','Day 4','Day 5'],0],['Is volume traded rising or falling?',['Rising','Falling','Same every day'],0],['What was the average closing price?',['112.8','110','120'],0]]};
+document.querySelectorAll('[data-qa]').forEach(d=>{const k=d.dataset.qa;d.innerHTML=QA[k].map((q,i)=>`<div class="r"><p>${i+1}. ${q[0]}</p><label for="qa-${k}${i}" style="position:absolute;left:-9999px">Answer</label><select id="qa-${k}${i}"><option value="">Choose…</option>${q[1].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div>`).join('')+`<button data-chk="${k}">Check answers</button>`});
+document.addEventListener('click',e=>{const k=e.target.dataset.chk;if(!k)return;let ok=0;QA[k].forEach((q,i)=>{const s=$(`qa-${k}${i}`),g=+s.value===q[2]&&s.value!=='';s.style.borderColor=g?'var(--good)':'var(--bad)';ok+=g});const fb=$('fb-'+k),all=ok===QA[k].length;fb.className='fb '+(all?'ok':'no');fb.textContent=all?'All correct! You read the data like a data analyst. Star earned.':ok+' of '+QA[k].length+' correct. Look at the table and chart again.';if(all){S[k[0]]=1;upd()}});
+
+/* ---------- histogram ---------- */
+const steps=[10000,5000,8000,3000,12000,7000,4000,5500,9500,3500];
+function histo(show){const mn=3000,w=(12000-3000)/5,c=[0,0,0,0,0];steps.forEach(s=>c[Math.min(4,Math.floor((s-mn)/w))]++);
+ let g=`<text x="210" y="20" text-anchor="middle" font-family="Fredoka" font-size="16" fill="currentColor">Distribution of Daily Steps</text><line x1="40" y1="220" x2="400" y2="220" stroke="currentColor"/><line x1="40" y1="30" x2="40" y2="220" stroke="currentColor"/>`;
+ [0,1,2,3].forEach(v=>g+=`<text x="32" y="${224-v*50}" text-anchor="end" font-size="12" fill="currentColor">${v}</text>`);
+ if(show)c.forEach((n,i)=>g+=`<rect x="${42+i*71.6}" y="${220-n*50}" width="70" height="${n*50}" fill="#2f6db5" stroke="#fff"><animate attributeName="height" from="0" to="${n*50}" dur=".7s"/><animate attributeName="y" from="220" to="${220-n*50}" dur=".7s"/></rect>`);
+ [3000,4800,6600,8400,10200,12000].forEach((v,i)=>g+=`<text x="${42+i*71.6}" y="236" text-anchor="middle" font-size="11" fill="currentColor">${v}</text>`);
+ g+=`<text x="220" y="254" text-anchor="middle" font-size="13" fill="currentColor">Steps</text>`;$('histo').innerHTML=g}
+histo(false);
+$('runH').onclick=()=>{histo(true);$('conH').textContent='>>> python steps.py\n[graph window opened]\nAverage steps: 6750.0';S.t||0};
+
+/* ---------- budget ---------- */
+function bud(){const v=[0,1,2,3].map(i=>Math.max(0,+$('b'+i).value||0)),sp=v[1]+v[2]+v[3],sv=v[0]-sp;
+ $('budCode').innerHTML=`pocket_money = <span class="num">${v[0]}</span>\nsnacks = <span class="num">${v[1]}</span>\ngames = <span class="num">${v[2]}</span>\ngift = <span class="num">${v[3]}</span>\n\nspent = snacks + games + gift\nsaved = pocket_money - spent\n\n<span class="fn">print</span>(<span class="str">"Spent:"</span>, spent)\n<span class="fn">print</span>(<span class="str">"I can save"</span>, saved, <span class="str">"riyals this week"</span>)`;
+ const tot=Math.max(v[0],sp)||1;$('m1').style.width=v[1]/tot*100+'%';$('m2').style.width=v[2]/tot*100+'%';$('m3').style.width=v[3]/tot*100+'%';$('m4').style.width=Math.max(0,sv)/tot*100+'%';return[sp,sv]}
+[0,1,2,3].forEach(i=>$('b'+i).addEventListener('input',bud));bud();
+$('runB').onclick=()=>{const[sp,sv]=bud();$('conB').textContent=`>>> python budget.py\nSpent: ${sp}\nI can save ${sv} riyals this week`+(sv<0?'\n# Careful: you spent more than you have!':'')};
+
+/* ---------- stock charts ---------- */
+const op=[100,110,109,112,115],cl=[110,108,111,115,120],vol=[15000,18000,20000,25000,30000];
+function stocks(show){const X=i=>60+i*80,Y=v=>200-(v-95)*6;let g=`<text x="230" y="18" text-anchor="middle" font-family="Fredoka" font-size="15" fill="currentColor">Opening and Closing Prices Over Days</text><line x1="40" y1="200" x2="400" y2="200" stroke="currentColor"/><line x1="40" y1="30" x2="40" y2="200" stroke="currentColor"/>`;
+ [100,110,120].forEach(v=>g+=`<text x="34" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="currentColor">${v}</text><line x1="40" x2="400" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".15"/>`);
+ [1,2,3,4,5].forEach((d,i)=>g+=`<text x="${X(i)}" y="216" text-anchor="middle" font-size="12" fill="currentColor">Day ${d}</text>`);
+ if(show){g+=`<polyline points="${op.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#2f6db5" stroke-width="4" stroke-dasharray="600" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="1.5s"/></polyline><polyline points="${cl.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#f4a261" stroke-width="4" stroke-dasharray="600"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="1.5s"/></polyline><text x="${X(4)-4}" y="${Y(115)+18}" font-size="12" fill="#2f6db5" text-anchor="end">Opening</text><text x="${X(4)-4}" y="${Y(120)-6}" font-size="12" fill="#f4a261" text-anchor="end">Closing</text>`}
+ $('lineC').innerHTML=g;
+ let b=`<text x="230" y="16" text-anchor="middle" font-family="Fredoka" font-size="15" fill="currentColor">Volume Traded</text><line x1="40" y1="140" x2="400" y2="140" stroke="currentColor"/>`;
+ vol.forEach((v,i)=>{const h=v/30000*110;b+=`<text x="${X(i)}" y="156" text-anchor="middle" font-size="12" fill="currentColor">Day ${i+1}</text>`;if(show)b+=`<rect x="${X(i)-22}" y="${140-h}" width="44" height="${h}" fill="#5fd68f"><animate attributeName="height" from="0" to="${h}" dur=".8s"/><animate attributeName="y" from="140" to="${140-h}" dur=".8s"/></rect><text x="${X(i)}" y="${134-h}" text-anchor="middle" font-size="11" fill="currentColor">${v/1000}k</text>`});
+ $('barC').innerHTML=b}
+stocks(false);
+$('runS').onclick=()=>{stocks(true);$('conS').textContent='>>> python stocks.py\nAverage closing price: 112.8\nHighest volume traded: 30000\n[graph window opened]'};
+
+/* ---------- text adventure terminal ---------- */
+const progs={
+cave:`<span class="fn">print</span>(<span class="str">"You are in a dark cave."</span>)
+<span class="fn">print</span>(<span class="str">"Do you go LEFT or RIGHT?"</span>)
+choice = <span class="fn">input</span>(<span class="str">"Type left or right: "</span>)
+
+<span class="kwd">if</span> choice == <span class="str">"left"</span>:
+    <span class="fn">print</span>(<span class="str">"You find a treasure chest! You win!"</span>)
+<span class="kwd">elif</span> choice == <span class="str">"right"</span>:
+    <span class="fn">print</span>(<span class="str">"A sleepy dragon wakes up! Run!"</span>)
+<span class="kwd">else</span>:
+    <span class="fn">print</span>(<span class="str">"You stand still... nothing happens."</span>)`,
+quiz:`score = <span class="num">0</span>
+
+<span class="kwd">for</span> question <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">3</span>):
+    answer = <span class="fn">input</span>(<span class="str">"What is 5 + 5? "</span>)
+    <span class="kwd">if</span> answer == <span class="str">"10"</span>:
+        score = score + <span class="num">1</span>
+        <span class="fn">print</span>(<span class="str">"Correct!"</span>)
+    <span class="kwd">else</span>:
+        <span class="fn">print</span>(<span class="str">"Try again next time"</span>)
+
+<span class="fn">print</span>(<span class="str">"Your score:"</span>, score)`};
+const out=$('tOut'),tin=$('tIn');let step=null,qn=0,sc=0,played={};
+const say=s=>{out.textContent+=s+'\n';out.scrollTop=out.scrollHeight};
+function ask(p,fn){say(p.replace(/\n$/,''));out.textContent=out.textContent.replace(/\n$/,'');step=fn;tin.disabled=false;tin.focus({preventScroll:true})}
+function start(g){$('gCode').innerHTML=progs[g];$('gName').textContent=g+'.py';out.textContent='>>> python '+g+'.py\n';
+ if(g==='cave'){say('You are in a dark cave.');say('Do you go LEFT or RIGHT?');ask('Type left or right: ',a=>{if(a==='left')say('You find a treasure chest! You win!');else if(a==='right')say('A sleepy dragon wakes up! Run!');else say('You stand still... nothing happens.');end('cave')})}
+ else{qn=0;sc=0;const q=()=>ask('What is 5 + 5? ',a=>{if(a==='10'){sc++;say('Correct!')}else say('Try again next time');if(++qn<3)q();else{say('Your score: '+sc);end('quiz')}});q()}}
+function end(g){say('>>> program finished');tin.disabled=true;step=null;played[g]=1;if(played.cave&&played.quiz&&!S.g){S.g=1;upd();say('# Star earned for running both games!')}}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>start(b.dataset.g));
+$('tForm').onsubmit=e=>{e.preventDefault();if(!step)return;const a=tin.value;tin.value='';out.textContent+=a+'\n';const f=step;step=null;f(a)};
+$('gCode').innerHTML=progs.cave;
+$('rooms').innerHTML=[1,2,3].map(r=>`<tr><td><b>Room ${r}</b></td>${['sees','choices','happens'].map(c=>`<td><textarea id="rm${r}${c}" aria-label="Room ${r} ${c}"></textarea></td>`).join('')}</tr>`).join('');
+
+/* ---------- turtle ---------- */
+const cv=$('turt'),cx=cv.getContext('2d');let anim;
+function tcode(){const[r,f,a]=['tR','tF','tA'].map(i=>$(i).value);$('vR').textContent=r;$('vF').textContent=f;$('vA').textContent=a;
+ $('tCode').innerHTML=`<span class="com"># Art: a pattern with the turtle library</span>\n<span class="kwd">import</span> turtle\nt = turtle.<span class="fn">Turtle</span>()\n<span class="kwd">for</span> i <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">${r}</span>):\n    t.<span class="fn">forward</span>(<span class="num">${f}</span>)\n    t.<span class="fn">right</span>(<span class="num">${a}</span>)`}
+function tdraw(){clearTimeout(anim);const r=+$('tR').value,f=+$('tF').value,a=+$('tA').value,col=$('tC').value;
+ let x=0,y=0,h=0;const pts=[[0,0]];for(let i=0;i<r;i++){x+=f*Math.cos(h);y+=f*Math.sin(h);h+=a*Math.PI/180;pts.push([x,y])}
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),hh=Math.max(...ys)-Math.min(...ys),sc=Math.min(3,480/Math.max(w,hh,1)),ox=300-(Math.max(...xs)+Math.min(...xs))/2*sc,oy=300-(Math.max(...ys)+Math.min(...ys))/2*sc;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=reduce?r:0;
+ function fr(){k=Math.min(r,k+1);cx.fillStyle='#fffdf5';cx.fillRect(0,0,600,600);cx.lineWidth=2.5;cx.lineCap='round';
+  for(let tt=0;tt<k;tt++){cx.strokeStyle=col==='rainbow'?`hsl(${tt/r*360},80%,50%)`:col;cx.beginPath();cx.moveTo(ox+pts[tt][0]*sc,oy+pts[tt][1]*sc);cx.lineTo(ox+pts[tt+1][0]*sc,oy+pts[tt+1][1]*sc);cx.stroke()}
+  const p=pts[k];cx.fillStyle='#1f8a4c';cx.beginPath();cx.arc(ox+p[0]*sc,oy+p[1]*sc,9,0,7);cx.fill();
+  if(k<r)anim=setTimeout(fr,Math.max(25,2500/r))}
+ fr()}
+['tR','tF','tA'].forEach(i=>$(i).addEventListener('input',tcode));tcode();
+$('draw').onclick=tdraw;
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const[r,f,a]=b.dataset.pre.split(',');$('tR').value=r;$('tF').value=f;$('tA').value=a;tcode();tdraw()});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){tdraw();o.disconnect()}}),{threshold:.4}).observe(cv);
+$('tn').addEventListener('input',()=>{$('tn1').textContent=$('tn2').textContent=$('tn').value});
+$('runT').onclick=()=>{const n=+$('tn').value||7;$('conT').textContent='>>> python times.py\n'+Array.from({length:10},(_,i)=>`${n} x ${i+1} = ${n*(i+1)}`).join('\n');if(!S.t){S.t=1;upd()}};
+$('subj').innerHTML=['Math','Science','Art','English','Social Studies'].map((s,i)=>`<tr><td><b>${s}</b></td><td><textarea id="sj${i}" rows="2" aria-label="${s} project idea"></textarea></td></tr>`).join('');
+
+/* ---------- careers ---------- */
+const cars=[['Software developer','Builds apps and programs. Python helps write and test code quickly.'],['Data analyst','Finds patterns in data. Python reads big data sets and draws graphs with matplotlib.'],['AI engineer','Creates smart systems. Python is a leading language for machine learning.'],['Game developer','Designs and codes games. Python helps with rapid prototyping and game tools.'],['Scientist / researcher','Uses Python for research, like studying DNA or testing new medicines.']];
+$('car').innerHTML=cars.map((c,i)=>`<button data-c="${i}">${c[0]}</button>`).join('');
+$('car').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('car').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('carOut').innerHTML=`<b>${cars[b.dataset.c][0]}:</b> ${cars[b.dataset.c][1]}`};
+document.querySelector('#dec tbody').innerHTML=cars.map((c,r)=>`<tr><td>${c[0]}</td>${[0,1,2].map(k=>`<td><select id="d${r}${k}" aria-label="${c[0]} score ${k+1}">${[1,2,3,4,5].map(n=>`<option${n===3?' selected':''}>${n}</option>`).join('')}</select></td>`).join('')}<td><b id="dt${r}">9</b></td></tr>`).join('');
+function dec(){let best=-1,bi=0;cars.forEach((c,r)=>{const t=[0,1,2].reduce((s,k)=>s+ +$(`d${r}${k}`).value,0);$('dt'+r).textContent=t;if(t>best){best=t;bi=r}});$('decFb').textContent='Your best fit right now: '+cars[bi][0]+' ('+best+' points)'}
+$('dec').addEventListener('change',dec);dec();
+
+/* ---------- thinking keys ---------- */
+const keys=[
+['crit','Perspectives Key','Should hospitals let Python programs help doctors make decisions? Write one view for YES and one for NO.'],
+['crit','Consequences Key','A bank\'s fraud detection program stops a strange payment. What happens next? Write a chain of 3 results.'],
+['crit','Three Why\'s Key','"Game makers build a prototype first." Why? Why? Why? Find the deepest reason.'],
+['crit','Brick Wall Key','What walls stop students from learning to code? Write two walls and ideas to get past them.'],
+['crea','BAR Key','Redesign a wearable health device. B: make one part Bigger. A: Add something. R: Replace something.'],
+['crea','Reverse Key','How could we make Python HARD to learn? Flip each answer into a tip for making it easy.'],
+['crea','Combination Key','Combine Python with a subject or object (football, plants, a lunch box). What new project do you get?'],
+['crea','Inventions Key','Invent a Python-powered device that helps your school. What does it do and what data does it use?']];
+$('kg').innerHTML=keys.map((k,i)=>`<div class="kc"><span class="t ${k[0]}">${k[0]==='crit'?'Critical thinking':'Creative thinking'}</span><h3>${k[1]}</h3><p>${k[2]}</p><textarea id="key${i}" rows="3" aria-label="${k[1]} answer"></textarea></div>`).join('');
+
+/* ---------- Part A matching (worksheets 2.3 + 2.4 style) ---------- */
+const A=[['Game mechanics','The rules of how a game works'],['Prototype','A quick test version of a project'],['Cross-platform','Runs on different operating systems without big changes'],['Integration','Working together with other tools and languages'],['Interactive learning','Learning by doing, with instant feedback'],['Single-board computer','A small, low-cost computer used to learn coding'],['Data science','Using data to find useful information'],['Internet of Things (IoT)','Everyday devices connected to the Internet']];
+const mix=[3,6,0,5,2,7,1,4];
+$('wsA').innerHTML=A.map((a,i)=>`<div class="r"><span><b>${i+1}. ${a[0]}</b></span><label for="wa${i}" style="position:absolute;left:-9999px">Meaning</label><select id="wa${i}"><option value="">Choose the meaning…</option>${mix.map(j=>`<option value="${j}">${A[j][1]}</option>`).join('')}</select></div>`).join('');
+$('chkA').onclick=()=>{let ok=0;A.forEach((a,i)=>{const s=$('wa'+i),g=s.value!==''&&+s.value===i;s.style.borderColor=g?'#5fd68f':'#ff7b84';ok+=g});S.A=ok;upd();$('fbA').className='fb';$('fbA').style.color=ok===8?'#5fd68f':'#ffd43b';$('fbA').textContent=ok+' of 8 correct.'};
+
+/* ---------- Part B fill blanks ---------- */
+const B=[['The rules of how a game works are called game ___.','mechanics'],['A quick test version of a project is a ___.','prototype'],['Software that runs on different operating systems is ___.','cross-platform'],['___ provide pre-written code for graphics and sound.','Libraries'],['Python is easy to learn because its syntax is simple and ___.','readable'],['Python\'s ___ library can draw shapes and patterns.','turtle'],['Everyday devices connected to the Internet are called the Internet of ___.','Things'],['AI stands for Artificial ___.','Intelligence']];
+const bank=['mechanics','prototype','Libraries','cross-platform','readable','turtle','Things','Intelligence'];
+$('wsB').innerHTML=B.map((b,i)=>`<div class="r"><span>${i+1}. ${b[0].replace('___','<b>_____</b>')}</span><label for="wb${i}" style="position:absolute;left:-9999px">Answer</label><select id="wb${i}"><option value="">Choose…</option>${bank.map(w=>`<option>${w}</option>`).join('')}</select></div>`).join('');
+$('chkB').onclick=()=>{let ok=0;B.forEach((b,i)=>{const s=$('wb'+i),g=s.value===b[1];s.style.borderColor=g?'#5fd68f':'#ff7b84';ok+=g});S.B=ok;upd();$('fbB').className='fb';$('fbB').style.color=ok===8?'#5fd68f':'#ffd43b';$('fbB').textContent=ok+' of 8 correct.'};
+
+/* ---------- Part C MCQ ---------- */
+const qs=[
+['What does genome sequencing help to achieve?',['Faster video games','Personalised medicine made for one patient','Cheaper bank accounts','Better school timetables'],1],
+['Which of these is a wearable health device?',['A smart watch that tracks heart rate','A printer','A keyboard','A router'],0],
+['How does Python help drug discovery?',['It sells medicines online','It handles big data fast so research takes months, not years','It replaces all doctors','It makes pills taste better'],1],
+['What does a histogram show?',['How often values appear','A map of a city','The order of events','A list of names'],0],
+['What is fraud detection?',['Spotting unusual transactions that may be dishonest','Printing money','Buying stocks every day','Saving pocket money'],0],
+['What is algorithmic trading?',['Trading cards at school','Using rules in a program to buy and sell stocks automatically','Counting coins by hand','Writing a budget on paper'],1],
+['Which function finds the highest value in a list?',['len()','sum()','max()','print()'],2],
+['What does input() do?',['Prints text on the screen','Asks the player to type something','Draws a graph','Ends the program'],1],
+['Why is play-testing useful?',['It finds problems and ideas to improve the game','It makes the game longer','It deletes bugs automatically','It changes the game\'s language'],0],
+['<pre>score = 0\nfor q in range(3):\n    score = score + 1\nprint(score)</pre>What does this program print?',['0','1','3','5'],2],
+['<pre>pocket_money = 50\nspent = 15 + 10 + 12\nprint(pocket_money - spent)</pre>What does this program print?',['13','37','50','23'],0],
+['Which future field uses Python to build smart programs?',['AI and machine learning','Hand weaving','Paper printing','Gardening by hand'],0]];
+$('mcq').innerHTML=qs.map((q,i)=>`<div class="q"><div style="font-weight:800;margin-bottom:8px">${i+1}. ${q[0]}</div><div class="opts" data-q="${i}">${q[1].map((o,j)=>`<button data-o="${j}">${String.fromCharCode(97+j)}. ${o}</button>`).join('')}</div><div class="fb" id="qf${i}"></div></div>`).join('');
+const done=new Set();
+$('mcq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.parentElement.dataset.q;if(done.has(g))return;done.add(g);const c=qs[g][2],ok=+b.dataset.o===c;b.parentElement.children[c].classList.add('right');if(!ok)b.classList.add('wrong');const fb=$('qf'+g);fb.style.color=ok?'#5fd68f':'#ff7b84';fb.textContent=ok?'Correct!':'The right answer is shown in green.';if(ok)S.C++;upd()};
+
+/* ---------- rubric ---------- */
+const rub=[['Python in sectors','I can name one sector','I can explain how Python helps two sectors','I can explain how Python helps all four sectors with examples'],['Reading data','I need help reading the chart','I can find the highest and lowest values','I can describe patterns and what they mean'],['Writing code','I copied the code','I changed numbers to make it my own','I added new choices, a score or lives to my program'],['Future thinking','I chose a career','I explained how Python helps that career','I linked my career to AI, IoT or data science']];
+$('rub').innerHTML=rub.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${[1,2,3].map(j=>`<td><label><input type="radio" name="rb${i}" id="rb${i}${j}">${r[j]}</label></td>`).join('')}</tr>`).join('');
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

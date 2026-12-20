@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lights, Camera, Story! Grade 5 video production</title>
+<meta name="claude:search" content="An interactive Grade 5 ICT lesson on the fundamentals of video production: storytelling, character development, plot, storyboarding, script writing and camera techniques. Students watch silent animated clips, try a virtual camera lab, use thinking keys such as Purpose, Three Why's, Decision and BAR, and finish with a scored quiz and self-assessment. It works like a digital lesson workbook or e-learning module with a film studio look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17141a);--ink:light-dark(#1d1a22,#f4efe8);--soft:light-dark(#5d5866,#bdb6c4);--card:light-dark(#ffffff,#231f28);--line:light-dark(#e8e0d4,#3a3441);--red:#e63946;--red2:light-dark(#c1121f,#ff6b74);--teal:light-dark(#0b8a8a,#3fd0c9);--sun:#ffc93c;--good:light-dark(#1f8a4c,#5fd68f);--bad:light-dark(#c1121f,#ff7b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:22px}
+section{padding:56px 16px}.wrap{max-width:1140px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:800}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+textarea,input,select{font:16px Nunito,sans-serif;width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px;background:var(--sun);color:#1d1a22}
+.key{border-left:6px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card));border-radius:14px;padding:16px 18px;margin:22px 0}
+.key b.k{font-family:Fredoka;color:var(--teal);font-size:19px}
+.fb{font-weight:800;min-height:1.5em;margin-top:8px}.ok{color:var(--good)}.no{color:var(--bad)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#1d1a22;color:#fff;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:8px 12px;border-radius:99px}
+nav a:hover{background:var(--red)}
+#stars{margin-left:auto;flex:none;background:var(--sun);color:#1d1a22;border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px}
+</style>
+<nav aria-label="Lesson sections">
+<a href="#start">Start</a><a href="#story">1 Story</a><a href="#characters">2 Characters</a><a href="#plot">3 Plot</a><a href="#storyboard">4 Storyboard</a><a href="#script">5 Script</a><a href="#camera">6 Camera</a><a href="#keys">Thinking keys</a><a href="#quiz">Assessment</a><a href="#project">Project</a>
+<span id="stars">Stars: 0</span>
+</nav>
+
+<style>
+#start{background:var(--red);color:#fff;padding-top:40px}
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.hero h1{font-size:clamp(40px,7vw,64px)}
+.hero p{font-size:18px;max-width:56ch}
+.obj{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.obj li{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 14px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.flow span{background:#fff;color:#1d1a22;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
+</style>
+<section id="start">
+<div class="wrap hero">
+<div>
+<span class="tag">Grade 5 ICT · Unit 3</span>
+<h1>Lights, Camera, Story!</h1>
+<p>Video production is how people create videos: planning, filming and editing. Producers work together to tell stories with moving pictures and sound, like making a movie or a TV show.</p>
+<ul class="obj">
+<li><b>I can</b> plan a story with a beginning, middle and end.</li>
+<li><b>I can</b> create characters with feelings, personality and goals.</li>
+<li><b>I can</b> make a storyboard and write a simple script.</li>
+<li><b>I can</b> choose camera shots and movements that help my story.</li>
+</ul>
+<div class="flow" aria-label="Lesson flow"><span>Warm-up 5 min</span><span>Story 10</span><span>Storyboard &amp; script 10</span><span>Camera lab 10</span><span>Thinking keys 5</span><span>Assessment 5</span></div>
+</div>
+<div class="player" data-clip="intro"></div>
+</div>
+</section>
+
+<style>
+.player{background:#111;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#fff}
+.screen{position:relative;aspect-ratio:16/9;background:#87ceeb;overflow:hidden}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.frame.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font:700 clamp(14px,2.2vw,19px)/1.3 Fredoka,sans-serif;text-align:center}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);border-radius:8px;padding:2px 10px;font:600 14px Fredoka;color:#fff}
+.ctrl{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1d1a22}
+.ctrl button{background:#fff;color:#111;border:0;min-width:44px;padding:6px 12px}
+.bar{flex:1;height:8px;background:#444;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun)}
+.ctrl small{font-size:13px;color:#ccc;flex:none}
+/* animation helpers inside clips */
+@keyframes fly{0%{transform:translate(-120px,0)}100%{transform:translate(0,0)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes drop{0%{transform:translateY(-140px)}70%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes rise{from{transform:translateY(40px)}to{transform:translateY(0)}}
+@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes clap{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-24deg)}}
+.on .a-fly{animation:fly 1.6s ease-out both}
+.on .a-bob{animation:bob 1.2s ease-in-out infinite}
+.on .a-drop1{animation:drop 1s ease-in .2s both}.on .a-drop2{animation:drop 1s ease-in 1s both}.on .a-drop3{animation:drop 1s ease-in 1.8s both}
+.on .a-rise{animation:rise 3s ease-out .6s both}
+.on .a-draw{stroke-dasharray:600;animation:draw 2.2s ease-out both}
+.on .a-pop{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out both}
+.on .a-pop2{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out 1.2s both}
+.on .a-pop3{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out 2.2s both}
+.on .a-blink{animation:blink 1s infinite}
+.on .a-spin{transform-box:fill-box;transform-origin:center;animation:spin 2s linear infinite}
+.on .a-clap{transform-box:fill-box;transform-origin:0 100%;animation:clap 1.4s ease-in-out infinite}
+</style>
+
+<style>
+#warm{background:var(--sun);color:#1d1a22}
+#warm .key{background:#fff;color:#1d1a22}
+#warm textarea{background:#fff;color:#1d1a22}
+</style>
+<section id="warm">
+<div class="wrap">
+<span class="tag" style="background:#1d1a22;color:#fff">Warm-up</span>
+<h2>Why do we make videos?</h2>
+<div class="grid">
+<div class="key"><b class="k">Purpose Key</b><p>Before we start, decide what you really want to achieve. What is the <b>goal</b> of a short school video?</p><textarea id="w-purpose" rows="3" placeholder="My video's purpose is to…"></textarea></div>
+<div class="key"><b class="k">Question Key</b><p>Ask a big question that cannot be answered with yes or no. Example: <i>How can a 2-minute video change how people think?</i></p><textarea id="w-question" rows="3" placeholder="My big question is…"></textarea></div>
+</div>
+</div>
+</section>
+
+<style>
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.bme{display:grid;gap:10px;margin:14px 0}
+.bme div{border-radius:12px;padding:10px 14px;color:#1d1a22}
+.order li{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 8px;margin:6px 0}
+.order li span{flex:1}
+.order button{min-height:40px;min-width:44px;padding:4px}
+.order{padding:0;list-style:none}
+</style>
+<section id="story">
+<div class="wrap">
+<span class="tag">Part 1 · Storytelling</span>
+<h2>Every story needs a beginning, a middle and an end</h2>
+<p>Storytelling shares experiences, ideas and feelings. It can entertain, teach or inspire. Watch the silent clip of <b>The Thirsty Crow</b> and notice how the story is built.</p>
+<div class="two">
+<div class="player" data-clip="crow"></div>
+<div>
+<h3>Narrative structure</h3>
+<div class="bme">
+<div style="background:#ffd6d9"><b>Beginning:</b> set the place and introduce the characters.</div>
+<div style="background:#fff0bf"><b>Middle:</b> the plot, the main part of the story, happens here.</div>
+<div style="background:#c9f2ef"><b>End:</b> finish the story so viewers learn the ending.</div>
+</div>
+<h3>Tips to keep in mind</h3>
+<ul><li>Keep your story simple.</li><li>Plan the beginning, middle and end <b>before</b> filming.</li><li>Make sure the ending makes sense.</li></ul>
+</div>
+</div>
+<div class="card" style="margin-top:24px">
+<h3>Activity: put the crow's story in order</h3>
+<p>Use the arrows to move the events into the right order, then check.</p>
+<ol class="order" id="seq"></ol>
+<button id="seqCheck">Check my order</button>
+<div class="fb" id="seqFb" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+#characters{background:color-mix(in srgb,var(--teal) 12%,var(--bg))}
+.cc{border-radius:18px;padding:20px;background:var(--card);border:3px solid var(--teal);text-align:center}
+.cc svg{width:150px;height:170px}
+.cc h3{color:var(--teal);margin-top:8px}
+.fields{display:grid;gap:10px}
+.fields label{font-weight:800;font-size:15px}
+</style>
+<section id="characters">
+<div class="wrap">
+<span class="tag">Part 2 · Character development</span>
+<h2>Give your characters a personality</h2>
+<p>Great characters make viewers care. Make them interesting, with their own likes and dislikes.</p>
+<div class="grid" style="margin:16px 0">
+<div class="card"><b>Feelings</b><br>Show how they feel (happy, sad or angry) so viewers connect.</div>
+<div class="card"><b>Personality</b><br>Are they brave, funny or kind?</div>
+<div class="card"><b>Goal</b><br>What do they want or need? What is their purpose in the story?</div>
+<div class="card"><b>Change</b><br>The best characters learn, inspire and grow through the story.</div>
+</div>
+<div class="two">
+<div class="card fields">
+<h3>Build a character</h3>
+<label for="c-name">Name and age</label><input id="c-name" value="Salem, 11">
+<label for="c-trait">Personality</label><select id="c-trait"><option>brave</option><option>funny</option><option>kind</option><option>curious</option><option>shy</option></select>
+<label for="c-feel">Feeling at the start</label><select id="c-feel"><option value="happy">happy</option><option value="sad">sad</option><option value="angry">angry</option><option value="worried">worried</option></select>
+<label for="c-like">Likes and dislikes</label><input id="c-like" value="Likes camels, dislikes sandstorms">
+<label for="c-want">What does the character want?</label><input id="c-want" value="To find his lost camel before sunset">
+<label for="c-change">How does the character change?</label><input id="c-change" value="He learns to ask friends for help">
+</div>
+<div>
+<div class="cc" id="cc" aria-live="polite"></div>
+<div class="key"><b class="k">In Common Key</b><p>Think of your character and yourself. Write two things you have <b>in common</b>.</p><textarea id="k-common" rows="2"></textarea></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.coaster{position:relative;aspect-ratio:2.6/1;background:linear-gradient(#bfe8ff,#eaf8ff);border-radius:18px;overflow:hidden}
+.coaster svg{position:absolute;inset:0;width:100%;height:100%}
+#cart{offset-path:path("M20 200 C 120 200 140 60 230 60 S 330 170 400 170 S 520 20 600 30 S 720 220 780 200 L 900 200");offset-rotate:auto;animation:ride 9s linear infinite}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.coaster .lab{font:600 15px Fredoka;fill:#1d1a22}
+</style>
+<section id="plot">
+<div class="wrap">
+<span class="tag">Part 3 · Plot progression</span>
+<h2>A plot is like a roller coaster</h2>
+<p>Think of the plot as the path your characters walk on. Exciting ups and some downs keep your viewers watching.</p>
+<div class="coaster" role="img" aria-label="A cart rides a roller coaster with ups and downs labelled start, challenge, problem gets worse, big moment and ending">
+<svg viewBox="0 0 920 260" preserveAspectRatio="none">
+<path d="M20 200 C 120 200 140 60 230 60 S 330 170 400 170 S 520 20 600 30 S 720 220 780 200 L 900 200" fill="none" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+<path d="M0 240 H920" stroke="#1d1a22" stroke-width="4"/>
+<g id="cart"><rect x="-22" y="-26" width="44" height="22" rx="6" fill="#ffc93c" stroke="#1d1a22" stroke-width="3"/><circle cx="-12" cy="-2" r="5" fill="#1d1a22"/><circle cx="12" cy="-2" r="5" fill="#1d1a22"/></g>
+<text class="lab" x="20" y="228">Start</text><text class="lab" x="190" y="45">Challenge</text><text class="lab" x="350" y="200">Problem gets worse</text><text class="lab" x="560" y="18" dy="12">Big moment</text><text class="lab" x="800" y="228">Ending</text>
+</svg>
+</div>
+<div class="grid" style="margin-top:20px">
+<div class="card"><b>Be creative</b><br>A magical adventure, a funny mishap or a mystery.</div>
+<div class="card"><b>Make it engaging</b><br>Add events or challenges that move the story forward.</div>
+<div class="card"><b>Resolve the conflict</b><br>Show how the characters solve their problem.</div>
+</div>
+<div class="two" style="margin-top:8px">
+<div class="key"><b class="k">Brick Wall Key</b><p>What <b>wall</b> stands in your character's way? List the problem, then ideas to get past it.</p>
+<label for="k-wall">The wall (problem)</label><input id="k-wall" placeholder="A sandstorm hides the camel's tracks">
+<label for="k-over" style="display:block;margin-top:8px">Ways over the wall</label><textarea id="k-over" rows="3" placeholder="Ask a friend with binoculars, follow the camel bell…"></textarea></div>
+<div class="key"><b class="k">Consequences Key</b><p>What happens <b>because</b> your character makes a choice? Write a chain of results.</p>
+<input id="k-c1" placeholder="He asks his sister for help →"><input id="k-c2" placeholder="→ she spots the camel from the hill" style="margin-top:8px"><input id="k-c3" placeholder="→ they become a great team" style="margin-top:8px"></div>
+</div>
+<div class="card" style="margin-top:10px">
+<h3>Hands-on hub: plan your story</h3>
+<div class="grid">
+<div><label for="p-theme"><b>1. Theme</b></label><select id="p-theme"><option>Adventure</option><option>Mystery</option><option>Comedy</option></select></div>
+<div><label for="p-b"><b>2. Beginning</b> (characters, place, main idea)</label><textarea id="p-b" rows="3"></textarea></div>
+<div><label for="p-m"><b>3. Middle</b> (challenges, exciting moments)</label><textarea id="p-m" rows="3"></textarea></div>
+<div><label for="p-e"><b>4. End</b> (a meaningful ending)</label><textarea id="p-e" rows="3"></textarea></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#storyboard{background:#1d1a22;color:#fff}
+#storyboard .card{background:#2a2530;border-color:#3e3746;color:#fff}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:18px 0}
+.steps div{background:var(--sun);color:#1d1a22;border-radius:14px;padding:14px}
+.steps b{font-family:Fredoka;font-size:20px;display:block}
+.panels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.pn{background:#fff;color:#1d1a22;border-radius:12px;padding:8px;text-align:center;border:3px solid transparent}
+.pn svg{width:100%;height:auto;display:block}
+.pn select{margin-top:6px;font-size:15px;padding:6px}
+</style>
+<section id="storyboard">
+<div class="wrap">
+<span class="tag">Part 4 · Storyboarding</span>
+<h2>Storyboards are like comics for videos</h2>
+<p>A storyboard is a set of drawings that show each scene before filming. It helps you organise ideas and makes making the video easier.</p>
+<div class="two">
+<div class="player" data-clip="board"></div>
+<div class="steps" style="margin:0">
+<div><b>1 · Draw your scene</b>Simple drawings or stick figures that match each scene.</div>
+<div><b>2 · Add your notes</b>Under each drawing, write what happens and important details.</div>
+<div><b>3 · Number your scenes</b>Scene 1, Scene 2… to show the order.</div>
+</div>
+</div>
+<div class="card" style="margin-top:24px">
+<h3>Activity: number the storyboard</h3>
+<p>These four panels are mixed up. Choose the correct scene number for each panel.</p>
+<div class="panels" id="panels"></div>
+<button id="pnCheck" style="margin-top:12px;background:var(--sun);color:#1d1a22;border-color:var(--sun)">Check numbers</button>
+<div class="fb" id="pnFb" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+.st{width:100%;border-collapse:collapse;min-width:720px}
+.st th,.st td{border:2px solid var(--line);padding:6px;vertical-align:top;text-align:start}
+.st th{background:var(--red);color:#fff;font-family:Fredoka;font-weight:600}
+.st td textarea{border:0;padding:4px;min-height:60px;resize:vertical}
+</style>
+<section id="script">
+<div class="wrap">
+<span class="tag">Part 5 · Script writing</span>
+<h2>A script tells everyone what to say and do</h2>
+<p>Script writing means writing the dialogue, actions, expressions and movements of the characters. Use simple language, describe the setting, add actions and emotions, then match each scene to your storyboard.</p>
+<div class="scroll card" style="padding:10px">
+<table class="st">
+<thead><tr><th>Scene</th><th>Description (setting)</th><th>Dialogue</th><th>Action</th><th>Emotion</th></tr></thead>
+<tbody id="sbody"></tbody>
+</table>
+</div>
+<p style="font-size:14px;color:var(--soft)">Row 1 is a sample to show the idea; replace it with your own story.</p>
+<div class="key"><b class="k">Three Why's Key</b><p>Why do we write a script before filming? Ask "why?" three times to find the deepest reason.</p>
+<input id="y1" placeholder="Why? Because…"><input id="y2" placeholder="Why? Because…" style="margin-top:8px"><input id="y3" placeholder="Why? Because…" style="margin-top:8px"></div>
+</div>
+</section>
+
+<style>
+#camera{background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.lab{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.vf{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#87ceeb;border:6px solid #1d1a22}
+.vf .world{position:absolute;inset:0;transition:transform 1.6s ease-in-out;transform-origin:50% 60%}
+.vf .world svg{width:100%;height:100%;display:block}
+.vf .hud{position:absolute;inset:10px;border:2px dashed rgba(255,255,255,.8);border-radius:8px;pointer-events:none}
+.vf .rec{position:absolute;top:16px;right:18px;color:#fff;font:600 15px Fredoka;background:rgba(0,0,0,.5);border-radius:6px;padding:2px 8px}
+.vf .rec i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1s infinite}
+.vf .vcap{position:absolute;left:0;right:0;bottom:0;padding:8px;text-align:center;color:#fff;font:600 17px Fredoka;background:rgba(0,0,0,.6)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btns button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.info{min-height:120px}
+.comp{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:20px}
+.comp svg{width:100%;height:auto;border-radius:12px;display:block}
+.thirds{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;touch-action:none;border:6px solid #1d1a22;background:linear-gradient(#ffd89b 0 60%,#e9b872 60%)}
+.thirds .gl{position:absolute;background:rgba(255,255,255,.9)}
+.thirds .pt{position:absolute;width:22px;height:22px;margin:-11px;border:3px solid #fff;border-radius:50%}
+#subj{position:absolute;width:13%;cursor:grab;touch-action:none;transform:translate(-50%,-50%);left:50%;top:50%}
+</style>
+<section id="camera">
+<div class="wrap">
+<span class="tag">Part 6 · Camera techniques</span>
+<h2>Camera lab: choose shots that tell the story</h2>
+<p>Camera techniques are the ways we capture video: types of shots and camera movements. Press a button to watch a silent demo in the viewfinder.</p>
+<div class="lab">
+<div>
+<div class="vf" id="vf">
+<div class="world" id="world"><svg viewBox="0 0 640 360" aria-hidden="true">
+<rect width="640" height="230" fill="#87ceeb"/><circle cx="540" cy="60" r="30" fill="#ffc93c"/>
+<path d="M0 230 Q160 170 320 220 T640 200 V360 H0Z" fill="#e9b872"/>
+<g fill="#c98a4b"><rect x="40" y="140" width="70" height="90"/><rect x="110" y="110" width="40" height="120"/><rect x="120" y="90" width="20" height="25"/></g>
+<rect x="60" y="180" width="18" height="30" fill="#7a4b22"/>
+<g transform="translate(470 150)"><rect x="-6" y="0" width="12" height="80" fill="#7a4b22"/><ellipse cx="0" cy="0" rx="40" ry="18" fill="#2e8b57"/><ellipse cx="-20" cy="-8" rx="30" ry="12" fill="#3aa76d"/></g>
+<g id="hero" transform="translate(300 230)"><circle cx="0" cy="-70" r="16" fill="#f2c9a0"/><path d="M-18 -78 Q0 -100 18 -78 L16 -66 H-16Z" fill="#d62828"/><rect x="-14" y="-54" width="28" height="44" rx="6" fill="#fff"/><rect x="-14" y="-12" width="28" height="22" fill="#333"/><circle cx="-5" cy="-72" r="2" fill="#000"/><circle cx="6" cy="-72" r="2" fill="#000"/><path d="M-5 -64 Q0 -60 6 -64" stroke="#000" stroke-width="2" fill="none"/></g>
+<g transform="translate(400 250)"><ellipse cx="0" cy="0" rx="36" ry="16" fill="#c68642"/><rect x="-28" y="10" width="7" height="34" fill="#c68642"/><rect x="20" y="10" width="7" height="34" fill="#c68642"/><path d="M30 -6 Q46 -40 54 -44" stroke="#c68642" stroke-width="10" fill="none"/><circle cx="56" cy="-46" r="9" fill="#c68642"/><ellipse cx="-4" cy="-14" rx="12" ry="9" fill="#c68642"/></g>
+</svg></div>
+<div class="hud"></div><div class="rec"><i></i>REC</div><div class="vcap" id="vcap">Choose a technique below</div>
+</div>
+<div class="btns" id="camBtns" role="group" aria-label="Camera techniques"></div>
+</div>
+<div class="card info" id="camInfo" aria-live="polite"><h3>Framing, composition and movement</h3><p><b>Framing</b> decides what appears inside the borders of the picture. <b>Movement</b> is how the camera shifts while filming to add depth and interest.</p><p><b>Tech tip:</b> you don't need every technique in every video. Choose the ones that fit your story and make it more exciting.</p></div>
+</div>
+
+<h3 style="margin-top:34px">Composition: organising things inside the frame</h3>
+<div class="comp">
+<div class="card"><svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#bde0fe"/><path d="M0 170 L135 60 L165 60 L300 170Z" fill="#6c757d"/><path d="M150 170 L150 60" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/><path d="M0 120 L135 60 M300 120 L165 60" stroke="#8d5524" stroke-width="5"/><circle cx="150" cy="55" r="8" fill="#e63946"/></svg><b>Leading lines</b><br>Roads or fences guide the viewer's eyes to a point.</div>
+<div class="card"><svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#a8dadc"/><circle cx="60" cy="40" r="14" fill="#fff" opacity=".7"/><rect x="200" y="50" width="40" height="70" fill="#457b9d" opacity=".5"/><rect x="230" y="70" width="30" height="50" fill="#457b9d" opacity=".5"/><circle cx="110" cy="80" r="30" fill="#f2c9a0"/><rect x="70" y="110" width="80" height="60" rx="20" fill="#e63946"/><text x="190" y="30" font-size="14" font-family="Fredoka">background</text><text x="20" y="160" font-size="14" font-family="Fredoka" fill="#fff">foreground</text></svg><b>Foreground and background</b><br>Interest in front and behind gives depth, like 3D.</div>
+<div class="card"><svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#ffe8d6"/><path d="M150 0 V170" stroke="#e63946" stroke-dasharray="6 6" stroke-width="2"/><rect x="100" y="60" width="100" height="90" fill="#cb997e"/><path d="M90 60 L150 20 L210 60Z" fill="#6b705c"/><rect x="138" y="105" width="24" height="45" fill="#6b705c"/><rect x="40" y="90" width="20" height="60" fill="#2a9d8f"/><rect x="240" y="90" width="20" height="60" fill="#2a9d8f"/><circle cx="50" cy="85" r="22" fill="#2a9d8f"/><circle cx="250" cy="85" r="22" fill="#2a9d8f"/></svg><b>Symmetry</b><br>Balance the shot: something on one side, something similar on the other.</div>
+</div>
+
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Try it: the rule of thirds</h3>
+<p>The frame is split into a 3 × 3 grid. Drag the camel so its head sits on one of the <b>four intersection points</b>. You can also use the arrow keys.</p>
+<div class="thirds" id="thirds">
+<div class="gl" style="left:33.33%;top:0;bottom:0;width:2px"></div><div class="gl" style="left:66.66%;top:0;bottom:0;width:2px"></div><div class="gl" style="top:33.33%;left:0;right:0;height:2px"></div><div class="gl" style="top:66.66%;left:0;right:0;height:2px"></div>
+<div class="pt" style="left:33.33%;top:33.33%"></div><div class="pt" style="left:66.66%;top:33.33%"></div><div class="pt" style="left:33.33%;top:66.66%"></div><div class="pt" style="left:66.66%;top:66.66%"></div>
+<svg id="subj" viewBox="0 0 100 100" tabindex="0" role="slider" aria-label="Camel, move with arrow keys"><circle cx="50" cy="50" r="48" fill="rgba(255,255,255,.35)"/><ellipse cx="45" cy="62" rx="26" ry="12" fill="#a0612b"/><path d="M60 58 Q70 32 74 28" stroke="#a0612b" stroke-width="8" fill="none"/><circle cx="50" cy="50" r="7" fill="#7a4b22"/><rect x="25" y="70" width="5" height="22" fill="#a0612b"/><rect x="58" y="70" width="5" height="22" fill="#a0612b"/><circle cx="50" cy="50" r="4" fill="#fff"/></svg>
+</div>
+<div class="fb" id="thFb" aria-live="polite">Move the camel onto a point.</div>
+</div>
+<div class="player" data-clip="framing"></div>
+</div>
+
+<div class="card" style="margin-top:24px">
+<h3>Hands-on hub: which technique fits?</h3>
+<p>Read each scene and choose the best camera technique.</p>
+<div id="fit"></div>
+</div>
+</div>
+</section>
+
+<style>
+#keys{background:var(--bg)}
+.kg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.kc{border-radius:18px;padding:18px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.kc h3{margin:0;font-size:21px}
+.kc .t{font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;align-self:flex-start}
+.crit{background:#ffd6d9;color:#7a0f17}.crea{background:#c9f2ef;color:#05514f}
+.dec{width:100%;border-collapse:collapse;font-size:15px}
+.dec th,.dec td{border:1px solid var(--line);padding:4px;text-align:center}
+.dec select{padding:4px;min-height:36px}
+.dec td:first-child{text-align:start}
+</style>
+<section id="keys">
+<div class="wrap">
+<span class="tag">Thinking keys station</span>
+<h2>Unlock your thinking</h2>
+<p>Each key is a different way to think about your video. Critical keys help you judge and plan; creative keys help you invent new ideas.</p>
+<div class="kg" id="kg"></div>
+<div class="kc" style="margin-top:16px">
+<span class="t crit">Critical · Decision Key</span>
+<h3>Choose the best story idea</h3>
+<p>Score each idea from 1 (lowest) to 5 (best) on three criteria. The highest total is your choice.</p>
+<div class="scroll"><table class="dec" id="dec"><thead><tr><th>Idea</th><th>Fun to watch</th><th>Easy to film</th><th>Clear message</th><th>Total</th></tr></thead><tbody></tbody></table></div>
+<div class="fb" id="decFb" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+#quiz{background:#1d1a22;color:#fff}
+#quiz .card{background:#2a2530;border-color:#3e3746;color:#fff}
+.q{margin-bottom:22px}
+.q p{font-weight:800;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:start;background:#fff;color:#1d1a22;border-color:#fff}
+.opts button.right{background:#5fd68f;border-color:#5fd68f}
+.opts button.wrong{background:#ff7b84;border-color:#ff7b84}
+.match{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.match .col{display:grid;gap:8px;align-content:start}
+.match button{text-align:start;background:#fff;color:#1d1a22;border-color:#fff;font-weight:600}
+.match button.sel{outline:4px solid var(--sun)}
+.match button.done{background:#5fd68f;border-color:#5fd68f;cursor:default}
+.score{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:10px}
+.score div{background:var(--sun);color:#1d1a22;border-radius:16px;padding:14px}
+.score b{display:block;font:700 40px Fredoka}
+.rub{width:100%;border-collapse:collapse;min-width:620px;color:var(--ink)}
+.rub th,.rub td{border:1px solid #3e3746;padding:8px;text-align:start;color:#fff}
+.rub td label{display:flex;gap:6px;align-items:flex-start;cursor:pointer}
+.rub input{width:auto;margin-top:5px}
+</style>
+<section id="quiz">
+<div class="wrap">
+<span class="tag">Assessment</span>
+<h2>Show what you know</h2>
+<div class="card">
+<h3>Part A · Match the term to its meaning</h3>
+<p>Tap a term, then tap its meaning.</p>
+<div class="match"><div class="col" id="mt"></div><div class="col" id="md"></div></div>
+<div class="fb" id="mFb" aria-live="polite"></div>
+</div>
+<div class="card" style="margin-top:20px">
+<h3>Part B · Multiple choice</h3>
+<div id="mcq"></div>
+</div>
+<div class="score" aria-live="polite">
+<div>Matching<b id="sM">0/8</b></div>
+<div>Multiple choice<b id="sQ">0/10</b></div>
+<div>Activities<b id="sA">0/3</b></div>
+<div>Total stars<b id="sT">0</b></div>
+</div>
+<div class="card" style="margin-top:20px">
+<h3>Part C · Rubrics Key: assess yourself</h3>
+<p>For each skill, choose the level that describes your work.</p>
+<div class="scroll"><table class="rub"><thead><tr><th>Skill</th><th>Needs work</th><th>Good</th><th>Excellent</th></tr></thead><tbody id="rub"></tbody></table></div>
+</div>
+<div class="card" style="margin-top:20px">
+<h3>Part D · Reflection Key: exit ticket</h3>
+<label for="r1"><b>What did I do well today?</b></label><textarea id="r1" rows="2"></textarea>
+<label for="r2" style="display:block;margin-top:10px"><b>How can I improve my video plan next time?</b></label><textarea id="r2" rows="2"></textarea>
+</div>
+</div>
+</section>
+
+<style>
+#project{background:var(--sun);color:#1d1a22}
+#project .card{background:#fff;color:#1d1a22;border-color:#fff}
+.vp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.vp div{border:2px dashed #1d1a22;border-radius:14px;padding:12px;background:#fff}
+.vp textarea,.vp select{background:#fff;color:#1d1a22}
+</style>
+<section id="project">
+<div class="wrap">
+<span class="tag" style="background:#1d1a22;color:#fff">Final project</span>
+<h2>My video plan</h2>
+<p>Bring it all together: for each scene, describe the drawing, write the narration and choose a camera technique that supports your story.</p>
+<div class="vp" id="vp"></div>
+<div class="card" style="margin-top:18px">
+<b>Fun facts</b>
+<p>Toy Story (1995) was the first full-length computer-animated film, and it changed how movies are made. Before filming, professionals draw a storyboard, just like a comic strip of the video.</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+/* ---------- stars ---------- */
+const S={seq:0,pn:0,th:0,m:0,q:0};
+function upd(){const a=S.seq+S.pn+S.th,t=a+S.m+S.q;document.getElementById('stars').textContent='Stars: '+t;
+document.getElementById('sM').textContent=S.m+'/8';document.getElementById('sQ').textContent=S.q+'/10';document.getElementById('sA').textContent=a+'/3';document.getElementById('sT').textContent=t;}
+
+/* ---------- silent clip players ---------- */
+const sky='<rect width="640" height="360" fill="#87ceeb"/>';
+const ground='<path d="M0 270 Q320 240 640 270 V360 H0Z" fill="#9bd36a"/>';
+const crow=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="20" fill="#222"/><circle cx="30" cy="-16" r="15" fill="#222"/><path d="M42 -18 L62 -12 L42 -8Z" fill="#888"/><circle cx="34" cy="-20" r="3" fill="#fff"/><path d="M-30 0 L-58 -6 L-30 10Z" fill="#222"/><path d="M-6 -10 Q-20 -46 -48 -40 Q-24 -20 -6 -4Z" fill="#333"/><path d="M0 18 L-4 34 M10 18 L12 34" stroke="#555" stroke-width="3"/></g>`;
+const pot=(lvl)=>`<g transform="translate(330 200)"><path d="M-30 -60 H30 L36 -40 Q70 10 40 70 H-40 Q-70 10 -36 -40Z" fill="#cfe8ff" stroke="#5aa0d8" stroke-width="4" opacity=".95"/><clipPath id="pc${lvl}"><path d="M-30 -60 H30 L36 -40 Q70 10 40 70 H-40 Q-70 10 -36 -40Z"/></clipPath><rect x="-70" y="${70-lvl}" width="140" height="${lvl}" fill="#3a86ff" clip-path="url(#pc${lvl})"/></g>`;
+const peb=(x,cls)=>`<circle class="${cls}" cx="${x}" cy="230" r="9" fill="#999" stroke="#666" stroke-width="2"/>`;
+const clips={
+intro:[
+{b:'Video production',c:'Plan → Film → Edit: that is video production',s:`<rect width="640" height="360" fill="#2a2530"/><g transform="translate(220 120)"><rect x="0" y="40" width="200" height="120" rx="10" fill="#1d1a22" stroke="#fff" stroke-width="4"/><g class="a-clap"><rect x="0" y="10" width="200" height="30" fill="#fff"/><path d="M20 10 L40 40 M70 10 L90 40 M120 10 L140 40 M170 10 L190 40" stroke="#1d1a22" stroke-width="12"/></g><text x="100" y="110" text-anchor="middle" font-family="Fredoka" font-size="30" fill="#ffc93c">SCENE 1</text></g>`},
+{b:'Step 1',c:'Plan: write the story, draw a storyboard, write a script',s:`<rect width="640" height="360" fill="#fff0bf"/><g class="a-pop"><rect x="120" y="70" width="120" height="90" fill="#fff" stroke="#1d1a22" stroke-width="3"/></g><g class="a-pop2"><rect x="260" y="70" width="120" height="90" fill="#fff" stroke="#1d1a22" stroke-width="3"/></g><g class="a-pop3"><rect x="400" y="70" width="120" height="90" fill="#fff" stroke="#1d1a22" stroke-width="3"/></g><path class="a-draw" d="M150 140 L170 100 L190 140 M170 110 V95 M300 140 Q320 90 340 140 M430 140 H490" stroke="#e63946" stroke-width="4" fill="none"/><text x="320" y="230" text-anchor="middle" font-family="Fredoka" font-size="34" fill="#1d1a22">Storyboard + Script</text>`},
+{b:'Step 2',c:'Film: use cameras, shots and movements',s:`<rect width="640" height="360" fill="#c9f2ef"/><g transform="translate(250 130)"><rect x="0" y="0" width="120" height="80" rx="12" fill="#1d1a22"/><circle cx="60" cy="40" r="26" fill="#444" stroke="#fff" stroke-width="4"/><circle cx="60" cy="40" r="10" fill="#3fd0c9"/><path d="M120 20 L170 0 V80 L120 60Z" fill="#1d1a22"/><g class="a-spin"><circle cx="20" cy="-30" r="22" fill="none" stroke="#1d1a22" stroke-width="8" stroke-dasharray="10 6"/></g><g class="a-spin"><circle cx="90" cy="-30" r="22" fill="none" stroke="#1d1a22" stroke-width="8" stroke-dasharray="10 6"/></g><circle class="a-blink" cx="105" cy="15" r="7" fill="#e63946"/></g><text x="320" y="300" text-anchor="middle" font-family="Fredoka" font-size="34" fill="#1d1a22">Lights, camera, action!</text>`},
+{b:'Step 3',c:'Edit: put the clips together to tell the story',s:`<rect width="640" height="360" fill="#ffd6d9"/><g class="a-rise"><rect x="80" y="140" width="480" height="80" fill="#1d1a22"/>${[0,1,2,3,4,5].map(i=>`<rect x="${100+i*76}" y="156" width="60" height="48" fill="${['#ffc93c','#3fd0c9','#e63946','#9bd36a','#ffc93c','#3fd0c9'][i]}"/>`).join('')}${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<rect x="${90+i*40}" y="144" width="14" height="8" fill="#fff"/><rect x="${90+i*40}" y="208" width="14" height="8" fill="#fff"/>`).join('')}</g><text x="320" y="290" text-anchor="middle" font-family="Fredoka" font-size="34" fill="#1d1a22">Your finished video!</text>`}],
+crow:[
+{b:'Beginning',c:'A thirsty crow flies over the land on a hot day.',s:`${sky}<circle cx="560" cy="60" r="40" fill="#ffc93c"/>${ground}<g class="a-fly"><g class="a-bob">${crow(300,140)}</g></g>`},
+{b:'Middle',c:'He finds a pitcher, but the water is too low to reach.',s:`${sky}${ground}${pot(30)}${crow(450,150,.9)}<text x="500" y="90" font-family="Fredoka" font-size="44" fill="#1d1a22">?</text>`},
+{b:'Middle',c:'He has an idea: drop pebbles in, one by one.',s:`${sky}${ground}${pot(30)}${peb(320,'a-drop1')}${peb(338,'a-drop2')}${peb(326,'a-drop3')}${crow(450,150,.9)}`},
+{b:'End',c:'The water rises. The clever crow drinks and flies away happy!',s:`${sky}${ground}<g>${pot(110)}</g>${crow(390,110,.9)}<text x="330" y="60" text-anchor="middle" font-family="Fredoka" font-size="30" fill="#1d1a22">THE END</text>`}],
+board:[
+{b:'Step 1',c:'Draw your scene: simple shapes and stick figures',s:`<rect width="640" height="360" fill="#fff"/><rect x="170" y="40" width="300" height="190" fill="none" stroke="#1d1a22" stroke-width="4"/><g class="a-draw" stroke="#1d1a22" stroke-width="5" fill="none"><circle cx="270" cy="110" r="18"/><path d="M270 128 V180 M270 145 L245 165 M270 145 L295 165 M270 180 L250 215 M270 180 L290 215 M330 215 Q380 120 430 215"/></g>`},
+{b:'Step 2',c:'Add notes: what happens, actions and details',s:`<rect width="640" height="360" fill="#fff"/><rect x="170" y="40" width="300" height="190" fill="none" stroke="#1d1a22" stroke-width="4"/><g stroke="#1d1a22" stroke-width="5" fill="none"><circle cx="270" cy="110" r="18"/><path d="M270 128 V180 M270 145 L245 165 M270 145 L295 165 M270 180 L250 215 M270 180 L290 215 M330 215 Q380 120 430 215"/></g><text class="a-pop" x="320" y="270" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="20" fill="#e63946">Salem walks to the dune. Wide shot.</text><path class="a-draw" d="M190 300 H450 M190 325 H400" stroke="#aaa" stroke-width="4"/>`},
+{b:'Step 3',c:'Number your scenes to show the order',s:`<rect width="640" height="360" fill="#fff"/>${[0,1,2].map(i=>`<g class="a-pop${i?i+1:''}"><rect x="${40+i*200}" y="80" width="160" height="110" fill="#fff" stroke="#1d1a22" stroke-width="4"/><circle cx="${60+i*200}" cy="100" r="18" fill="#ffc93c"/><text x="${60+i*200}" y="107" text-anchor="middle" font-family="Fredoka" font-size="20">${i+1}</text><path d="M${90+i*200} 170 Q${120+i*200} ${130-i*15} ${170+i*200} 170" stroke="#1d1a22" stroke-width="4" fill="none"/></g>`).join('')}<text x="320" y="260" text-anchor="middle" font-family="Fredoka" font-size="28" fill="#1d1a22">Scene 1 → Scene 2 → Scene 3</text>`}],
+framing:[
+{b:'Wide shot',c:'Wide shot: shows the whole scene and where we are',s:`<rect width="640" height="360" fill="#e0b0ff"/><path d="M0 260 H640 V360 H0Z" fill="#4a3060"/>${[60,130,190,260,330,400,470,540].map((x,i)=>`<rect x="${x}" y="${260-60-(i*37%90)}" width="44" height="${60+(i*37%90)}" fill="#2b1d3a"/>`).join('')}<path d="M300 260 V90 L320 60 L340 90 V260Z" fill="#2b1d3a"/><path d="M308 120 Q320 100 332 120 V150 H308Z" fill="#e0b0ff"/>`},
+{b:'Close-up',c:'Close-up: focuses on one subject and its details',s:`<rect width="640" height="360" fill="#3b2a20"/><ellipse cx="320" cy="220" rx="240" ry="90" fill="#8d6e63"/><ellipse cx="320" cy="200" rx="200" ry="70" fill="#fff8e7"/>${Array.from({length:30},(_,i)=>`<circle cx="${160+(i*53)%320}" cy="${170+(i*29)%60}" r="5" fill="${i%3?'#ffe08a':'#fff'}"/>`).join('')}<ellipse cx="300" cy="175" rx="70" ry="30" fill="#8b4513"/><ellipse cx="380" cy="185" rx="50" ry="24" fill="#a0522d"/><circle cx="260" cy="200" r="7" fill="#2e8b57"/><circle cx="350" cy="210" r="7" fill="#2e8b57"/>`},
+{b:'Rule of thirds',c:'Rule of thirds: put important things on the grid lines',s:`<rect width="640" height="360" fill="#ffd89b"/><path d="M213 0 V360 M427 0 V360 M0 120 H640 M0 240 H640" stroke="#fff" stroke-width="3"/><g class="a-pop">${crow(427,120,1.2)}</g>`}]
+};
+document.querySelectorAll('.player').forEach(p=>{
+ const f=clips[p.dataset.clip],D=4200;let i=0,t=0,run=false,tm;
+ p.innerHTML=`<div class="screen" role="img" aria-label="Silent animated clip">${f.map((x,j)=>`<div class="frame"><svg viewBox="0 0 640 360">${x.s}</svg><div class="badge">${x.b}</div><div class="cap">${x.c}</div></div>`).join('')}</div><div class="ctrl"><button class="pp" aria-label="Play">Play</button><div class="bar"><i></i></div><small>Silent clip</small><button class="rp" aria-label="Replay">Replay</button></div>`;
+ const fr=p.querySelectorAll('.frame'),bar=p.querySelector('.bar i'),pp=p.querySelector('.pp');
+ function show(n){fr.forEach((e,j)=>{e.classList.remove('on');if(j===n){void e.offsetWidth;e.classList.add('on')}});}
+ function tick(){t+=100;bar.style.width=((i*D+t)/(f.length*D)*100)+'%';if(t>=D){t=0;i++;if(i>=f.length){i=f.length-1;stop();bar.style.width='100%';return}show(i)}}
+ function play(){if(run)return;if(i>=f.length-1&&t===0&&bar.style.width==='100%'){i=0;show(0)}run=true;pp.textContent='Pause';tm=setInterval(tick,100)}
+ function stop(){run=false;pp.textContent='Play';clearInterval(tm)}
+ pp.onclick=()=>run?stop():play();
+ p.querySelector('.rp').onclick=()=>{stop();i=0;t=0;bar.style.width='0';show(0);play()};
+ show(0);
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!p.dataset.seen){p.dataset.seen=1;play()}}),{threshold:.5}).observe(p);
+});
+
+/* ---------- sequence ---------- */
+const right=['The crow is very thirsty on a hot day.','He finds a pitcher with a little water.','He cannot reach the water with his beak.','He drops pebbles into the pitcher.','The water rises and he drinks happily.'];
+let seq=[3,0,4,2,1];
+const ol=document.getElementById('seq');
+function drawSeq(){ol.innerHTML=seq.map((k,i)=>`<li><span>${right[k]}</span><button data-u="${i}" aria-label="Move up">↑</button><button data-d="${i}" aria-label="Move down">↓</button></li>`).join('')}
+ol.onclick=e=>{const u=e.target.dataset.u,d=e.target.dataset.d;if(u>0){const i=+u;[seq[i-1],seq[i]]=[seq[i],seq[i-1]]}if(d!==undefined&&+d<seq.length-1){const i=+d;[seq[i+1],seq[i]]=[seq[i],seq[i+1]]}drawSeq()};
+document.getElementById('seqCheck').onclick=()=>{const ok=seq.every((k,i)=>k===i),fb=document.getElementById('seqFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Great! Beginning → Middle → End. You earned a star.':'Not yet. What happens first? What problem comes next?';if(ok){S.seq=1;upd()}};
+drawSeq();
+
+/* ---------- character card ---------- */
+const faces={happy:'M-8 6 Q0 14 8 6',sad:'M-8 10 Q0 2 8 10',angry:'M-8 9 H8',worried:'M-8 9 Q-4 5 0 9 T8 9'};
+const v=id=>document.getElementById(id).value;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function card(){const f=v('c-feel');document.getElementById('cc').innerHTML=`<svg viewBox="-60 -70 120 150"><path d="M-30 -30 Q0 -70 30 -30 L28 -14 H-28Z" fill="#e63946"/><circle cx="0" cy="-10" r="26" fill="#f2c9a0"/><circle cx="-9" cy="-14" r="3"/><circle cx="9" cy="-14" r="3"/>${f==='angry'?'<path d="M-15 -22 L-4 -18 M15 -22 L4 -18" stroke="#000" stroke-width="3"/>':''}<path d="${faces[f]}" transform="translate(0 -6)" stroke="#000" stroke-width="3" fill="none"/><rect x="-24" y="18" width="48" height="56" rx="10" fill="#fff" stroke="#ccc" stroke-width="2"/></svg><h3>${esc(v('c-name'))}</h3><p>A <b>${esc(v('c-trait'))}</b> character who feels <b>${esc(f)}</b> at the start.</p><p>${esc(v('c-like'))}.</p><p><b>Wants:</b> ${esc(v('c-want'))}</p><p><b>Changes:</b> ${esc(v('c-change'))}</p>`}
+['c-name','c-trait','c-feel','c-like','c-want','c-change'].forEach(id=>document.getElementById(id).addEventListener('input',card));card();
+
+/* ---------- storyboard numbering ---------- */
+const pans=[{n:3,s:'<rect width="160" height="100" fill="#ffe8d6"/><circle cx="60" cy="40" r="10" fill="none" stroke="#000" stroke-width="3"/><path d="M60 50 V75 M60 58 L45 50 M60 58 L75 50 M60 75 L50 92 M60 75 L70 92" stroke="#000" stroke-width="3"/><ellipse cx="115" cy="70" rx="22" ry="10" fill="#c68642"/><text x="90" y="30" font-size="14">!</text>',t:'Salem finds the camel'},
+{n:1,s:'<rect width="160" height="100" fill="#bde0fe"/><rect x="20" y="40" width="40" height="50" fill="#cb997e"/><circle cx="100" cy="40" r="10" fill="none" stroke="#000" stroke-width="3"/><path d="M100 50 V75 M100 58 L85 66 M100 58 L115 66 M100 75 L90 92 M100 75 L110 92" stroke="#000" stroke-width="3"/>',t:'Salem at home in the village'},
+{n:4,s:'<rect width="160" height="100" fill="#ffd89b"/><circle cx="50" cy="40" r="10" fill="none" stroke="#000" stroke-width="3"/><path d="M50 50 V75 M50 75 L40 92 M50 75 L60 92 M50 58 L35 45 M50 58 L65 45" stroke="#000" stroke-width="3"/><ellipse cx="110" cy="70" rx="22" ry="10" fill="#c68642"/><path d="M20 20 Q80 0 140 20" stroke="#e63946" stroke-width="3" fill="none"/>',t:'They walk home at sunset'},
+{n:2,s:'<rect width="160" height="100" fill="#e9c46a"/><path d="M0 50 Q40 30 80 50 T160 50" stroke="#a07a3a" stroke-width="6" fill="none"/><circle cx="80" cy="40" r="10" fill="none" stroke="#000" stroke-width="3"/><path d="M80 50 V75 M80 75 L70 92 M80 75 L90 92 M80 58 L70 50 M80 58 L90 50" stroke="#000" stroke-width="3"/><text x="110" y="40" font-size="22">?</text>',t:'The camel is lost in a sandstorm'}];
+document.getElementById('panels').innerHTML=pans.map((p,i)=>`<div class="pn"><svg viewBox="0 0 160 100" role="img" aria-label="${p.t}">${p.s}</svg><small>${p.t}</small><label class="sr" for="pn${i}" style="position:absolute;left:-9999px">Scene number</label><select id="pn${i}"><option value="">Scene ?</option>${[1,2,3,4].map(n=>`<option value="${n}">Scene ${n}</option>`).join('')}</select></div>`).join('');
+document.getElementById('pnCheck').onclick=()=>{let ok=0;pans.forEach((p,i)=>{const e=document.getElementById('pn'+i),g=+e.value===p.n;e.parentElement.style.borderColor=g?'#5fd68f':'#ff7b84';ok+=g});const fb=document.getElementById('pnFb');fb.className='fb '+(ok===4?'ok':'no');fb.textContent=ok===4?'Perfect order! You earned a star.':ok+' of 4 correct. Think: beginning, problem, solution, ending.';if(ok===4){S.pn=1;upd()}};
+
+/* ---------- script table ---------- */
+const sample=['Village at morning, sunny','"Mum, where is Najm?"','Salem runs out of the house','worried'];
+document.getElementById('sbody').innerHTML=[1,2,3,4].map(r=>`<tr><td><b>Scene ${r}</b></td>${[0,1,2,3].map(c=>`<td><textarea id="s${r}${c}" aria-label="Scene ${r} ${['description','dialogue','action','emotion'][c]}">${r===1?sample[c]:''}</textarea></td>`).join('')}</tr>`).join('');
+
+/* ---------- camera lab ---------- */
+const cam={
+'Close-up':{t:'scale(2.6) translate(1%,12%)',c:'Close-up: we see Salem\'s face and feelings',d:'A <b>close-up</b> tightly frames a person or object to show details, like a character\'s face.'},
+'Wide shot':{t:'scale(1)',c:'Wide shot: we see the whole scene',d:'A <b>wide shot</b> shows the whole subject and its surroundings, giving context to the scene.'},
+'Pan':{a:[['translateX(18%) scale(1.5)',0],['translateX(-18%) scale(1.5)',1700],['scale(1)',3600]],c:'Pan: the camera turns left and right from one spot',d:'A <b>pan</b> turns the camera horizontally, left or right, from a fixed position to show a bigger view or follow movement.'},
+'Tilt':{a:[['translateY(28%) scale(1.6)',0],['translateY(-22%) scale(1.6)',1700],['scale(1)',3600]],c:'Tilt: the camera moves up and down from one spot',d:'A <b>tilt</b> moves the camera up or down from a fixed position, to show something top to bottom or for drama.'},
+'Zoom':{a:[['scale(1)',0],['scale(2.2) translate(3%,8%)',1600],['scale(1)',3600]],c:'Zoom: the lens makes the subject closer or farther',d:'A <b>zoom</b> adjusts the lens so the subject appears closer or farther away, without moving the camera.'},
+'Dolly / tracking':{dolly:1,c:'Dolly: the camera moves alongside the walking character',d:'A <b>dolly or tracking</b> shot moves the camera beside the subject, often on a track. Professionals use a Steadicam or glide-cam to make it smooth.'}};
+const world=document.getElementById('world'),hero=document.getElementById('hero'),vcap=document.getElementById('vcap'),cb=document.getElementById('camBtns');
+cb.innerHTML=Object.keys(cam).map(k=>`<button>${k}</button>`).join('');
+let tms=[];
+cb.onclick=e=>{const k=e.target.textContent;if(!cam[k]||e.target===cb)return;tms.forEach(clearTimeout);tms=[];cb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));const c=cam[k];vcap.textContent=c.c;document.getElementById('camInfo').innerHTML=`<h3>${k}</h3><p>${c.d}</p><p style="font-size:14px;color:var(--soft)">Silent demo playing in the viewfinder.</p>`;hero.setAttribute('transform','translate(300 230)');world.style.transition='transform 1.6s ease-in-out';
+ if(c.t){world.style.transform=c.t}
+ else if(c.a){c.a.forEach(([t,d])=>tms.push(setTimeout(()=>world.style.transform=t,d)))}
+ else{world.style.transition='transform 4s linear';world.style.transform='scale(1.8) translateX(22%)';let x=120;const iv=setInterval(()=>{x+=6;hero.setAttribute('transform',`translate(${x} 230)`);world.style.transform=`scale(1.8) translateX(${(300-x)/640*100*1.0}%)`;if(x>480){clearInterval(iv);tms.push(setTimeout(()=>{world.style.transition='transform 1.6s';world.style.transform='scale(1)';hero.setAttribute('transform','translate(300 230)')},800))}},60);tms.push(iv)}
+};
+
+/* ---------- rule of thirds drag ---------- */
+const box=document.getElementById('thirds'),sub=document.getElementById('subj'),thFb=document.getElementById('thFb');
+let pos={x:50,y:50},drag=false;
+function place(){sub.style.left=pos.x+'%';sub.style.top=pos.y+'%';const hit=[[33.33,33.33],[66.66,33.33],[33.33,66.66],[66.66,66.66]].some(([a,b])=>Math.abs(a-pos.x)<5&&Math.abs(b-pos.y)<7);thFb.className='fb '+(hit?'ok':'');thFb.textContent=hit?'Yes! The camel is on an intersection. That looks balanced. Star earned!':'Keep moving the camel toward a point where two lines cross.';if(hit&&!S.th){S.th=1;upd()}}
+sub.addEventListener('pointerdown',e=>{drag=true;sub.setPointerCapture(e.pointerId)});
+sub.addEventListener('pointermove',e=>{if(!drag)return;const r=box.getBoundingClientRect();pos.x=Math.max(5,Math.min(95,(e.clientX-r.left)/r.width*100));pos.y=Math.max(8,Math.min(92,(e.clientY-r.top)/r.height*100));place()});
+sub.addEventListener('pointerup',()=>drag=false);
+sub.addEventListener('keydown',e=>{const m={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(m){e.preventDefault();pos.x=Math.max(5,Math.min(95,pos.x+m[0]));pos.y=Math.max(8,Math.min(92,pos.y+m[1]));place()}});
+
+/* ---------- which technique fits ---------- */
+const fits=[['Show the whole desert village so viewers know where the story happens.','Wide shot',['Close-up','Wide shot','Tilt']],['Show tears in Salem\'s eyes when the camel is lost.','Close-up',['Pan','Close-up','Wide shot']],['Show a tall palm tree from the roots to the top.','Tilt',['Tilt','Pan','Zoom']],['Follow Salem as he walks across the sand.','Dolly / tracking',['Zoom','Dolly / tracking','Close-up']]];
+document.getElementById('fit').innerHTML=fits.map((f,i)=>`<div class="q"><p>${i+1}. ${f[0]}</p><div class="btns" data-f="${i}">${f[2].map(o=>`<button>${o}</button>`).join('')}</div><div class="fb" id="ff${i}"></div></div>`).join('');
+document.getElementById('fit').onclick=e=>{const g=e.target.parentElement.dataset.f;if(g===undefined||e.target.tagName!=='BUTTON')return;const ok=e.target.textContent===fits[g][1],fb=document.getElementById('ff'+g);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Correct!':'Try another technique.'};
+
+/* ---------- thinking keys ---------- */
+const keys=[
+['crit','Perspectives Key','Should students film videos with phones at school? Write one reason for YES and one for NO.'],
+['crit','Information Key','What information do you need before filming? (place, time, props, actors). Where can you find it?'],
+['crit','Action Key','Write your action plan: what, who and when for filming your video.'],
+['crea','BAR Key','Redesign a video camera. B: make one part Bigger. A: Add something. R: Replace something.'],
+['crea','Reverse Key','Reverse it: "How can we make the most BORING video ever?" Then flip each answer into a tip.'],
+['crea','Predictions Key','How will people make videos 50 years from now? Imagine the cameras of the future.'],
+['crea','Combination Key','Combine a camera with another object (a drone, a pen, a hat). What new invention do you get?'],
+['crea','Brainstorming Key','List as many story ideas as you can in 2 minutes. Quantity before quality!']];
+document.getElementById('kg').innerHTML=keys.map((k,i)=>`<div class="kc"><span class="t ${k[0]}">${k[0]==='crit'?'Critical thinking':'Creative thinking'}</span><h3>${k[1]}</h3><p>${k[2]}</p><textarea id="key${i}" rows="3" aria-label="${k[1]} answer"></textarea></div>`).join('');
+
+/* ---------- decision key ---------- */
+const ideas=['The lost camel adventure','The mystery of the missing book','The funny cooking contest'];
+document.querySelector('#dec tbody').innerHTML=ideas.map((d,r)=>`<tr><td>${d}</td>${[0,1,2].map(c=>`<td><select id="d${r}${c}" aria-label="${d} score ${c+1}">${[1,2,3,4,5].map(n=>`<option${n===3?' selected':''}>${n}</option>`).join('')}</select></td>`).join('')}<td><b id="dt${r}">9</b></td></tr>`).join('');
+function dec(){let best=-1,bi=0;ideas.forEach((d,r)=>{const t=[0,1,2].reduce((s,c)=>s+ +document.getElementById(`d${r}${c}`).value,0);document.getElementById('dt'+r).textContent=t;if(t>best){best=t;bi=r}});document.getElementById('decFb').textContent='Your best choice right now: '+ideas[bi]+' ('+best+' points)';}
+document.getElementById('dec').addEventListener('change',dec);dec();
+
+/* ---------- matching ---------- */
+const terms=[['Storyboarding','A sequence of drawings showing the scenes of a video'],['Script writing','Writing the dialogue, actions and movements of characters'],['Framing','Deciding what appears inside the borders of the picture'],['Rule of thirds','Dividing the frame into a 3×3 grid'],['Pan','The camera turns left or right from a fixed position'],['Tilt','The camera moves up or down from a fixed position'],['Foreground','The part of a scene nearest to the camera'],['Leading lines','Lines that draw the viewer\'s eye to a point']];
+const order=[5,2,7,0,3,6,1,4];
+const mt=document.getElementById('mt'),md=document.getElementById('md');
+mt.innerHTML=terms.map((t,i)=>`<button data-t="${i}">${t[0]}</button>`).join('');
+md.innerHTML=order.map(i=>`<button data-d="${i}">${terms[i][1]}</button>`).join('');
+let selT=null;
+mt.onclick=e=>{const b=e.target;if(!b.dataset.t||b.classList.contains('done'))return;mt.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selT=b};
+md.onclick=e=>{const b=e.target,fb=document.getElementById('mFb');if(!b.dataset.d||b.classList.contains('done'))return;if(!selT){fb.className='fb';fb.textContent='Tap a term first.';return}
+ if(b.dataset.d===selT.dataset.t){b.classList.add('done');selT.classList.add('done');selT.classList.remove('sel');selT=null;S.m++;upd();fb.className='fb ok';fb.textContent=S.m===8?'All matched! Excellent.':'Correct match!'}else{fb.className='fb no';fb.textContent='Not a match. Read the meaning again.'}};
+
+/* ---------- MCQ ---------- */
+const qs=[
+['What is the main purpose of a storyboard in video production?',['To create detailed drawings of each scene','To plan and visualise each scene\'s layout and action','To write the script for the video','To choose the soundtrack for the video'],1],
+['Which camera technique is used to focus on a small detail, like a character\'s face?',['Wide shot','Close-up','Zoom','Pan'],1],
+['When writing a script, what is an important element to include in each scene?',['The background music','Detailed character costumes','Dialogues and actions for the characters','The camera model to be used'],2],
+['In camera framing, what does the rule of thirds refer to?',['Dividing the screen into three horizontal sections','Using three cameras for each scene','Dividing the screen into a 3×3 grid and placing important things on the lines or intersections','Having three main characters in every scene'],2],
+['Why is character development important in storytelling?',['To make sure the video is long enough','To make characters interesting and relatable to the audience','To decide the budget for costumes','To decide the filming locations'],1],
+['In which part of the story do we introduce the characters and the setting?',['Beginning','Middle','End','Credits'],0],
+['Which shot shows the whole subject and its surroundings?',['Close-up','Tilt','Wide shot','Dolly'],2],
+['Which movement makes the camera follow alongside a walking character?',['Zoom','Dolly / tracking','Tilt','Symmetry'],1],
+['Zoom makes the subject look closer by…',['moving the camera forward on a track','adjusting the camera lens without moving the camera','turning the camera left','tilting the camera down'],1],
+['Why should the plot have ups and downs like a roller coaster?',['To keep viewers engaged','To make the video shorter','So the camera can move','To avoid writing an ending'],0]];
+document.getElementById('mcq').innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts" data-q="${i}">${q[1].map((o,j)=>`<button data-o="${j}">${String.fromCharCode(97+j)}. ${o}</button>`).join('')}</div><div class="fb" id="qf${i}"></div></div>`).join('');
+const done=new Set();
+document.getElementById('mcq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.parentElement.dataset.q;if(done.has(g))return;done.add(g);const c=qs[g][2],ok=+b.dataset.o===c;b.parentElement.children[c].classList.add('right');if(!ok)b.classList.add('wrong');const fb=document.getElementById('qf'+g);fb.className='fb '+(ok?'ok':'no');fb.style.color=ok?'#5fd68f':'#ff7b84';fb.textContent=ok?'Correct!':'The right answer is shown in green.';if(ok)S.q++;upd()};
+
+/* ---------- rubric ---------- */
+const rub=[['Story structure','My story is missing a part','I have a beginning, middle and end','My story has a clear beginning, an exciting middle and a meaningful end'],['Characters','My character has a name only','My character has a personality and a goal','My character has feelings, a goal and changes in the story'],['Storyboard','Some scenes are drawn','All scenes are drawn and numbered','All scenes are drawn, numbered and have clear notes'],['Camera techniques','I did not choose techniques','I chose a technique for most scenes','Every technique I chose supports the story']];
+document.getElementById('rub').innerHTML=rub.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${[1,2,3].map(j=>`<td><label><input type="radio" name="rb${i}" id="rb${i}${j}">${r[j]}</label></td>`).join('')}</tr>`).join('');
+
+/* ---------- final video plan ---------- */
+const techs=['Wide shot','Close-up','Rule of thirds','Leading lines','Foreground and background','Symmetry','Pan','Tilt','Zoom','Dolly / tracking'];
+document.getElementById('vp').innerHTML=[1,2,3,4,5,6].map(n=>`<div><b>Scene ${n}</b><label for="vpd${n}" style="display:block;font-size:14px;margin-top:6px">What we see</label><textarea id="vpd${n}" rows="2"></textarea><label for="vpn${n}" style="display:block;font-size:14px;margin-top:6px">Narration</label><textarea id="vpn${n}" rows="2"></textarea><label for="vpt${n}" style="display:block;font-size:14px;margin-top:6px">Camera technique</label><select id="vpt${n}">${techs.map(t=>`<option>${t}</option>`).join('')}</select></div>`).join('');
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

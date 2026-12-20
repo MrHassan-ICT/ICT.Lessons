@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning more with Scratch: Grade 4 Unit 3</title>
+<meta name="claude:search" content="An interactive Grade 4 ICT lesson on block coding: conditional statements (if-then, if-then-else, touching), variables (click counter and score) and nested loops with the Pen to draw flower patterns. Students watch silent animated clips, test live stage simulations, play a catch the falling stars game, use thinking keys and finish with a scored quiz. It looks like a bright coding playground with coloured code blocks and a game stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#16131d);--ink:light-dark(#22183a,#f3eefb);--soft:light-dark(#5f5675,#bcb3cf);--card:light-dark(#fff,#221d2c);--line:light-dark(#ece3d6,#3a3248);--org:#ff8c1a;--pur:#7b4dff;--pur2:light-dark(#6a3df0,#a98bff);--teal:light-dark(#0b8a7a,#3fd0b9);--good:light-dark(#1f8a4c,#5fd68f);--bad:light-dark(#c1121f,#ff7b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:23px}
+section{padding:56px 16px}.wrap{max-width:1140px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:800}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+textarea,input,select{font:16px Nunito,sans-serif;width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px;background:var(--org);color:#fff}
+.key{border-left:6px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card));border-radius:14px;padding:16px 18px;margin:22px 0}.key b.k{font-family:Fredoka;color:var(--teal);font-size:20px}
+.fb{font-weight:800;min-height:1.5em;margin-top:8px}.ok{color:var(--good)}.no{color:var(--bad)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+/* code blocks */
+.blocks{display:flex;flex-direction:column;gap:3px;font:700 15px/1.3 Nunito,sans-serif;padding:14px;background:light-dark(#f4f1fb,#1b1724);border-radius:14px;overflow-x:auto}
+.b{color:#fff;border-radius:8px;padding:7px 12px;align-self:flex-start;white-space:nowrap;box-shadow:inset 0 -3px rgba(0,0,0,.18)}
+.b i{font-style:normal;background:rgba(255,255,255,.9);color:#22183a;border-radius:99px;padding:1px 9px;margin:0 2px}
+.b u{text-decoration:none;background:rgba(0,0,0,.18);border-radius:6px;padding:1px 8px;margin:0 2px}
+.ev{background:#ffbf00;color:#3b2a00}.ctl{background:#ffab19}.sen{background:#5cb1d6}.look{background:#9966ff}.mot{background:#4c97ff}.var{background:#ff8c1a}.pen{background:#0fbd8c}.op{background:#59c059}
+.ev i{background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#22183a;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:8px 12px;border-radius:99px}nav a:hover{background:var(--pur)}
+#stars{margin-left:auto;flex:none;background:#ffbf00;color:#22183a;border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px}
+</style>
+<nav aria-label="Lesson sections"><a href="#start">Start</a><a href="#cond">Conditions</a><a href="#touch">Touching</a><a href="#vars">Variables</a><a href="#game">Star game</a><a href="#loops">Nested loops</a><a href="#keys">Thinking keys</a><a href="#quiz">Assessment</a><span id="stars">Stars: 0</span></nav>
+
+<style>
+#start{background:var(--pur);color:#fff;padding-top:40px}
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.hero h1{font-size:clamp(40px,7vw,62px)}
+.lessons{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px}
+.lessons a{display:block;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;border-radius:14px;padding:12px 16px}
+.lessons b{display:block;color:#ffbf00;font-family:Fredoka}
+.goals{margin:14px 0 0;padding-left:20px}
+</style>
+<section id="start">
+<div class="wrap hero">
+<div>
+<span class="tag">Grade 4 ICT · Unit 3</span>
+<h1>Learning more with Scratch</h1>
+<p style="font-size:19px">Make your sprites think! Today you will teach them to make <b>choices</b>, <b>count</b> points and <b>draw</b> beautiful patterns.</p>
+<div class="lessons"><a href="#cond"><b>Lesson 3.1</b>Conditional statements</a><a href="#vars"><b>Lesson 3.2</b>Variables and nested loops</a></div>
+<ul class="goals"><li>I can explain what a condition is.</li><li>I can use if-then and if-then-else blocks.</li><li>I can make and change a variable.</li><li>I can draw a pattern with nested loops.</li></ul>
+</div>
+<div class="player" data-clip="intro"></div>
+</div>
+</section>
+
+<style>
+.player{background:#140f22;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#fff}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity .6s}.frame.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:600 clamp(15px,2.3vw,20px)/1.3 Fredoka,sans-serif;text-align:center}
+.badge{position:absolute;top:10px;left:10px;background:#ffbf00;color:#22183a;border-radius:8px;padding:2px 10px;font:600 14px Fredoka}
+.ctrl{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#22183a}
+.ctrl button{background:#fff;color:#111;border:0;min-width:44px;padding:6px 12px}
+.bar{flex:1;height:8px;background:#3d3355;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#ffbf00}
+.ctrl small{font-size:13px;color:#ccd;flex:none}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes fall{from{transform:translateY(-200px)}to{transform:none}}
+@keyframes draw{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rain{from{transform:translateY(-40px)}to{transform:translateY(260px)}}
+@keyframes walk{0%{transform:translateX(-120px)}100%{transform:translateX(120px)}}
+.on .p1,.on .p2,.on .p3,.on .p4{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out both}
+.on .p2{animation-delay:.9s}.on .p3{animation-delay:1.8s}.on .p4{animation-delay:2.7s}
+.on .fl{animation:fall 1.2s cubic-bezier(.5,0,1,1) .4s both}
+.on .dr{stroke-dasharray:1500;animation:draw 3.4s linear both}
+.on .bo{animation:bob 1.2s ease-in-out infinite}
+.on .rn{animation:rain 1s linear infinite}
+.on .wk{animation:walk 3s ease-in-out infinite alternate}
+.on .sp{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+</style>
+
+<style>#warm{background:#ffbf00;color:#22183a}#warm .key{background:#fff;color:#22183a}#warm textarea{background:#fff;color:#22183a}</style>
+<section id="warm">
+<div class="wrap">
+<span class="tag" style="background:#22183a">Warm-up</span>
+<h2>Think about it: the secret door</h2>
+<p style="font-size:19px">Imagine a special key that opens a secret door <b>only if</b> you say a magic word while holding it. That <b>if</b> is a condition!</p>
+<div class="grid">
+<div class="key"><b class="k">Question Key</b><p>Write a big question about choices in games. Example: <i>How does a game know when I win?</i></p><textarea id="w1" rows="3"></textarea></div>
+<div class="key"><b class="k">Purpose Key</b><p>Why do we want our sprites to make choices? What do we want our games to do?</p><textarea id="w2" rows="3"></textarea></div>
+</div>
+</div>
+</section>
+
+<style>
+.kw{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin:16px 0}
+.flip{perspective:800px;background:none;border:0;padding:0;min-height:120px}
+.flip .in{position:relative;min-height:120px;transition:transform .5s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .ba{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flip .fa{background:var(--pur);color:#fff;font:600 20px Fredoka}
+.flip .ba{background:var(--card);border:2px solid var(--pur);transform:rotateY(180deg);font-weight:700;font-size:15px}
+.life{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.life .card b.h{font-family:Fredoka;font-size:21px;color:var(--pur2);display:block;margin-bottom:6px}
+.sorter .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.sorter .r span{flex:1 1 260px;font-weight:700}.sorter select{width:auto;flex:0 1 240px}
+.stage{position:relative;aspect-ratio:4/3;background:#fff;border:3px solid #d9d2ea;border-radius:14px;overflow:hidden;touch-action:none;user-select:none}
+.spr{position:absolute;transform:translate(-50%,-50%);width:22%;touch-action:none}
+.bub{position:absolute;background:#fff;color:#22183a;border:2px solid #bbb;border-radius:16px;padding:4px 12px;font:700 16px Nunito;white-space:nowrap;transform:translate(-10%,-100%)}
+.bub:empty{display:none}
+.opts2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opts2 button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.flag{background:#0fbd8c!important;color:#fff!important;border-color:#0fbd8c!important}
+.stop{background:#e63946!important;color:#fff!important;border-color:#e63946!important}
+</style>
+<section id="cond">
+<div class="wrap">
+<span class="tag">Lesson 3.1 · Conditional statements</span>
+<h2>A condition is a question: true or false?</h2>
+<div class="two">
+<div class="player" data-clip="cond"></div>
+<div class="life">
+<div class="card"><b class="h">if-then</b>IF it is raining<br>THEN take an umbrella<br><span style="color:var(--soft)">(If not, do nothing special.)</span></div>
+<div class="card"><b class="h">if-then-else</b>IF it is raining<br>THEN take an umbrella<br>ELSE wear sunglasses</div>
+</div>
+</div>
+<h3 style="margin-top:26px">Key words: tap to flip</h3>
+<div class="kw" data-kw="k31"></div>
+
+<div class="card">
+<h3>Real-life conditions</h3>
+<p>Choose the best THEN or ELSE for each condition.</p>
+<div class="sorter" id="sorter"></div>
+<button id="sortChk">Check</button><div class="fb" id="sortFb" aria-live="polite"></div>
+</div>
+
+<h3 style="margin-top:30px">Try it: make the sprite laugh</h3>
+<p>The condition goes in the <b>hexagon</b> space. Move your mouse (or finger) onto the sprite. Then switch blocks and see what changes!</p>
+<div class="two">
+<div>
+<div class="opts2" id="lMode" role="group" aria-label="Choose block"><button data-m="ifthen" class="on">if-then</button><button data-m="ifelse">if-then-else</button><button data-m="move">else: move 10 steps</button></div>
+<div class="blocks" id="lBlocks"></div>
+</div>
+<div>
+<div class="stage" id="lStage"><svg class="spr" id="lSpr" viewBox="0 0 100 100" style="left:50%;top:60%"><circle cx="50" cy="55" r="38" fill="#ffd166" stroke="#22183a" stroke-width="3"/><circle cx="37" cy="48" r="5"/><circle cx="63" cy="48" r="5"/><path id="lMouth" d="M35 68 Q50 72 65 68" stroke="#22183a" stroke-width="4" fill="none"/><path d="M20 30 L30 10 L40 26 M60 26 L70 10 L80 30" fill="#ffd166" stroke="#22183a" stroke-width="3"/></svg><div class="bub" id="lBub"></div></div>
+<p class="fb" id="lFb" aria-live="polite">Touch the sprite!</p>
+</div>
+</div>
+<div class="key"><b class="k">Consequences Key</b><p>With <b>if-then</b>, the sprite keeps saying "Ha ha ha!" even after you move away. Why? What happens because there is no else?</p><textarea id="k-cons" rows="2"></textarea></div>
+</div>
+</section>
+
+<style>#touch{background:color-mix(in srgb,#5cb1d6 15%,var(--bg))}
+.games{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.games div{border-radius:16px;padding:16px;color:#22183a}
+.games b{font-family:Fredoka;font-size:22px;display:block}
+</style>
+<section id="touch">
+<div class="wrap">
+<span class="tag">Lesson 3.1 · Touching sprites</span>
+<h2>Cat meets Dog</h2>
+<p>The <b>forever</b> loop keeps checking the condition again and again. Press the green flag, then <b>drag the dog</b> into the cat's path. Each touch changes the cat's colour.</p>
+<div class="two">
+<div>
+<div class="blocks" id="cBlocks"></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:800"><input type="checkbox" id="woof" style="width:auto"> Add: say "Woof?"</label>
+<label for="eff" style="font-weight:800;display:block;margin-top:8px">Effect</label><select id="eff"><option value="color">change color effect by 25</option><option value="ghost">change ghost effect by 25</option><option value="size">change size by 10</option></select>
+</div>
+<div>
+<div class="stage" id="cStage" style="background:linear-gradient(#e8f7ff 70%,#bde8a0 70%)">
+<svg class="spr" id="cat" viewBox="0 0 100 100" style="width:20%"><path d="M22 30 L30 8 L42 26 M58 26 L70 8 L78 30" fill="#9aa5b1" stroke="#333" stroke-width="3"/><ellipse cx="50" cy="55" rx="34" ry="30" fill="#9aa5b1" stroke="#333" stroke-width="3"/><circle cx="38" cy="50" r="5"/><circle cx="62" cy="50" r="5"/><path d="M46 62 L50 66 L54 62" stroke="#333" stroke-width="3" fill="none"/><path d="M20 60 H6 M20 66 H8 M80 60 H94 M80 66 H92" stroke="#333" stroke-width="2"/></svg>
+<svg class="spr" id="dog" viewBox="0 0 100 100" style="width:20%;cursor:grab" tabindex="0" role="slider" aria-label="Dog, drag or use arrow keys"><ellipse cx="22" cy="40" rx="12" ry="22" fill="#8b5a2b"/><ellipse cx="78" cy="40" rx="12" ry="22" fill="#8b5a2b"/><circle cx="50" cy="52" r="32" fill="#d9a066" stroke="#333" stroke-width="3"/><circle cx="40" cy="46" r="5"/><circle cx="60" cy="46" r="5"/><ellipse cx="50" cy="62" rx="8" ry="6" fill="#333"/></svg>
+<div class="bub" id="cBub"></div>
+</div>
+<div class="opts2"><button class="flag" id="cGo">Green flag</button><button class="stop" id="cStop">Stop</button><span class="fb" id="cFb" style="margin:0;align-self:center">Touches: 0</span></div>
+</div>
+</div>
+<h3 style="margin-top:28px">Decisions make games fun</h3>
+<div class="games">
+<div style="background:#ffe08a"><b>Catch it</b>If touching the star, add a point.</div>
+<div style="background:#ffb3a7"><b>Avoid it</b>If touching the lava, game over.</div>
+<div style="background:#c7f0d8"><b>Quiz</b>If the answer is right, say "Correct!" else "Try again".</div>
+</div>
+<div class="key"><b class="k">Brainstorming Key</b><p>Think of as many game ideas as you can that use <b>if touching</b>. Quantity before quality!</p><textarea id="k-brain" rows="3"></textarea></div>
+</div>
+</section>
+
+<style>
+#vars{background:var(--bg)}
+.box{display:flex;align-items:center;gap:10px;background:#ff8c1a;color:#fff;border-radius:10px;padding:6px 12px;font-weight:800;position:absolute;top:10px;left:10px;font-size:15px}
+.box b{background:#fff;color:#22183a;border-radius:6px;padding:0 10px;min-width:34px;text-align:center}
+</style>
+<section id="vars">
+<div class="wrap">
+<span class="tag">Lesson 3.2 · Variables</span>
+<h2>A variable is a box with a name</h2>
+<p>A variable stores a value, like a score or the number of lives. The value can change during the game.</p>
+<div class="two">
+<div class="player" data-clip="vars"></div>
+<div>
+<div class="blocks"><div class="b ev">when green flag clicked</div><div class="b var">set <u>ClickCount</u> to <i>0</i></div><div style="height:12px"></div><div class="b ev">when this sprite clicked</div><div class="b var">change <u>ClickCount</u> by <i>1</i></div></div>
+<p style="font-size:15px;color:var(--soft)">Variables → Make a Variable → ClickCount → choose "For all sprites". The value shows on the Stage.</p>
+</div>
+</div>
+<h3 style="margin-top:26px">Key words: tap to flip</h3>
+<div class="kw" data-kw="k32"></div>
+<h3>Try it: count the clicks</h3>
+<div class="two">
+<div class="stage" id="vStage" style="background:#f3f0ff"><div class="box">ClickCount <b id="vVal">0</b></div>
+<svg class="spr" id="vSpr" viewBox="0 0 100 100" style="left:50%;top:58%;cursor:pointer" role="button" tabindex="0" aria-label="Click the sprite"><rect x="18" y="22" width="64" height="60" rx="16" fill="#4c97ff" stroke="#22183a" stroke-width="3"/><circle cx="38" cy="48" r="7" fill="#fff"/><circle cx="62" cy="48" r="7" fill="#fff"/><circle cx="38" cy="48" r="3"/><circle cx="62" cy="48" r="3"/><path d="M36 66 Q50 74 64 66" stroke="#22183a" stroke-width="4" fill="none"/><path d="M50 22 V8" stroke="#22183a" stroke-width="3"/><circle cx="50" cy="8" r="5" fill="#ffbf00"/></svg></div>
+<div class="card"><p><b>Click the robot</b> to run <i>change ClickCount by 1</i>.</p><p><b>Green flag</b> runs <i>set ClickCount to 0</i>.</p><div class="opts2"><button class="flag" id="vFlag">Green flag</button></div><p class="fb" id="vFb" aria-live="polite"></p>
+<div class="key" style="margin:10px 0 0"><b class="k">Three Why's Key</b><p>Why do we <b>set</b> the score to 0 when the game starts? Why? Why?</p><input id="y1" placeholder="Why? Because…"><input id="y2" placeholder="Why? Because…" style="margin-top:6px"><input id="y3" placeholder="Why? Because…" style="margin-top:6px"></div></div>
+</div>
+</div>
+</section>
+
+<style>#game{background:#140f22;color:#fff}
+#game .blocks{background:#1f1830}
+#sky{width:100%;aspect-ratio:4/3;display:block;border-radius:14px;border:3px solid #3d3355;touch-action:none;cursor:none;background:#0b0a24}
+#game .card{background:#1f1830;border-color:#3d3355;color:#fff}
+#game select{background:#1f1830;color:#fff;border-color:#3d3355}
+</style>
+<section id="game">
+<div class="wrap">
+<span class="tag">Lesson 3.2 · Class activity</span>
+<h2>Catch the falling stars</h2>
+<p>The star falls from the top. Catch it with the bowl for +1 point. If you miss, it starts again at the top. Move your mouse or finger to move the bowl.</p>
+<div class="two">
+<div>
+<canvas id="sky" width="480" height="360" aria-label="Catch the falling stars game stage"></canvas>
+<div class="opts2"><button class="flag" id="gGo">Green flag</button><button class="stop" id="gStop">Stop</button>
+<label for="gSpd" style="align-self:center;font-weight:800">Speed</label><select id="gSpd" style="width:auto"><option value="5">change y by -5</option><option value="8">change y by -8</option><option value="12">change y by -12</option></select>
+<label style="display:flex;gap:6px;align-items:center;font-weight:800"><input type="checkbox" id="g2" style="width:auto">Second star</label></div>
+<p class="fb" id="gFb" aria-live="polite"></p>
+</div>
+<div>
+<p style="margin:0 0 6px;font-weight:800">Star sprite</p>
+<div class="blocks" id="sBlocks"></div>
+<p style="margin:12px 0 6px;font-weight:800">Bowl sprite</p>
+<div class="blocks"><div class="b ev">when green flag clicked</div><div class="b ctl">forever</div><div class="b mot" style="margin-left:22px">set x to <i style="background:#5cb1d6;color:#fff">mouse x</i></div></div>
+</div>
+</div>
+<div class="key" style="background:#1f1830"><b class="k">BAR Key</b><p>Make the game better! <b>B</b>igger: what will you make bigger? <b>A</b>dd: what will you add (lives, a timer)? <b>R</b>eplace: what will you swap (a new sprite or backdrop)?</p><textarea id="k-bar" rows="3"></textarea></div>
+</div>
+</section>
+
+<style>
+#loops{background:color-mix(in srgb,#0fbd8c 12%,var(--bg))}
+#pen{width:100%;aspect-ratio:4/3;background:#fff;border-radius:14px;border:3px solid #d9d2ea;display:block}
+.cmp{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:18px 0}
+.sl{display:grid;gap:4px}.sl label{font-weight:800;font-size:15px}
+input[type=range]{padding:0;border:0;accent-color:#0fbd8c;min-height:32px}
+.order{list-style:none;padding:0}
+.order li{display:flex;align-items:center;gap:6px;margin:5px 0}
+.order li .b{flex:1;align-self:auto}
+.order button{min-height:40px;min-width:44px;padding:4px}
+</style>
+<section id="loops">
+<div class="wrap">
+<span class="tag">Lesson 3.2 · Nested loops</span>
+<h2>A loop inside a loop draws a flower</h2>
+<div class="two">
+<div class="player" data-clip="loops"></div>
+<div class="cmp" style="margin:0">
+<div class="card"><b>One loop</b><div class="blocks" style="margin:8px 0"><div class="b ctl">repeat <i>6</i></div><div class="b mot" style="margin-left:22px">move <i>40</i> steps</div><div class="b mot" style="margin-left:22px">turn right <i>60</i> degrees</div></div>Draws one hexagon: a simple shape.</div>
+<div class="card"><b>Nested loops</b><br>Put that loop inside <b>repeat 12</b> and add <b>turn right 30</b>. You get 12 hexagons in a circle: a flower pattern!</div>
+</div>
+</div>
+<h3 style="margin-top:26px">Try it: the Pen draws your flower</h3>
+<p>Add the <b>Pen extension</b> first (bottom left in Scratch). The <b>inner loop</b> draws a petal shape. The <b>outer loop</b> turns and repeats it.</p>
+<div class="two">
+<div>
+<div class="blocks" id="fBlocks"></div>
+<div class="sl" style="margin-top:12px">
+<label for="fO">Outer repeat: <span id="vO">12</span></label><input type="range" id="fO" min="1" max="36" value="12">
+<label for="fI">Inner repeat (sides): <span id="vI">6</span></label><input type="range" id="fI" min="3" max="10" value="6">
+<label for="fT">Outer turn: <span id="vT">30</span>°</label><input type="range" id="fT" min="5" max="90" value="30">
+<label for="fC">Pen color</label><select id="fC"><option value="#ff4fa3">Pink</option><option value="#7b4dff">Purple</option><option value="#0fbd8c">Green</option><option value="rainbow">Change color inside the outer loop</option></select>
+</div>
+<div class="opts2"><button data-pre="12,6,30">12 and 30</button><button data-pre="18,6,20">18 and 20</button><button data-pre="36,4,10">Square spiral</button><button data-pre="8,5,45">Star-ish</button></div>
+</div>
+<div><canvas id="pen" width="480" height="360" aria-label="Pen drawing of the pattern"></canvas><div class="opts2"><button class="flag" id="fGo">Green flag</button></div><p class="fb" id="fFb" aria-live="polite"></p></div>
+</div>
+<div class="key"><b class="k">Predictions Key</b><p>Before you press the button: what will happen if you change <b>12 to 18</b> and <b>30 to 20</b>? Write your prediction, then test it!</p><textarea id="k-pred" rows="2"></textarea></div>
+<div class="card">
+<h3>Put the flower script in order</h3>
+<p>Use the arrows to put the blocks in the right order, then check.</p>
+<ol class="order" id="ord"></ol>
+<button id="ordChk">Check order</button><div class="fb" id="ordFb" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+.kg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.kc{border-radius:18px;padding:18px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.kc h3{margin:0;font-size:22px}.kc .t{font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;align-self:flex-start}
+.crit{background:#e7defd;color:#3b1fa0}.crea{background:#ffe8c7;color:#7a3e00}
+.dec{width:100%;border-collapse:collapse;font-size:15px}.dec th,.dec td{border:1px solid var(--line);padding:4px;text-align:center}.dec td:first-child{text-align:start}.dec select{padding:4px;min-height:36px}
+</style>
+<section id="keys">
+<div class="wrap">
+<span class="tag">Thinking keys station</span>
+<h2>Unlock your thinking</h2>
+<p>Critical keys help you check and choose. Creative keys help you invent!</p>
+<div class="kg" id="kg"></div>
+<div class="kc" style="margin-top:16px"><span class="t crit">Critical · Decision Key</span><h3>Which game should I build next?</h3><p>Score each idea from 1 (lowest) to 5 (best).</p>
+<div class="scroll"><table class="dec" id="dec"><thead><tr><th>Game idea</th><th>Fun</th><th>Easy to code</th><th>Uses if and variables</th><th>Total</th></tr></thead><tbody></tbody></table></div><div class="fb" id="decFb"></div></div>
+</div>
+</section>
+
+<style>
+#quiz{background:#22183a;color:#fff}#quiz .card{background:#2d2445;border-color:#3d3355;color:#fff}
+.q{margin-bottom:20px}.qt{font-weight:800;margin-bottom:8px}
+.opts{display:grid;gap:8px}.opts button{text-align:start;background:#fff;color:#22183a;border-color:#fff}
+.opts button.right{background:#5fd68f;border-color:#5fd68f}.opts button.wrong{background:#ff7b84;border-color:#ff7b84}
+.ws .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.ws .r span{flex:1 1 200px;font-weight:800}.ws select{width:auto;flex:0 1 320px;background:#fff;color:#22183a}
+.tf .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.tf .r span{flex:1 1 260px}
+.tf button{min-width:80px;background:#fff;color:#22183a;border-color:#fff}
+.tf button.right{background:#5fd68f;border-color:#5fd68f}.tf button.wrong{background:#ff7b84;border-color:#ff7b84}
+.score{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:20px}
+.score div{background:#ffbf00;color:#22183a;border-radius:16px;padding:14px}.score b{display:block;font:700 40px Fredoka}
+.rub{width:100%;border-collapse:collapse;min-width:620px}.rub th,.rub td{border:1px solid #3d3355;padding:8px;text-align:start;color:#fff}
+.rub label{display:flex;gap:6px;cursor:pointer}.rub input{width:auto;margin-top:5px}
+#quiz .blocks{background:#fff;margin-bottom:8px}
+#quiz textarea{background:#fff;color:#22183a}
+</style>
+<section id="quiz">
+<div class="wrap">
+<span class="tag">Assessment</span>
+<h2>Show what you know</h2>
+<div class="card ws"><h3>Part A · Match each key word</h3><div id="wsA"></div><button id="chkA" style="margin-top:10px;background:#ffbf00;color:#22183a;border-color:#ffbf00">Check Part A</button><div class="fb" id="fbA"></div></div>
+<div class="card tf" style="margin-top:18px"><h3>Part B · True or false?</h3><div id="tf"></div></div>
+<div class="card" style="margin-top:18px"><h3>Part C · Multiple choice and reading blocks</h3><div id="mcq"></div></div>
+<div class="score" aria-live="polite"><div>Part A<b id="sA">0/8</b></div><div>Part B<b id="sB">0/6</b></div><div>Part C<b id="sC">0/10</b></div><div>Activities<b id="sX">0/5</b></div></div>
+<div class="card" style="margin-top:18px"><h3>Part D · Rubrics Key: check yourself</h3><div class="scroll"><table class="rub"><thead><tr><th>Skill</th><th>Needs work</th><th>Good</th><th>Excellent</th></tr></thead><tbody id="rub"></tbody></table></div></div>
+<div class="card" style="margin-top:18px"><h3>Part E · Reflection Key: exit ticket</h3>
+<label for="r1"><b>What did I do well today?</b></label><textarea id="r1" rows="2"></textarea>
+<label for="r2" style="display:block;margin-top:10px"><b>How can I make my game or pattern better next time?</b></label><textarea id="r2" rows="2"></textarea>
+<p style="margin-top:14px">Next unit: <b>Unit 4, Problem-Solving and Debugging</b>. Revise the key words before the next lesson!</p></div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={sort:0,laugh:0,cat:0,game:0,ord:0,A:0,B:0,C:0};
+function upd(){const x=S.sort+S.laugh+S.cat+S.game+S.ord;$('sA').textContent=S.A+'/8';$('sB').textContent=S.B+'/6';$('sC').textContent=S.C+'/10';$('sX').textContent=x+'/5';$('stars').textContent='Stars: '+(x+S.A+S.B+S.C)}
+/* block helper: [cls,html,indent] */
+const blk=a=>a.map(([c,t,n=0])=>c==='gap'?'<div style="height:10px"></div>':`<div class="b ${c}" style="margin-left:${n*22}px">${t}</div>`).join('');
+const hex=t=>`<i style="background:#5cb1d6;color:#fff;border-radius:4px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);padding:1px 14px">${t}</i>`;
+
+/* ---------- silent clips ---------- */
+const T=(x,y,s,t,c='#fff',a='middle')=>`<text x="${x}" y="${y}" font-family="Fredoka" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const B=(x,y,w,c,t,tc='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="9" fill="${c}"/>${T(x+14,y+27,19,t,tc,'start')}`;
+const clips={
+intro:[
+{b:'Choices',c:'Sprites can make choices with if blocks',s:`<rect width="640" height="360" fill="#fff4d6"/><g class="p1">${B(150,90,340,'#ffab19','if  touching star?  then')}</g><g class="p2">${B(180,140,220,'#9966ff','say  Yay!')}</g><g class="p3"><path d="M520 70 l14 30 32 4 -24 22 6 32 -28 -16 -28 16 6 -32 -24 -22 32 -4z" fill="#ffbf00"/></g>`},
+{b:'Counting',c:'Variables count points, like a score',s:`<rect width="640" height="360" fill="#ede7ff"/><g class="p1"><rect x="220" y="110" width="200" height="120" rx="16" fill="#ff8c1a"/>${T(320,150,24,'Score')}<rect x="270" y="165" width="100" height="50" rx="10" fill="#fff"/></g><g class="p2">${T(320,202,34,'1','#22183a')}</g>`},
+{b:'Drawing',c:'Nested loops and the Pen draw patterns',s:`<rect width="640" height="360" fill="#fff"/><g class="sp" style="transform-origin:320px 170px">${Array.from({length:12},(_,i)=>`<polygon points="${Array.from({length:6},(_,k)=>{const a=k*Math.PI/3;return (320+50*Math.cos(a)+50)+','+(170+50*Math.sin(a))}).join(' ')}" fill="none" stroke="hsl(${i*30},80%,55%)" stroke-width="3" transform="rotate(${i*30} 320 170)"/>`).join('')}</g>`}],
+cond:[
+{b:'Condition',c:'Is it raining? The answer is TRUE or FALSE',s:`<rect width="640" height="360" fill="#9fb3c8"/><g><ellipse cx="320" cy="80" rx="120" ry="40" fill="#e8eef4"/><ellipse cx="260" cy="95" rx="70" ry="30" fill="#e8eef4"/></g>${Array.from({length:14},(_,i)=>`<line class="rn" style="animation-delay:${(i%5)*.2}s" x1="${200+i*18}" y1="120" x2="${196+i*18}" y2="140" stroke="#2f6db5" stroke-width="3"/>`).join('')}${T(320,320,40,'raining?  TRUE','#22183a')}`},
+{b:'if-then',c:'IF it is raining THEN take an umbrella',s:`<rect width="640" height="360" fill="#9fb3c8"/>${Array.from({length:14},(_,i)=>`<line class="rn" style="animation-delay:${(i%5)*.2}s" x1="${120+i*30}" y1="0" x2="${116+i*30}" y2="20" stroke="#2f6db5" stroke-width="3"/>`).join('')}<g class="p1" transform="translate(320 170)"><path d="M-90 0 A90 70 0 0 1 90 0Z" fill="#e63946"/><path d="M0 0 V80 Q0 96 -16 92" stroke="#22183a" stroke-width="6" fill="none"/></g><circle cx="320" cy="240" r="20" fill="#f2c9a0"/>`},
+{b:'else',c:'ELSE (not raining) wear sunglasses',s:`<rect width="640" height="360" fill="#87ceeb"/><g class="sp"><circle cx="520" cy="80" r="40" fill="#ffbf00"/>${Array.from({length:8},(_,i)=>`<line x1="520" y1="80" x2="${520+70*Math.cos(i*Math.PI/4)}" y2="${80+70*Math.sin(i*Math.PI/4)}" stroke="#ffbf00" stroke-width="5"/>`).join('')}</g><circle cx="320" cy="190" r="70" fill="#f2c9a0"/><g class="p2"><rect x="262" y="168" width="48" height="30" rx="10" fill="#22183a"/><rect x="330" y="168" width="48" height="30" rx="10" fill="#22183a"/><path d="M310 178 H330" stroke="#22183a" stroke-width="5"/></g><path d="M290 225 Q320 245 350 225" stroke="#22183a" stroke-width="5" fill="none"/>`}],
+vars:[
+{b:'Make a variable',c:'A variable is a box with a name: Score',s:`<rect width="640" height="360" fill="#fff4d6"/><g class="p1"><path d="M210 140 L320 90 L430 140 V260 H210Z" fill="#c68642"/><path d="M210 140 L320 190 L430 140" fill="none" stroke="#8b5a2b" stroke-width="4"/>${T(320,240,34,'Score')}</g>`},
+{b:'set',c:'set Score to 0: the game starts at zero',s:`<rect width="640" height="360" fill="#fff4d6"/>${B(170,60,300,'#ff8c1a','set  Score  to  0')}<g class="p2"><rect x="250" y="150" width="140" height="110" rx="14" fill="#c68642"/>${T(320,225,60,'0')}</g>`},
+{b:'change',c:'change Score by 1: every star caught adds one',s:`<rect width="640" height="360" fill="#140f22"/><path class="fl" d="M320 40 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#ffbf00"/><path d="M260 230 H380 L360 270 H280Z" fill="#4c97ff"/><g class="p3">${T(320,330,30,'Score: 0 → 1','#ffbf00')}</g>`}],
+loops:[
+{b:'One loop',c:'repeat 6: move 40, turn 60 draws one hexagon',s:`<rect width="640" height="360" fill="#fff"/><polygon class="dr" points="370,170 345,213 295,213 270,170 295,127 345,127 370,170" fill="none" stroke="#ff4fa3" stroke-width="5"/>`},
+{b:'Nested loops',c:'repeat 12 { hexagon } then turn 30',s:`<rect width="640" height="360" fill="#fff"/>${Array.from({length:12},(_,i)=>`<g class="p${i%4+1}" style="animation-delay:${i*.25}s"><polygon points="${Array.from({length:6},(_,k)=>{const a=k*Math.PI/3;return (320+45*Math.cos(a)+45)+','+(175+45*Math.sin(a))}).join(' ')}" fill="none" stroke="#ff4fa3" stroke-width="3" transform="rotate(${i*30} 320 175)"/></g>`).join('')}`},
+{b:'Flower!',c:'12 hexagons in a circle make a flower pattern',s:`<rect width="640" height="360" fill="#fff"/><g class="sp" style="transform-origin:320px 175px">${Array.from({length:12},(_,i)=>`<polygon points="${Array.from({length:6},(_,k)=>{const a=k*Math.PI/3;return (320+45*Math.cos(a)+45)+','+(175+45*Math.sin(a))}).join(' ')}" fill="none" stroke="hsl(${i*30},85%,55%)" stroke-width="3" transform="rotate(${i*30} 320 175)"/>`).join('')}</g>`}]};
+document.querySelectorAll('.player').forEach(p=>{
+ const f=clips[p.dataset.clip],D=4200;let i=0,t=0,run=false,tm;
+ p.innerHTML=`<div class="screen" role="img" aria-label="Silent animated clip">${f.map(x=>`<div class="frame"><svg viewBox="0 0 640 360">${x.s}</svg><div class="badge">${x.b}</div><div class="cap">${x.c}</div></div>`).join('')}</div><div class="ctrl"><button class="pp">Play</button><div class="bar"><i></i></div><small>Silent clip</small><button class="rp">Replay</button></div>`;
+ const fr=p.querySelectorAll('.frame'),bar=p.querySelector('.bar i'),pp=p.querySelector('.pp');
+ const show=n=>fr.forEach((e,j)=>{e.classList.remove('on');if(j===n){void e.offsetWidth;e.classList.add('on')}});
+ function tick(){t+=100;bar.style.width=((i*D+t)/(f.length*D)*100)+'%';if(t>=D){t=0;i++;if(i>=f.length){i=f.length-1;stop();bar.style.width='100%';return}show(i)}}
+ function play(){if(run)return;if(bar.style.width==='100%'){i=0;t=0;show(0)}run=true;pp.textContent='Pause';tm=setInterval(tick,100)}
+ function stop(){run=false;pp.textContent='Play';clearInterval(tm)}
+ pp.onclick=()=>run?stop():play();
+ p.querySelector('.rp').onclick=()=>{stop();i=0;t=0;bar.style.width='0';show(0);play()};
+ show(0);
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!p.dataset.seen){p.dataset.seen=1;play()}}),{threshold:.5}).observe(p);
+});
+
+/* ---------- key words ---------- */
+const KW={k31:[['Condition','A question that is true or false'],['if-then','Does something only if the condition is true'],['if-then-else','Does one thing if true and another if false'],['Sensing','Blocks that check things, like touching'],['touching?','Checks if a sprite touches something'],['Event','Something that starts a script, like a click']],
+k32:[['Variable','A box that stores a value, like a score'],['set … to','Gives a variable a starting value'],['change … by','Adds to (or takes from) a variable'],['Score','A variable that counts points'],['Nested loop','A loop inside another loop'],['Pen','An extension that lets a sprite draw']]};
+document.querySelectorAll('[data-kw]').forEach(d=>{d.innerHTML=KW[d.dataset.kw].map(k=>`<button class="flip" aria-label="${k[0]}: tap to see meaning"><div class="in"><div class="fa">${k[0]}</div><div class="ba">${k[1]}</div></div></button>`).join('');d.onclick=e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('f')}});
+
+/* ---------- real-life sorter ---------- */
+const life=[['IF it is raining, THEN…','take an umbrella'],['IF it is NOT raining (ELSE)…','wear sunglasses'],['IF the traffic light is red, THEN…','stop and wait'],['IF I am hungry, THEN…','eat a snack'],['IF the answer is right, THEN say "Correct!" ELSE…','say "Try again"']];
+const lopts=['take an umbrella','wear sunglasses','stop and wait','eat a snack','say "Try again"'];
+$('sorter').innerHTML=life.map((l,i)=>`<div class="r"><span>${l[0]}</span><label for="lf${i}" style="position:absolute;left:-9999px">Answer</label><select id="lf${i}"><option value="">Choose…</option>${lopts.map(o=>`<option>${o.replace(/"/g,'&quot;')}</option>`).join('')}</select></div>`).join('');
+$('sortChk').onclick=()=>{let ok=0;life.forEach((l,i)=>{const s=$('lf'+i),g=s.value===l[1];s.style.borderColor=g?'var(--good)':'var(--bad)';ok+=g});const fb=$('sortFb'),all=ok===life.length;fb.className='fb '+(all?'ok':'no');fb.textContent=all?'Brilliant! You think like a coder. Star earned!':ok+' of '+life.length+' correct. Try again!';if(all){S.sort=1;upd()}};
+
+/* ---------- laugh sim ---------- */
+let mode='ifthen',over=false,lx=50,dir=1,seenIf=0,seenElse=0;
+const lb={ifthen:[['ev','when green flag clicked'],['ctl','forever'],['ctl','if '+hex('touching mouse-pointer ?')+' then',1],['look','say <i>Ha ha ha!</i>',2]],
+ifelse:[['ev','when green flag clicked'],['ctl','forever'],['ctl','if '+hex('touching mouse-pointer ?')+' then',1],['look','say <i>Ha ha ha!</i>',2],['ctl','else',1],['look','say <i>&nbsp;</i>',2]],
+move:[['ev','when green flag clicked'],['ctl','forever'],['ctl','if '+hex('touching mouse-pointer ?')+' then',1],['look','say <i>Ha ha ha!</i>',2],['ctl','else',1],['look','say <i>&nbsp;</i>',2],['mot','move <i>10</i> steps',2],['mot','if on edge, bounce',2]]};
+function lDraw(){$('lBlocks').innerHTML=blk(lb[mode])}
+lDraw();
+$('lMode').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('lMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));lDraw();if(mode==='ifthen')$('lBub').textContent=''};
+const lSpr=$('lSpr'),lBub=$('lBub');
+lSpr.addEventListener('pointerenter',()=>over=true);lSpr.addEventListener('pointerleave',()=>over=false);
+lSpr.addEventListener('pointerdown',e=>{over=true;e.preventDefault()});document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')over=false});
+function lLoop(){
+ if(over){lBub.textContent='Ha ha ha!';$('lMouth').setAttribute('d','M33 64 Q50 84 67 64');seenIf=1}
+ else if(mode!=='ifthen'){lBub.textContent='';$('lMouth').setAttribute('d','M35 68 Q50 72 65 68');seenElse=1;if(mode==='move'){lx+=dir*.6;if(lx>88||lx<12)dir*=-1}}
+ lSpr.style.left=lx+'%';lBub.style.left=(lx+6)+'%';lBub.style.top='38%';
+ $('lFb').textContent=over?'TRUE: touching the mouse-pointer → say "Ha ha ha!"':(mode==='ifthen'?'FALSE: nothing happens (there is no else).':'FALSE: the else part runs.');
+ if(seenIf&&seenElse&&mode!=='ifthen'&&!S.laugh){S.laugh=1;upd()}
+ requestAnimationFrame(lLoop)}
+lLoop();
+
+/* ---------- cat & dog ---------- */
+const cB=()=>{const e=$('eff').value,w=$('woof').checked;$('cBlocks').innerHTML=blk([['ev','when green flag clicked'],['ctl','forever'],['mot','move <i>5</i> steps',1],['mot','if on edge, bounce',1],['ctl','if '+hex('touching Dog2 ?')+' then',1],e==='size'?['look','change size by <i>10</i>',2]:['look',`change <u>${e}</u> effect by <i>25</i>`,2],...(w?[['look','say <i>Woof?</i>',2]]:[])])};
+$('eff').onchange=cB;$('woof').onchange=cB;cB();
+const cat=$('cat'),dog=$('dog'),cSt=$('cStage');let cx=20,cy=45,cdx=1,crun=false,fx=0,dx=70,dy=70,touches=0,wasT=false,size=100,ghost=0;
+function place(){cat.style.left=cx+'%';cat.style.top=cy+'%';dog.style.left=dx+'%';dog.style.top=dy+'%';cat.style.filter=`hue-rotate(${fx}deg) saturate(${fx?3:1})`;cat.style.opacity=1-ghost/100;cat.style.width=Math.min(40,20*size/100)+'%'}
+function cLoop(){if(!crun)return;cx+=cdx*.5;if(cx>88||cx<12)cdx*=-1;cat.style.transform=`translate(-50%,-50%) scaleX(${cdx})`;
+ const r1=cat.getBoundingClientRect(),r2=dog.getBoundingClientRect(),t=!(r1.right<r2.left+10||r1.left>r2.right-10||r1.bottom<r2.top+10||r1.top>r2.bottom-10);
+ if(t){const e=$('eff').value;if(e==='color')fx=(fx+25)%360;else if(e==='ghost')ghost=Math.min(90,ghost+3);else size=Math.min(200,size+2);if(!wasT){touches++;$('cFb').textContent='Touches: '+touches;if(touches>=3&&!S.cat){S.cat=1;upd()}}}
+ $('cBub').textContent=t&&$('woof').checked?'Woof?':'';$('cBub').style.left=cx+'%';$('cBub').style.top=(cy-14)+'%';wasT=t;place();requestAnimationFrame(cLoop)}
+$('cGo').onclick=()=>{if(crun)return;crun=true;fx=0;ghost=0;size=100;cLoop()};$('cStop').onclick=()=>crun=false;
+let dragD=false;dog.addEventListener('pointerdown',e=>{dragD=true;dog.setPointerCapture(e.pointerId)});
+dog.addEventListener('pointermove',e=>{if(!dragD)return;const r=cSt.getBoundingClientRect();dx=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));dy=Math.max(10,Math.min(90,(e.clientY-r.top)/r.height*100));place()});
+dog.addEventListener('pointerup',()=>dragD=false);
+dog.addEventListener('keydown',e=>{const m={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];if(m){e.preventDefault();dx=Math.max(8,Math.min(92,dx+m[0]));dy=Math.max(10,Math.min(90,dy+m[1]));place()}});
+place();
+
+/* ---------- click count ---------- */
+let cc=0;const vSet=v=>{cc=v;$('vVal').textContent=cc};
+const bump=()=>{vSet(cc+1);$('vFb').textContent='change ClickCount by 1 → '+cc;const s=$('vSpr');s.animate?.([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.15)'},{transform:'translate(-50%,-50%) scale(1)'}],200)};
+$('vSpr').onclick=bump;$('vSpr').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bump()}};
+$('vFlag').onclick=()=>{vSet(0);$('vFb').textContent='set ClickCount to 0 → back to zero!'};
+
+/* ---------- star game ---------- */
+$('sBlocks').innerHTML=blk([['ev','when green flag clicked'],['var','set <u>Score</u> to <i>0</i>'],['mot','go to x: <i style="background:#59c059;color:#fff">pick random -200 to 200</i> y: <i>170</i>'],['ctl','forever'],['mot','change y by <i>-5</i>',1],['ctl','if '+hex('touching Bowl ?')+' then',1],['var','change <u>Score</u> by <i>1</i>',2],['mot','go to x: <i style="background:#59c059;color:#fff">pick random</i> y: <i>170</i>',2],['ctl','if '+`<i style="background:#59c059;color:#fff">y position &lt; -170</i>`+' then',1],['mot','go to x: <i style="background:#59c059;color:#fff">pick random</i> y: <i>170</i>',2]]);
+const cvs=$('sky'),g=cvs.getContext('2d');let gRun=false,score=0,bowlX=0,stars=[],miss=0;
+const rnd=()=>Math.random()*400-200,toC=(x,y)=>[x+240,180-y];
+const bg=Array.from({length:50},()=>[Math.random()*480,Math.random()*360,Math.random()*1.6+.4]);
+function drawStar(x,y,r){g.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath();g.fillStyle='#ffd23f';g.fill()}
+function gDraw(){g.fillStyle='#0b0a24';g.fillRect(0,0,480,360);g.fillStyle='#fff';bg.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+ stars.forEach(s=>{const[x,y]=toC(s.x,s.y);drawStar(x,y,16)});
+ const[bx,by]=toC(bowlX,-140);g.fillStyle='#4c97ff';g.beginPath();g.moveTo(bx-46,by-14);g.lineTo(bx+46,by-14);g.quadraticCurveTo(bx+40,by+24,bx,by+24);g.quadraticCurveTo(bx-40,by+24,bx-46,by-14);g.fill();
+ g.fillStyle='#ff8c1a';g.fillRect(8,8,120,30);g.fillStyle='#fff';g.font='bold 16px Nunito,sans-serif';g.fillText('Score '+score,16,29);
+ if(!gRun){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(0,150,480,60);g.fillStyle='#fff';g.font='bold 22px Fredoka,sans-serif';g.textAlign='center';g.fillText('Press the green flag to play',240,188);g.textAlign='start'}}
+function gLoop(){if(!gRun)return;const sp=+$('gSpd').value;
+ stars.forEach(s=>{s.y-=sp*.8;if(Math.abs(s.x-bowlX)<50&&s.y<-120&&s.y>-160){score++;s.x=rnd();s.y=170;if(score>=5&&!S.game){S.game=1;upd();$('gFb').textContent='5 points! Star earned. Keep going!'}}if(s.y<-170){s.x=rnd();s.y=170;miss++}});
+ if(!S.game)$('gFb').textContent='Score: '+score+' · Missed: '+miss;gDraw();requestAnimationFrame(gLoop)}
+cvs.addEventListener('pointermove',e=>{const r=cvs.getBoundingClientRect();bowlX=Math.max(-200,Math.min(200,(e.clientX-r.left)/r.width*480-240))});
+cvs.addEventListener('pointerdown',e=>{const r=cvs.getBoundingClientRect();bowlX=Math.max(-200,Math.min(200,(e.clientX-r.left)/r.width*480-240))});
+addEventListener('keydown',e=>{if(!gRun)return;if(e.key==='ArrowLeft'){bowlX=Math.max(-200,bowlX-20);e.preventDefault()}if(e.key==='ArrowRight'){bowlX=Math.min(200,bowlX+20);e.preventDefault()}});
+$('gGo').onclick=()=>{score=0;miss=0;stars=[{x:rnd(),y:170}];if($('g2').checked)stars.push({x:rnd(),y:260});if(!gRun){gRun=true;gLoop()}};
+$('gStop').onclick=()=>{gRun=false;gDraw()};
+$('gSpd').onchange=()=>$('sBlocks').querySelectorAll('.b')[4].innerHTML='change y by <i>-'+$('gSpd').value+'</i>';
+gDraw();
+
+/* ---------- pen flower ---------- */
+const pc=$('pen'),px=pc.getContext('2d');let ptm;
+function fBlk(){const[o,i,t]=['fO','fI','fT'].map(k=>$(k).value);$('vO').textContent=o;$('vI').textContent=i;$('vT').textContent=t;const c=$('fC'),rb=c.value==='rainbow';
+ $('fBlocks').innerHTML=blk([['ev','when green flag clicked'],['pen','erase all'],['pen','set pen color to <i>'+(rb?'pink':c.options[c.selectedIndex].text.toLowerCase())+'</i>'],['pen','pen down'],['ctl','repeat <i>'+o+'</i>'],...(rb?[['pen','change pen color by <i>10</i>',1]]:[]),['ctl','repeat <i>'+i+'</i>',1],['mot','move <i>40</i> steps',2],['mot','turn right <i>'+Math.round(360/i)+'</i> degrees',2],['mot','turn right <i>'+t+'</i> degrees',1],['pen','pen up']])}
+['fO','fI','fT','fC'].forEach(k=>$(k).addEventListener('input',fBlk));fBlk();
+function fDraw(){clearTimeout(ptm);const O=+$('fO').value,I=+$('fI').value,TT=+$('fT').value,col=$('fC').value,L=40*1.3;
+ px.fillStyle='#fff';px.fillRect(0,0,480,360);px.lineWidth=2.5;px.lineCap='round';
+ let x=240,y=180,h=-90,o=0,k=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function step(){const n=reduce?O*I:Math.max(1,Math.round(I/2));for(let s=0;s<n&&o<O;s++){px.strokeStyle=col==='rainbow'?`hsl(${o*360/O+300},85%,55%)`:col;const nx=x+L*Math.cos(h*Math.PI/180),ny=y+L*Math.sin(h*Math.PI/180);px.beginPath();px.moveTo(x,y);px.lineTo(nx,ny);px.stroke();x=nx;y=ny;h+=360/I;k++;if(k===I){k=0;h+=TT;o++}}
+  $('fFb').textContent=o<O?`Outer loop: ${o+1} of ${O}`:`Done! ${O} shapes with ${I} sides each.`;if(o<O)ptm=setTimeout(step,60)}
+ step()}
+$('fGo').onclick=fDraw;
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const[o,i,t]=b.dataset.pre.split(',');$('fO').value=o;$('fI').value=i;$('fT').value=t;fBlk();fDraw()});
+new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){fDraw();ob.disconnect()}}),{threshold:.4}).observe(pc);
+
+/* ---------- order the script ---------- */
+const ordR=[['ev','when green flag clicked'],['pen','erase all'],['pen','pen down'],['ctl','repeat 12'],['ctl','repeat 6'],['mot','move 40 steps · turn right 60 degrees'],['mot','turn right 30 degrees'],['pen','pen up']];
+let ord=[3,0,7,5,1,6,2,4];
+function oDraw(){$('ord').innerHTML=ord.map((k,i)=>`<li><div class="b ${ordR[k][0]}">${ordR[k][1]}</div><button data-u="${i}" aria-label="Move up">↑</button><button data-d="${i}" aria-label="Move down">↓</button></li>`).join('')}
+$('ord').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u,d=b.dataset.d;if(u!==undefined&&+u>0){const i=+u;[ord[i-1],ord[i]]=[ord[i],ord[i-1]]}if(d!==undefined&&+d<ord.length-1){const i=+d;[ord[i+1],ord[i]]=[ord[i],ord[i+1]]}oDraw()};
+$('ordChk').onclick=()=>{const ok=ord.every((k,i)=>k===i),fb=$('ordFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Perfect script! Star earned.':'Not yet. Start with the event block, and remember: the inner loop goes inside the outer loop.';if(ok){S.ord=1;upd()}};
+oDraw();
+
+/* ---------- thinking keys ---------- */
+const keys=[
+['crit','Perspectives Key','Is a game more fun WITH a score or WITHOUT a score? Write what a player who likes scores thinks, and what a player who doesn\'t thinks.'],
+['crit','Brick Wall Key','Your star falls too fast and nobody can catch it. What is the wall? Write ideas to fix it.'],
+['crit','Action Key','Write the steps to build Catch the Falling Stars: what to add first, second and third.'],
+['crea','Reverse Key','How could we make the most BORING game ever? Now flip each idea to make a fun game!'],
+['crea','Combination Key','Combine two sprites from different worlds (a fish and a rocket?). What new game can they make together?'],
+['crea','Inventions Key','Invent a new sprite that uses if-then. What does it check, and what does it do?'],
+['crea','Challenge Key','A silly challenge: the bowl must catch stars with its eyes closed! How could if blocks help?']];
+$('kg').innerHTML=keys.map((k,i)=>`<div class="kc"><span class="t ${k[0]}">${k[0]==='crit'?'Critical thinking':'Creative thinking'}</span><h3>${k[1]}</h3><p>${k[2]}</p><textarea id="key${i}" rows="3" aria-label="${k[1]} answer"></textarea></div>`).join('');
+const ideas=['Catch the falling stars','Avoid the lava','Quiz game'];
+document.querySelector('#dec tbody').innerHTML=ideas.map((d,r)=>`<tr><td>${d}</td>${[0,1,2].map(c=>`<td><select id="d${r}${c}" aria-label="${d} score ${c+1}">${[1,2,3,4,5].map(n=>`<option${n===3?' selected':''}>${n}</option>`).join('')}</select></td>`).join('')}<td><b id="dt${r}">9</b></td></tr>`).join('');
+function dec(){let best=-1,bi=0;ideas.forEach((d,r)=>{const t=[0,1,2].reduce((s,c)=>s+ +$(`d${r}${c}`).value,0);$('dt'+r).textContent=t;if(t>best){best=t;bi=r}});$('decFb').textContent='Build next: '+ideas[bi]+' ('+best+' points)'}
+$('dec').addEventListener('change',dec);dec();
+
+/* ---------- Part A ---------- */
+const A=[['Condition','A question that is true or false'],['if-then-else','Does one thing if true and another if false'],['Sensing','Blocks that check things, like touching'],['Event','Something that starts a script, like a click'],['Variable','A box that stores a value, like a score'],['change … by','Adds to (or takes from) a variable'],['Nested loop','A loop inside another loop'],['Pen','An extension that lets a sprite draw']];
+const mix=[4,0,6,2,7,1,5,3];
+$('wsA').innerHTML=A.map((a,i)=>`<div class="r"><span>${i+1}. ${a[0]}</span><label for="wa${i}" style="position:absolute;left:-9999px">Meaning</label><select id="wa${i}"><option value="">Choose…</option>${mix.map(j=>`<option value="${j}">${A[j][1]}</option>`).join('')}</select></div>`).join('');
+$('chkA').onclick=()=>{let ok=0;A.forEach((a,i)=>{const s=$('wa'+i),g=s.value!==''&&+s.value===i;s.style.borderColor=g?'#5fd68f':'#ff7b84';ok+=g});S.A=ok;upd();$('fbA').style.color=ok===8?'#5fd68f':'#ffbf00';$('fbA').textContent=ok+' of 8 correct.'};
+
+/* ---------- Part B true/false ---------- */
+const tf=[['A condition can only be true or false.',1],['if-then does something even when the condition is false.',0],['The "touching" block is in the Sensing category.',1],['We put if-then inside a forever loop so it keeps checking.',1],['"set Score to 0" adds 1 to the score.',0],['pen down makes the sprite stop drawing.',0]];
+$('tf').innerHTML=tf.map((q,i)=>`<div class="r"><span>${i+1}. ${q[0]}</span><button data-t="${i}" data-v="1">True</button><button data-t="${i}" data-v="0">False</button></div>`).join('');
+const tfDone=new Set();
+$('tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.t;if(tfDone.has(i))return;tfDone.add(i);const ok=+b.dataset.v===tf[i][1];b.classList.add(ok?'right':'wrong');if(!ok)b.parentElement.querySelector(`[data-v="${tf[i][1]}"]`).classList.add('right');if(ok)S.B++;upd()};
+
+/* ---------- Part C MCQ ---------- */
+const qs=[
+['What do if-then blocks do?',['Repeat forever','Do something only if the condition is true','Draw a line','Start the game'],1],
+['Where do you put the condition in an if block?',['In the hexagon space','At the bottom of the script','In the backdrop','In the sound tab'],0],
+['Why put if-then inside a forever loop?',['So it checks again and again','So the game ends','So the sprite disappears','So it runs only once'],0],
+['Which category has the "touching" block?',['Motion','Sensing','Pen','Sound'],1],
+[`<div class="blocks">${blk([['ctl','if '+hex('touching lava ?')+' then'],['look','say <i>Game over!</i>',1]])}</div>What happens when the sprite touches the lava?`,['It says "Game over!"','It gets a point','It draws a flower','Nothing'],0],
+['What is a variable?',['A box that stores a value, like a score','A type of sprite','A backdrop','A sound'],0],
+['How do you start the score at 0?',['change Score by 1','set Score to 0','move 10 steps','pen up'],1],
+['In Catch the Falling Stars, what happens when you catch a star?',['Score goes up by 1 and the star starts at the top','The game stops','The bowl gets bigger','The score goes to 0'],0],
+[`<div class="blocks">${blk([['ctl','repeat <i>12</i>'],['ctl','repeat <i>6</i>',1],['mot','move <i>40</i> steps',2],['mot','turn right <i>60</i> degrees',2],['mot','turn right <i>30</i> degrees',1]])}</div>How many hexagons does this draw?`,['6','12','30','60'],1],
+['What does pen down do?',['The sprite starts drawing as it moves','The sprite stops moving','The pen is deleted','The stage is erased'],0]];
+$('mcq').innerHTML=qs.map((q,i)=>`<div class="q"><div class="qt">${i+1}. ${q[0]}</div><div class="opts" data-q="${i}">${q[1].map((o,j)=>`<button data-o="${j}">${String.fromCharCode(97+j)}. ${o}</button>`).join('')}</div><div class="fb" id="qf${i}"></div></div>`).join('');
+const done=new Set();
+$('mcq').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.o)return;const gq=+b.parentElement.dataset.q;if(done.has(gq))return;done.add(gq);const c=qs[gq][2],ok=+b.dataset.o===c;b.parentElement.children[c].classList.add('right');if(!ok)b.classList.add('wrong');const fb=$('qf'+gq);fb.style.color=ok?'#5fd68f':'#ff7b84';fb.textContent=ok?'Correct!':'The right answer is in green.';if(ok)S.C++;upd()};
+
+/* ---------- rubric ---------- */
+const rub=[['Conditions','I need help using if blocks','I can use if-then','I can use if-then and if-then-else and explain them'],['Touching','My sprite does not react','My sprite reacts when touching','My sprite reacts with effects, sounds or words'],['Variables','I need help making a variable','I can make Score and set it to 0','My game counts score correctly and I added something new'],['Nested loops','I drew one shape','I drew the flower','I changed the numbers and colors to make my own pattern']];
+$('rub').innerHTML=rub.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${[1,2,3].map(j=>`<td><label><input type="radio" name="rb${i}" id="rb${i}${j}">${r[j]}</label></td>`).join('')}</tr>`).join('');
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

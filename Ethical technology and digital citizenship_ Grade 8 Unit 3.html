@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethical technology and digital citizenship: Grade 8 Unit 3</title>
+<meta name="claude:search" content="An interactive Grade 8 ICT lesson on ethical technology and digital citizenship: ethical dilemmas, the four ethical habits, the impact of technology on society, privacy, digital footprints, app permissions, phishing, the ten aspects of digital citizenship and role-play. Students watch silent animated clips, make choices in branching scenarios, check app permissions on a mock phone, hunt for phishing red flags, use thinking keys and finish with a scored assessment. It works like a digital workbook or e-learning module on online safety and ethics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#101618);--ink:light-dark(#14262a,#ecf3f2);--soft:light-dark(#566a6e,#a9bcbe);--card:light-dark(#fff,#182225);--line:light-dark(#e3ddd2,#2c3a3d);--tl:#0d5c63;--tl2:light-dark(#0d5c63,#4fc3c9);--cor:#ff6b57;--cor2:light-dark(#d9442f,#ff8a78);--good:light-dark(#1f8a4c,#5fd68f);--bad:light-dark(#c1121f,#ff7b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Nunito Sans",sans-serif;line-height:1.1;margin:0 0 .45em}h2{font-size:clamp(28px,4.3vw,40px)}h3{font-size:21px}
+section{padding:56px 16px}.wrap{max-width:1140px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:800}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+textarea,input,select{font:16px "Nunito Sans",sans-serif;width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px;background:var(--cor);color:#fff}
+.key{border-left:6px solid var(--tl2);background:color-mix(in srgb,var(--tl2) 9%,var(--card));border-radius:14px;padding:16px 18px;margin:22px 0}.key b.k{font-family:Lexend;color:var(--tl2);font-size:18px}
+.fb{font-weight:800;min-height:1.5em;margin-top:8px}.ok{color:var(--good)}.no{color:var(--bad)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.sr{position:absolute;left:-9999px}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.r>span{flex:1 1 260px;font-weight:700}.r select{width:auto;flex:0 1 260px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#0a3c41;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:8px 12px;border-radius:99px}nav a:hover{background:var(--cor)}
+#stars{margin-left:auto;flex:none;background:#ffd166;color:#14262a;border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px}
+</style>
+<nav aria-label="Lesson sections"><a href="#start">Start</a><a href="#dilemma">3.1 Dilemmas</a><a href="#habits">3.1 Habits</a><a href="#impact">3.2 Impact</a><a href="#privacy">3.2 Privacy</a><a href="#citizen">3.3 Citizenship</a><a href="#role">3.3 Role-play</a><a href="#keys">Thinking keys</a><a href="#quiz">Assessment</a><span id="stars">Stars: 0</span></nav>
+
+<style>
+#start{background:var(--tl);color:#fff;padding-top:40px}
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.hero h1{font-size:clamp(36px,6vw,54px)}
+.ls{display:grid;gap:8px;margin-top:16px}
+.ls a{display:block;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;border-radius:12px;padding:10px 14px}
+.ls b{color:#ffd166;font-family:Lexend;margin-right:8px}
+</style>
+<section id="start">
+<div class="wrap hero">
+<div>
+<span class="tag">Grade 8 ICT · Unit 3</span>
+<h1>Ethical technology and digital citizenship</h1>
+<p style="font-size:18px">Technology gives us amazing power. This unit is about using it well: making fair choices, protecting privacy and being a responsible citizen online.</p>
+<div class="ls"><a href="#dilemma"><b>3.1</b>Ethical use of emerging technologies</a><a href="#impact"><b>3.2</b>Impact of technology on privacy and society</a><a href="#citizen"><b>3.3</b>Digital citizenship in modern technology</a></div>
+</div>
+<div class="player" data-clip="intro"></div>
+</div>
+</section>
+
+<style>
+.player{background:#0b1a1c;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#fff}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity .6s}.frame.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:600 clamp(14px,2.1vw,18px)/1.35 Lexend,sans-serif;text-align:center}
+.badge{position:absolute;top:10px;left:10px;background:#ffd166;color:#14262a;border-radius:8px;padding:2px 10px;font:600 13px Lexend}
+.ctrl{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0a3c41}
+.ctrl button{background:#fff;color:#111;border:0;min-width:44px;padding:6px 12px}
+.bar{flex:1;height:8px;background:#28575c;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#ffd166}
+.ctrl small{font-size:13px;color:#cde;flex:none}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes tip{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes walk{from{opacity:0}to{opacity:1}}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(260px,-40px)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.on .p1,.on .p2,.on .p3,.on .p4{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out both}
+.on .p2{animation-delay:.8s}.on .p3{animation-delay:1.6s}.on .p4{animation-delay:2.4s}
+.on .tp{transform-box:view-box;transform-origin:320px 120px;animation:tip 3s ease-in-out infinite}
+.on .ft{animation:walk .4s both}
+.on .sc{animation:scan 2.4s ease-in-out infinite}
+.on .bl{animation:blink 1s infinite}
+.on .fy{animation:fly 2.5s ease-in-out infinite alternate}
+.on .pu{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
+</style>
+
+<style>#warm{background:#ffd166;color:#14262a}#warm .key{background:#fff;color:#14262a}#warm textarea{background:#fff;color:#14262a}#warm .key b.k{color:#0d5c63}</style>
+<section id="warm">
+<div class="wrap">
+<span class="tag" style="background:#14262a">Warm-up</span>
+<h2>Is every useful technology a good idea?</h2>
+<div class="grid">
+<div class="key"><b class="k">Question Key</b><p>Write a deep question about technology and right or wrong. Example: <i>When does a helpful app become harmful?</i></p><textarea id="w1" rows="3"></textarea></div>
+<div class="key"><b class="k">Purpose Key</b><p>What do you really want to get out of this unit? What would make you a better person online?</p><textarea id="w2" rows="3"></textarea></div>
+</div>
+</div>
+</section>
+
+<style>
+.kw{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:16px 0}
+.flip{perspective:800px;background:none;border:0;padding:0;min-height:130px}
+.flip .in{position:relative;min-height:130px;transition:transform .5s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .ba{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flip .fa{background:var(--tl);color:#fff;font:600 18px Lexend}
+.flip .ba{background:var(--card);border:2px solid var(--tl2);transform:rotateY(180deg);font-weight:700;font-size:14px;line-height:1.35}
+.vs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.vs div{border-radius:16px;padding:16px;color:#14262a}.vs b{font-family:Lexend;font-size:19px;display:block;margin-bottom:4px}
+.vs ul{margin:0;padding-left:18px}
+.branch{display:grid;gap:10px}
+.branch button{text-align:start}
+.chain{display:grid;gap:8px;margin-top:12px}
+.chain div{border-radius:12px;padding:10px 14px;animation:pop .4s both;transform-origin:left}
+</style>
+<section id="dilemma">
+<div class="wrap">
+<span class="tag">Lesson 3.1 · Ethical dilemmas in technology</span>
+<h2>A tough puzzle about right and wrong</h2>
+<p>An <b>ethical dilemma</b> is a situation where a person or organisation must choose between two options that involve moral considerations.</p>
+<div class="two">
+<div class="player" data-clip="face"></div>
+<div>
+<h3>Example: facial recognition</h3>
+<div class="vs">
+<div style="background:#c9efe6"><b>Convenience</b><ul><li>Unlocks your phone quickly</li><li>Helps find missing people</li><li>Makes buildings more secure</li></ul></div>
+<div style="background:#ffd9d2"><b>Privacy concern</b><ul><li>Could track where you go without you knowing</li><li>Data could be misused</li><li>People may feel constantly watched</li></ul></div>
+</div>
+<p style="margin-top:14px"><b>Why does it matter?</b> If someone cheats in an online game, it ruins the fun for everyone. Using technology ethically is like playing by the rules, so everyone has a fair and enjoyable experience.</p>
+</div>
+</div>
+<h3 style="margin-top:26px">Key words: tap to flip</h3>
+<div class="kw" data-kw="k31"></div>
+
+<div class="card">
+<h3>Dilemma discussion: the embarrassing photo</h3>
+<p>A friend sends you a funny but embarrassing photo of a classmate. What do you do?</p>
+<div class="branch" id="br1"></div>
+<div class="chain" id="ch1" aria-live="polite"></div>
+<div class="key" style="margin-bottom:0"><b class="k">Perspectives Key</b><p>How does each person feel: you, your friend, the classmate in the photo, and the class group? What could you say to your friend?</p><textarea id="k-persp" rows="3"></textarea></div>
+</div>
+</div>
+</section>
+
+<style>
+#habits{background:color-mix(in srgb,var(--tl2) 9%,var(--bg))}
+.hab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.hab div{background:var(--card);border-radius:16px;padding:16px;border-top:6px solid var(--c)}
+.hab b{font-family:Lexend;font-size:18px;display:block;color:var(--c)}
+.post{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.post .who{font-weight:800;font-size:15px;color:var(--soft)}
+.post .txt{font-size:17px;margin:6px 0 10px}
+.chk{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.chk button{font-size:14px;min-height:40px;padding:6px}
+.chk button.yes{background:#c9efe6;border-color:#1f8a4c;color:#14262a}.chk button.nope{background:#ffd9d2;border-color:#c1121f;color:#14262a}
+.pledge{background:#fff;color:#14262a;border:4px double var(--tl);border-radius:18px;padding:22px;text-align:center}
+.pledge h3{color:#0d5c63}.pledge li{text-align:start}
+</style>
+<section id="habits">
+<div class="wrap">
+<span class="tag">Lesson 3.1 · Using technology ethically</span>
+<h2>Four ethical habits</h2>
+<div class="hab">
+<div style="--c:#0d5c63"><b>1 · Respect privacy</b>Don't pry into others' information. Be careful sharing your own.</div>
+<div style="--c:#d9442f"><b>2 · Be honest</b>Don't create or share fake news. Think before you share.</div>
+<div style="--c:#7a4fd6"><b>3 · Stand up against cyberbullying</b>Don't be mean online. Treat others as you would in person.</div>
+<div style="--c:#1f8a4c"><b>4 · Use technology for good</b>Help others, learn new things, make the world better.</div>
+</div>
+<div class="card" style="margin-top:22px">
+<h3>Scenario cards: which habit applies?</h3>
+<div id="scen"></div><button id="scenChk">Check</button><div class="fb" id="scenFb" aria-live="polite"></div>
+</div>
+
+<h3 style="margin-top:30px">Think before you post</h3>
+<p>Run each draft post through the four questions: <b>Is it true? Is it kind? Is it necessary? Is it private?</b> Then decide.</p>
+<div class="grid" id="posts"></div>
+<div class="fb" id="postFb" aria-live="polite"></div>
+
+<div class="two" style="margin-top:26px">
+<div class="card">
+<h3>Class pledge builder</h3>
+<p>Write one rule for each habit. Use positive language: "We will…"</p>
+<label for="pl0"><b>Respect privacy</b></label><input id="pl0" placeholder="We will ask before posting photos of others">
+<label for="pl1" style="display:block;margin-top:8px"><b>Be honest</b></label><input id="pl1" placeholder="We will check the source before sharing news">
+<label for="pl2" style="display:block;margin-top:8px"><b>Stand up against cyberbullying</b></label><input id="pl2" placeholder="We will support anyone who is targeted online">
+<label for="pl3" style="display:block;margin-top:8px"><b>Use technology for good</b></label><input id="pl3" placeholder="We will use apps to help others learn">
+<label for="pln" style="display:block;margin-top:8px"><b>Signed by</b></label><input id="pln" placeholder="Your names">
+</div>
+<div class="pledge" id="pledge" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+#impact{background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font-size:15px;min-height:40px;padding:6px 14px}
+.tabs button.on{background:var(--tl);color:#fff;border-color:var(--tl)}
+.imp{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.imp div{border-radius:16px;padding:16px;color:#14262a;font-size:17px}
+.meter{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#ff8a78,#e8e3da,#6fd1a6);margin:6px 0}
+input[type=range]{padding:0;border:0;accent-color:var(--tl);min-height:32px}
+</style>
+<section id="impact">
+<div class="wrap">
+<span class="tag">Lesson 3.2 · Impact of technology on society</span>
+<h2>Every technology has two sides</h2>
+<div class="two">
+<div class="player" data-clip="impact"></div>
+<div><h3 style="margin-top:0">Key words: tap to flip</h3><div class="kw" data-kw="k32" style="margin-top:0"></div></div>
+</div>
+<div class="card" style="margin-top:22px">
+<h3>Impact explorer and debate</h3>
+<p>Pick an area. Read both sides, add an example from your own life, then decide: more positive or more negative?</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="imp" id="impBox" aria-live="polite"></div>
+<div class="grid" style="margin-top:14px">
+<div><label for="impEx"><b>My example from real life</b></label><textarea id="impEx" rows="2"></textarea></div>
+<div><label for="impR"><b>Overall impact:</b> <span id="impV">balanced</span></label><div class="meter" aria-hidden="true"></div><input type="range" id="impR" min="-2" max="2" value="0"></div>
+<div><label for="impFix"><b>One way to reduce the negative impact</b></label><textarea id="impFix" rows="2"></textarea></div>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Positive or negative?</h3>
+<p>Sort each effect of technology.</p>
+<div id="sortPN"></div><button id="pnChk">Check</button><div class="fb" id="pnFb" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+#privacy{background:#0b1a1c;color:#fff}
+#privacy .card{background:#14272a;border-color:#28575c;color:#fff}
+.cases{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.phone{width:min(100%,300px);margin:0 auto;aspect-ratio:9/17;background:#111;border-radius:36px;padding:14px;border:3px solid #444;position:relative}
+.ph{background:linear-gradient(#2b6e74,#0d3236);border-radius:24px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+.dlg{background:#fff;color:#14262a;border-radius:18px;padding:16px;width:100%}
+.dlg .ico{width:54px;height:54px;margin:0 auto 8px;border-radius:14px;display:grid;place-items:center;font:700 26px Lexend;color:#fff}
+.dlg p{margin:6px 0 12px;font-weight:700;font-size:16px}
+.dlg .bt{display:flex;gap:8px}.dlg .bt button{flex:1;font-size:15px}
+.prof{background:#fff;color:#14262a;border-radius:16px;padding:16px}
+.prof .hl{cursor:pointer;border-radius:6px;padding:0 3px;border-bottom:2px dashed #aab}
+.prof .hl.found{background:#ffd9d2;border-color:#c1121f}
+</style>
+<section id="privacy">
+<div class="wrap">
+<span class="tag">Lesson 3.2 · Privacy in the real world</span>
+<h2>Your digital footprint follows you</h2>
+<div class="two">
+<div class="player" data-clip="footprint"></div>
+<div class="cases">
+<div class="card"><b>Apps collecting too much</b><br>A game asks for your location even though it doesn't need it.</div>
+<div class="card"><b>Targeted ads</b><br>You search for something and ads for it suddenly appear.</div>
+<div class="card"><b>Data used without permission</b><br>An analytics company used social media data to influence opinions.</div>
+<div class="card"><b>Surveillance cameras</b><br>Cameras with facial recognition can identify people wherever they go.</div>
+</div>
+</div>
+<p style="margin-top:18px">Websites you visit and things you buy create a <b>digital footprint</b>. Companies use it to understand your interests, but if the data falls into the wrong hands, the risks grow.</p>
+<div class="cases" style="margin-top:10px">
+<div class="card"><b>Check app permissions</b><br>Only allow what the app really needs.</div>
+<div class="card"><b>Use privacy settings</b><br>Control who sees your posts.</div>
+<div class="card"><b>Strong passwords and 2FA</b><br>Turn on two-factor authentication.</div>
+<div class="card"><b>Think before sharing</b><br>Avoid posting addresses, phone numbers or school names.</div>
+</div>
+
+<div class="two" style="margin-top:28px">
+<div><h3>App permissions check</h3><p>Each app asks for a permission. Allow or deny? Think: does the app really need it?</p><div class="fb" id="permFb" aria-live="polite" style="color:#ffd166"></div><div class="card" id="permLog" style="margin-top:8px;font-size:15px">Your decisions will appear here.</div></div>
+<div class="phone"><div class="ph" id="ph"></div></div>
+</div>
+
+<div class="card" style="margin-top:28px">
+<h3>Spot the oversharing</h3>
+<p>This sample profile shares too much. Tap the <b>5 details</b> that put the person's privacy at risk.</p>
+<div class="prof" id="prof"></div>
+<div class="fb" id="profFb" aria-live="polite" style="color:#ffd166"></div>
+</div>
+<div class="key" style="background:#14272a"><b class="k" style="color:#7fe0e4">Consequences Key</b><p>A school website has a <b>data breach</b> and students' details are stolen. List the chain of consequences: what happens first, next and later?</p><textarea id="k-breach" rows="3" style="background:#0b1a1c;color:#fff;border-color:#28575c"></textarea></div>
+</div>
+</section>
+
+<style>
+#citizen{background:color-mix(in srgb,var(--cor) 9%,var(--bg))}
+.asp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.asp div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.asp b{display:block;font-family:Lexend;color:var(--cor2)}
+.self .r span{flex:1 1 260px}
+.self input{flex:1 1 160px;width:auto}
+.self output{font:700 20px Lexend;min-width:24px;color:var(--tl2)}
+.mail{background:#fff;color:#14262a;border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.mail .mh{background:#eef2f3;padding:12px 16px;font-size:15px}
+.mail .mb{padding:16px;font-size:16px}
+.flag{cursor:pointer;border-radius:6px;padding:1px 3px;border-bottom:2px dashed #9aa}
+.flag.found{background:#ffd9d2;border-color:#c1121f}
+.mail .btn{display:inline-block;background:#2a6ff0;color:#fff;border-radius:8px;padding:8px 14px;font-weight:800}
+</style>
+<section id="citizen">
+<div class="wrap">
+<span class="tag">Lesson 3.3 · Being a good digital citizen</span>
+<h2>Be an active, responsible and ethical participant</h2>
+<p><b>Digital citizenship</b> is the responsible and ethical use of technology, especially on the Internet. Good digital citizens take part actively; they are not just consumers.</p>
+<div class="two">
+<div class="player" data-clip="citizen"></div>
+<div><h3 style="margin-top:0">Key words: tap to flip</h3><div class="kw" data-kw="k33" style="margin-top:0"></div></div>
+</div>
+<h3 style="margin-top:26px">The ten aspects of digital citizenship</h3>
+<div class="asp" id="asp"></div>
+
+<div class="two" style="margin-top:26px">
+<div class="card self"><h3>Digital citizen self-check</h3><p>Rate yourself from 1 (rarely) to 5 (always).</p><div id="self"></div>
+<label for="goal"><b>Choose one aspect to improve and write a goal</b></label><textarea id="goal" rows="2"></textarea><p class="fb" id="selfFb" style="color:var(--tl2)"></p></div>
+<div><h3>Phishing inspector</h3><p>Phishing emails try to steal personal information. Tap the <b>5 red flags</b> in this sample email.</p>
+<div class="mail" id="mail">
+<div class="mh"><div>From: <span class="flag" data-f="0">security@paypa1-prizes.net</span></div><div>Subject: <span class="flag" data-f="1">URGENT!!! You WON a prize – claim in 1 hour</span></div></div>
+<div class="mb"><p><span class="flag" data-f="2">Dear customer,</span></p><p>Congratulations! You have been chosen to win a new phone. To receive it, <span class="flag" data-f="3">reply with your full name, home address, password and date of birth</span>.</p><p><span class="flag" data-f="4"><span class="btn">CLICK HERE NOW</span> bit.ly/fr33-ph0ne</span></p></div>
+</div>
+<div class="fb" id="mailFb" aria-live="polite"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+#role{background:var(--bg)}
+.rp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-bottom:14px}
+.rp button{text-align:start;min-height:80px}
+.rp button.on{background:var(--tl);color:#fff;border-color:var(--tl)}
+.stagebox{border-radius:18px;padding:20px;background:var(--card);border:2px solid var(--line)}
+.cast{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.cast div{background:color-mix(in srgb,var(--tl2) 12%,var(--card));border-radius:12px;padding:8px 12px;font-size:15px}
+.emp{display:grid;gap:8px;margin-top:12px}
+.emp .row{display:flex;gap:10px;align-items:center;font-size:15px}
+.emp .row span{width:130px;flex:none;font-weight:800}
+.emp .row i{display:block;height:14px;border-radius:99px;transition:width .5s}
+.emp .row .tr{flex:1;background:var(--line);border-radius:99px}
+</style>
+<section id="role">
+<div class="wrap">
+<span class="tag">Lesson 3.3 · Role-playing ethical dilemmas</span>
+<h2>Step into someone else's shoes</h2>
+<p>In role-play you become characters in a story, like actors in a play. You face tough choices, make decisions and then discuss why the characters acted as they did. It builds <b>empathy</b>, helps you <b>make better decisions</b> and makes ethics fun.</p>
+<div class="rp" id="rp"></div>
+<div class="stagebox" id="rpBox" aria-live="polite"></div>
+<div class="key"><b class="k">Reflection Key</b><p>After acting: what was the best choice and why? How did playing a character change how you see the situation?</p><textarea id="k-role" rows="3"></textarea></div>
+<div class="card" style="background:var(--tl);color:#fff;border-color:var(--tl)"><b style="font-family:Lexend;font-size:19px">Fun fact: be an online hero</b><p style="margin:6px 0 0">Being a good digital citizen is like being a hero on the Internet: smart, kind and safe. Think about what you share, be nice to others and don't spread fake news.</p></div>
+</div>
+</section>
+
+<style>
+.kg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.kc{border-radius:18px;padding:18px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.kc h3{margin:0;font-size:20px}.kc .t{font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;align-self:flex-start}
+.crit{background:#d3eeee;color:#0a3c41}.crea{background:#ffe0d9;color:#8a2412}
+.dec{width:100%;border-collapse:collapse;font-size:15px}.dec th,.dec td{border:1px solid var(--line);padding:4px;text-align:center}.dec td:first-child{text-align:start}.dec select{padding:4px;min-height:36px}
+</style>
+<section id="keys" style="background:color-mix(in srgb,var(--tl2) 7%,var(--bg))">
+<div class="wrap">
+<span class="tag">Thinking keys station</span>
+<h2>Unlock your thinking about tech ethics</h2>
+<div class="kg" id="kg"></div>
+<div class="kc" style="margin-top:16px"><span class="t crit">Critical · Decision Key</span><h3>Should our school use facial recognition at the gate?</h3><p>Score each option from 1 to 5 on each criterion. The highest total is your group's decision.</p>
+<div class="scroll"><table class="dec" id="dec"><thead><tr><th>Option</th><th>Safety</th><th>Privacy</th><th>Fair to everyone</th><th>Total</th></tr></thead><tbody></tbody></table></div><div class="fb" id="decFb"></div></div>
+</div>
+</section>
+
+<style>
+#quiz{background:#0a3c41;color:#fff}#quiz .card{background:#0f4a50;border-color:#28575c;color:#fff}
+#quiz select,#quiz textarea{background:#fff;color:#14262a}
+.q{margin-bottom:20px}.qt{font-weight:800;margin-bottom:8px}
+.opts{display:grid;gap:8px}.opts button{text-align:start;background:#fff;color:#14262a;border-color:#fff}
+.opts button.right{background:#5fd68f;border-color:#5fd68f}.opts button.wrong{background:#ff7b84;border-color:#ff7b84}
+.score{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:20px}
+.score div{background:#ffd166;color:#14262a;border-radius:16px;padding:14px}.score b{display:block;font:700 38px Lexend}
+.rub{width:100%;border-collapse:collapse;min-width:640px}.rub th,.rub td{border:1px solid #28575c;padding:8px;text-align:start;color:#fff}
+.rub label{display:flex;gap:6px;cursor:pointer}.rub input{width:auto;margin-top:5px}
+</style>
+<section id="quiz">
+<div class="wrap">
+<span class="tag">Assessment</span>
+<h2>Show what you know</h2>
+<div class="card"><h3>Part A · Match the key word to its meaning</h3><div id="wsA"></div><button id="chkA" style="margin-top:10px;background:#ffd166;color:#14262a;border-color:#ffd166">Check Part A</button><div class="fb" id="fbA"></div></div>
+<div class="card" style="margin-top:18px"><h3>Part B · Multiple choice and scenarios</h3><div id="mcq"></div></div>
+<div class="score" aria-live="polite"><div>Part A<b id="sA">0/10</b></div><div>Part B<b id="sB">0/12</b></div><div>Activities<b id="sX">0/7</b></div><div>Total stars<b id="sT">0</b></div></div>
+<div class="card" style="margin-top:18px"><h3>Part C · Short answers</h3>
+<label for="sa1"><b>1. What is a technology ethical dilemma? Give an example.</b></label><textarea id="sa1" rows="2"></textarea>
+<label for="sa2" style="display:block;margin-top:10px"><b>2. Why are targeted ads a privacy issue?</b></label><textarea id="sa2" rows="2"></textarea>
+<label for="sa3" style="display:block;margin-top:10px"><b>3. What is the digital divide, and how does it affect education?</b></label><textarea id="sa3" rows="2"></textarea>
+<label for="sa4" style="display:block;margin-top:10px"><b>4. Why does role-play help us make ethical decisions?</b></label><textarea id="sa4" rows="2"></textarea>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Teacher: model answers</summary><p>1. A situation where someone must choose between two options involving right and wrong, e.g. facial recognition: convenience vs privacy. 2. They show that companies collect and use our searches and activity, often without us noticing. 3. The gap between people who have access to technology and those who don't; some students cannot use online learning. 4. It builds empathy by showing how others feel and lets us practise choosing what is right.</p></details></div>
+<div class="card" style="margin-top:18px"><h3>Part D · Rubrics Key: assess yourself</h3><div class="scroll"><table class="rub"><thead><tr><th>Skill</th><th>Developing</th><th>Secure</th><th>Excellent</th></tr></thead><tbody id="rub"></tbody></table></div></div>
+<div class="card" style="margin-top:18px"><h3>Part E · Reflection Key: exit ticket</h3>
+<label for="r1"><b>What is one thing I will do differently online after this unit?</b></label><textarea id="r1" rows="2"></textarea>
+<label for="r2" style="display:block;margin-top:10px"><b>Which idea from this unit was hardest, and how can I understand it better?</b></label><textarea id="r2" rows="2"></textarea>
+<p style="margin-top:14px">Next unit: <b>Unit 4, Project Based Learning</b>. Revise the key words before the next lesson.</p></div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={br:0,scen:0,post:0,pn:0,perm:0,prof:0,mail:0,A:0,B:0};
+function upd(){const x=S.br+S.scen+S.post+S.pn+S.perm+S.prof+S.mail;$('sA').textContent=S.A+'/10';$('sB').textContent=S.B+'/12';$('sX').textContent=x+'/7';$('sT').textContent=x+S.A+S.B;$('stars').textContent='Stars: '+(x+S.A+S.B)}
+
+/* ---------- silent clips ---------- */
+const T=(x,y,s,t,c='#fff',a='middle')=>`<text x="${x}" y="${y}" font-family="Lexend" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const person=(x,y,c='#ffd166')=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="-34" r="16" fill="#f2c9a0"/><path d="M-22 20 Q-22 -14 0 -14 Q22 -14 22 20Z" fill="${c}"/></g>`;
+const clips={
+intro:[
+{b:'Unit 3',c:'Technology gives us power…',s:`<rect width="640" height="360" fill="#0d5c63"/><g class="p1"><rect x="260" y="70" width="120" height="210" rx="18" fill="#14262a"/><rect x="270" y="90" width="100" height="160" rx="6" fill="#4fc3c9"/></g><g class="p2"><circle cx="180" cy="120" r="30" fill="#ffd166"/></g><g class="p3"><circle cx="470" cy="200" r="30" fill="#ff6b57"/></g><g class="p4"><circle cx="460" cy="100" r="22" fill="#c9efe6"/></g>`},
+{b:'Choices',c:'…so every choice online matters: right or wrong?',s:`<rect width="640" height="360" fill="#0b1a1c"/><g class="tp"><line x1="170" y1="120" x2="470" y2="120" stroke="#ffd166" stroke-width="8"/><path d="M130 120 L210 120 L190 190 H150Z" fill="#5fd68f"/><path d="M430 120 L510 120 L490 190 H450Z" fill="#ff7b84"/>${T(170,170,18,'right','#0b1a1c')}${T(470,170,18,'wrong','#0b1a1c')}</g><path d="M320 120 V290 M270 290 H370" stroke="#ffd166" stroke-width="8"/>`},
+{b:'Goal',c:'Be smart, kind and safe: a good digital citizen',s:`<rect width="640" height="360" fill="#ffd166"/><g class="pu" ><path d="M320 60 L420 100 V180 Q420 250 320 290 Q220 250 220 180 V100Z" fill="#0d5c63"/><path d="M280 175 L310 205 L365 145" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/></g>`}],
+face:[
+{b:'Scan',c:'Facial recognition scans a face to unlock a phone',s:`<rect width="640" height="360" fill="#c9efe6"/><rect x="250" y="40" width="140" height="270" rx="22" fill="#14262a"/><circle cx="320" cy="150" r="46" fill="#f2c9a0"/><circle cx="304" cy="142" r="5"/><circle cx="336" cy="142" r="5"/><path d="M304 168 Q320 178 336 168" stroke="#000" stroke-width="3" fill="none"/><rect class="sc" x="262" y="90" width="116" height="4" fill="#4fc3c9"/><g class="p3">${T(320,280,20,'Unlocked ✓','#5fd68f')}</g>`},
+{b:'Helpful',c:'It can help find missing people and secure buildings',s:`<rect width="640" height="360" fill="#e7f5f1"/>${[120,220,320,420,520].map((x,i)=>person(x,230,i===2?'#ff6b57':'#9bb'))}<g class="p2"><rect x="290" y="150" width="60" height="96" fill="none" stroke="#1f8a4c" stroke-width="5"/>${T(320,135,18,'Found!','#1f8a4c')}</g>`},
+{b:'Concern',c:'But cameras could track you everywhere without you knowing',s:`<rect width="640" height="360" fill="#1d1416"/>${[[90,60],[540,70],[300,40]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-30" y="-12" width="60" height="26" rx="6" fill="#666"/><circle class="bl" cx="22" cy="0" r="5" fill="#ff4d4d"/></g>`).join('')}<g class="fy">${person(150,260,'#ffd166')}</g><path d="M90 74 L180 220 M540 84 L330 230 M300 54 L250 220" stroke="#ff4d4d" stroke-width="2" stroke-dasharray="6 6"/>`}],
+impact:[
+{b:'Positive',c:'Instant global connection, online learning, telemedicine',s:`<rect width="640" height="360" fill="#c9efe6"/><circle cx="320" cy="170" r="110" fill="#4fc3c9"/><path d="M230 140 Q280 120 300 170 T400 160 M260 230 Q320 200 380 240" stroke="#0d5c63" stroke-width="10" fill="none"/>${[[180,70],[470,80],[160,280],[480,270]].map(([x,y],i)=>`<g class="p${i+1}">${person(x,y+30,'#0d5c63')}</g><line class="p${i+1}" x1="${x}" y1="${y}" x2="320" y2="170" stroke="#ffd166" stroke-width="3"/>`).join('')}`},
+{b:'Negative',c:'Misinformation, e-waste, job displacement, the digital divide',s:`<rect width="640" height="360" fill="#ffd9d2"/><g class="p1"><rect x="80" y="180" width="160" height="90" fill="#777"/><rect x="100" y="150" width="70" height="40" fill="#555"/><rect x="170" y="160" width="60" height="30" fill="#999"/>${T(160,300,18,'e-waste','#14262a')}</g><g class="p2">${person(330,240,'#bbb')}${T(330,300,18,'no access','#14262a')}</g><g class="p3"><rect x="430" y="150" width="140" height="90" rx="10" fill="#fff" stroke="#c1121f" stroke-width="4"/>${T(500,205,26,'FAKE','#c1121f')}</g>`}],
+footprint:[
+{b:'Online',c:'Every search, click and purchase leaves a footprint',s:`<rect width="640" height="360" fill="#f3efe7"/>${Array.from({length:8},(_,i)=>`<g class="ft" style="animation-delay:${i*.4}s" transform="translate(${60+i*70} ${i%2?230:200}) rotate(${i%2?10:-10})"><ellipse cx="0" cy="0" rx="14" ry="24" fill="#0d5c63"/><circle cx="-6" cy="-32" r="5" fill="#0d5c63"/><circle cx="6" cy="-32" r="5" fill="#0d5c63"/></g>`).join('')}${T(320,90,26,'search · like · buy · share','#0d5c63')}`},
+{b:'Collected',c:'Companies collect your footprint to learn your interests',s:`<rect width="640" height="360" fill="#0b1a1c"/><g class="p1"><rect x="420" y="110" width="150" height="150" rx="16" fill="#28575c"/>${T(495,195,20,'DATA')}</g>${['🔍','♥','🛒','📍'].map((t,i)=>`<g class="fy" style="animation-delay:${i*.3}s"><circle cx="${110}" cy="${110+i*40}" r="16" fill="#ffd166"/></g>`).join('')}`},
+{b:'Risk',c:'If the data falls into the wrong hands, the risks increase',s:`<rect width="640" height="360" fill="#2a0f12"/><g class="p1"><rect x="240" y="110" width="160" height="150" rx="16" fill="#28575c"/>${T(320,195,22,'DATA')}</g><g class="p2"><path d="M240 110 L200 70 M400 110 L450 60" stroke="#ff4d4d" stroke-width="6"/></g><g class="p3 bl">${T(320,80,28,'DATA BREACH','#ff4d4d')}</g>`}],
+citizen:[
+{b:'Responsible',c:'Your words and actions online affect others',s:`<rect width="640" height="360" fill="#ffe0d9"/>${person(220,230,'#0d5c63')}<g class="p1"><rect x="270" y="110" width="200" height="60" rx="16" fill="#fff"/>${T(370,148,20,'Great job! 👏','#14262a')}</g><g class="p2">${person(500,230,'#ff6b57')}</g>`},
+{b:'Secure',c:'Strong passwords, no phishing, updated devices',s:`<rect width="640" height="360" fill="#0b1a1c"/><g class="p1"><rect x="250" y="150" width="140" height="110" rx="14" fill="#ffd166"/><path d="M280 150 V115 Q320 70 360 115 V150" stroke="#ffd166" stroke-width="16" fill="none"/></g><g class="p2">${T(320,300,22,'••••••••••  +  2FA','#7fe0e4')}</g>`},
+{b:'Balanced',c:'Balance screen time and keep offline friendships',s:`<rect width="640" height="360" fill="#c9efe6"/><g class="tp"><line x1="170" y1="120" x2="470" y2="120" stroke="#0d5c63" stroke-width="8"/><rect x="140" y="125" width="60" height="90" rx="10" fill="#14262a"/>${person(470,200,'#ff6b57')}</g><path d="M320 120 V290 M270 290 H370" stroke="#0d5c63" stroke-width="8"/>`}]};
+document.querySelectorAll('.player').forEach(p=>{
+ const f=clips[p.dataset.clip],D=4500;let i=0,t=0,run=false,tm;
+ p.innerHTML=`<div class="screen" role="img" aria-label="Silent animated clip">${f.map(x=>`<div class="frame"><svg viewBox="0 0 640 360">${x.s}</svg><div class="badge">${x.b}</div><div class="cap">${x.c}</div></div>`).join('')}</div><div class="ctrl"><button class="pp">Play</button><div class="bar"><i></i></div><small>Silent clip</small><button class="rp">Replay</button></div>`;
+ const fr=p.querySelectorAll('.frame'),bar=p.querySelector('.bar i'),pp=p.querySelector('.pp');
+ const show=n=>fr.forEach((e,j)=>{e.classList.remove('on');if(j===n){void e.offsetWidth;e.classList.add('on')}});
+ function tick(){t+=100;bar.style.width=((i*D+t)/(f.length*D)*100)+'%';if(t>=D){t=0;i++;if(i>=f.length){i=f.length-1;stop();bar.style.width='100%';return}show(i)}}
+ function play(){if(run)return;if(bar.style.width==='100%'){i=0;t=0;show(0)}run=true;pp.textContent='Pause';tm=setInterval(tick,100)}
+ function stop(){run=false;pp.textContent='Play';clearInterval(tm)}
+ pp.onclick=()=>run?stop():play();
+ p.querySelector('.rp').onclick=()=>{stop();i=0;t=0;bar.style.width='0';show(0);play()};
+ show(0);
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!p.dataset.seen){p.dataset.seen=1;play()}}),{threshold:.5}).observe(p);
+});
+
+/* ---------- key words ---------- */
+const KW={k31:[['Ethical dilemma','Choosing between two options that involve right and wrong'],['Online ethics','Moral principles that guide behaviour online'],['Cyberbullying','Using electronic communication to bully or threaten someone'],['Fake news','False or misleading information presented as news'],['Privacy','Keeping personal information safe and respecting others\' information'],['Netiquette','The correct, polite way to communicate online']],
+k32:[['Digital footprint','Information about a person that exists online because of their activity'],['Surveillance','Close monitoring of people, including online activities'],['Data breach','Information stolen from a system without permission'],['Digital divide','The gap between people with and without access to technology'],['Misinformation','False or inaccurate information'],['Privacy settings','Options that control who can see your information']],
+k33:[['Digital citizenship','Responsible and ethical use of technology, especially online'],['Media literacy','Recognising reliable sources and spotting misinformation'],['Phishing','Deceptive emails or websites that try to steal personal information'],['Digital literacy','The ability to find, evaluate, create and share information with technology'],['Empathy','Understanding how others feel'],['Role-play','Acting as characters in a situation to explore choices']]};
+document.querySelectorAll('[data-kw]').forEach(d=>{d.innerHTML=KW[d.dataset.kw].map(k=>`<button class="flip" aria-label="${k[0]}: tap to see meaning"><div class="in"><div class="fa">${k[0]}</div><div class="ba">${k[1]}</div></div></button>`).join('');d.onclick=e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('f')}});
+
+/* ---------- branching dilemma ---------- */
+const br={A:{t:'Option A: share it in the class group',ok:0,c:[['#ffd9d2','The photo spreads to the whole class in seconds.'],['#ffd9d2','The classmate feels embarrassed and hurt; others start making jokes.'],['#ffd9d2','The photo becomes part of their digital footprint. It may never fully disappear.'],['#ffe9b0','This breaks two habits: respect privacy and stand up against cyberbullying.']]},
+B:{t:'Option B: don\'t share it, and tell your friend why',ok:1,c:[['#c9efe6','The photo stops with you. The classmate is protected.'],['#c9efe6','You could say: "That\'s not cool. How would you feel if it was you? Let\'s delete it."'],['#c9efe6','Your friend thinks twice next time. You set a good example.'],['#c9efe6','This is the ethical choice: it respects privacy and stands up against cyberbullying.']]}};
+$('br1').innerHTML=Object.entries(br).map(([k,v])=>`<button data-b="${k}">${v.t}</button>`).join('');
+$('br1').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=br[b.dataset.b];$('ch1').innerHTML=v.c.map(([c,t],i)=>`<div style="background:${c};color:#14262a;animation-delay:${i*.35}s">${i<3?'→ ':''}${t}</div>`).join('');if(v.ok&&!S.br){S.br=1;upd()}};
+
+/* ---------- scenario cards ---------- */
+const habits=['Respect privacy','Be honest','Stand up against cyberbullying','Use technology for good'];
+const scen=[['You find a classmate\'s password written on a paper.',0],['A shocking news post has no source but many shares.',1],['Someone in a group chat is being laughed at.',2],['You can use an app to help a younger student with math.',3],['An app asks for access to all your contacts.',0]];
+$('scen').innerHTML=scen.map((s,i)=>`<div class="r"><span>${i+1}. ${s[0]}</span><label for="sc${i}" class="sr">Habit</label><select id="sc${i}"><option value="">Choose a habit…</option>${habits.map((h,j)=>`<option value="${j}">${h}</option>`).join('')}</select></div>`).join('');
+$('scenChk').onclick=()=>{let ok=0;scen.forEach((s,i)=>{const e=$('sc'+i),g=e.value!==''&&+e.value===s[1];e.style.borderColor=g?'var(--good)':'var(--bad)';ok+=g});const fb=$('scenFb'),all=ok===scen.length;fb.className='fb '+(all?'ok':'no');fb.textContent=all?'All correct! Star earned.':ok+' of 5 correct.';if(all&&!S.scen){S.scen=1;upd()}};
+
+/* ---------- think before you post ---------- */
+const posts=[{w:'Draft 1',t:'BREAKING: School closed tomorrow because of a gas leak!!! Share with everyone!',a:[0,1,0,1],d:0,why:'Not checked: there is no source. Sharing could spread fake news.'},
+{w:'Draft 2',t:'Proud of our team for raising money for the animal shelter today!',a:[1,1,1,1],d:1,why:'True, kind and safe to share. Post it!'},
+{w:'Draft 3',t:'Look how silly Omar looks in this photo 😂',a:[1,0,0,1],d:0,why:'It is unkind and could hurt Omar. Don\'t post.'},
+{w:'Draft 4',t:'Party at my house! 12 Palm Street, call me on 055 123 4567',a:[1,1,0,0],d:0,why:'It shares private information: address and phone number. Don\'t post publicly.'}];
+const Q4=['Is it true?','Is it kind?','Is it necessary?','Is it private-free?'];
+const pState=posts.map(()=>({}));let pDone=new Set();
+$('posts').innerHTML=posts.map((p,i)=>`<div class="post"><div class="who">${p.w} · sample post</div><div class="txt">${p.t}</div><div class="chk">${Q4.map((q,j)=>`<button data-p="${i}" data-q="${j}" aria-pressed="false">${q}</button>`).join('')}</div><div class="r" style="margin-top:10px"><button data-p="${i}" data-d="1" style="flex:1">Post</button><button data-p="${i}" data-d="0" style="flex:1">Don't post</button></div><div class="fb" id="pf${i}"></div></div>`).join('');
+$('posts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.p,p=posts[i];
+ if(b.dataset.q!==undefined){const j=+b.dataset.q,yes=p.a[j];b.classList.add(yes?'yes':'nope');b.textContent=Q4[j].replace('?','')+(yes?': yes':': no');b.setAttribute('aria-pressed','true');return}
+ const ok=+b.dataset.d===p.d,fb=$('pf'+i);fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Good decision. ':'Think again. ')+p.why;if(ok)pDone.add(i);
+ if(pDone.size===4&&!S.post){S.post=1;upd();$('postFb').className='fb ok';$('postFb').textContent='All four decided wisely. Star earned!'}};
+
+/* ---------- pledge ---------- */
+function pledge(){const r=[0,1,2,3].map(i=>$('pl'+i).value||$('pl'+i).placeholder);$('pledge').innerHTML=`<h3>Our class pledge for ethical technology</h3><ol>${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p style="margin-top:14px;font-style:italic">Signed: ${esc($('pln').value||'________________')}</p>`}
+['pl0','pl1','pl2','pl3','pln'].forEach(i=>$(i).addEventListener('input',pledge));pledge();
+
+/* ---------- impact explorer ---------- */
+const areas=[['Communication','Instant global connection and collaboration','Misinformation, cyberbullying, privacy concerns'],['Education','Online learning resources worldwide','Digital divide limits access; quality concerns'],['Work','Remote work and flexibility','Job displacement from automation'],['Healthcare','Telemedicine, health apps, digital records','Data security and unequal access'],['Economy','Growth, innovation and new industries','Economic inequality and widening gaps'],['Privacy and security','Advanced protection for data and transactions','Data breaches, surveillance, misuse of data'],['Social interaction','Social connections and diverse perspectives','Addiction, harassment, fewer face-to-face skills'],['Entertainment','Convenient streaming and digital media','Digital piracy and fake news'],['Environment','Monitoring and sustainable practices','E-waste, energy use, carbon footprint'],['Politics','Engagement and sharing information','Misinformation and manipulation']];
+$('tabs').innerHTML=areas.map((a,i)=>`<button role="tab" data-a="${i}">${a[0]}</button>`).join('');
+function showA(i){$('tabs').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});$('impBox').innerHTML=`<div style="background:#c9efe6"><b>Positive impact on ${areas[i][0].toLowerCase()}</b><br>${areas[i][1]}</div><div style="background:#ffd9d2"><b>Negative impact on ${areas[i][0].toLowerCase()}</b><br>${areas[i][2]}</div>`}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)showA(+b.dataset.a)};showA(0);
+const lab=['mostly negative','a bit negative','balanced','a bit positive','mostly positive'];
+$('impR').addEventListener('input',()=>$('impV').textContent=lab[+$('impR').value+2]);
+const pn=[['Online learning resources worldwide','P'],['E-waste and energy use','N'],['Telemedicine lets doctors see patients remotely','P'],['Job displacement from automation','N'],['Data breaches and surveillance','N'],['Remote work and flexibility','P'],['Digital piracy','N'],['Monitoring the environment for sustainability','P']];
+$('sortPN').innerHTML=pn.map((p,i)=>`<div class="r"><span>${p[0]}</span><label for="pn${i}" class="sr">Positive or negative</label><select id="pn${i}"><option value="">Choose…</option><option value="P">Positive</option><option value="N">Negative</option></select></div>`).join('');
+$('pnChk').onclick=()=>{let ok=0;pn.forEach((p,i)=>{const e=$('pn'+i),g=e.value===p[1];e.style.borderColor=g?'var(--good)':'var(--bad)';ok+=g});const fb=$('pnFb'),all=ok===pn.length;fb.className='fb '+(all?'ok':'no');fb.textContent=all?'Perfect sorting! Star earned.':ok+' of '+pn.length+' correct.';if(all&&!S.pn){S.pn=1;upd()}};
+
+/* ---------- app permissions phone ---------- */
+const perms=[['Flashlight','#f4a261','contacts',0,'A flashlight only needs the light. It has no reason to read your contacts.'],['Maps','#2a9d8f','location',1,'Maps needs your location to give directions. Allowing makes sense (you can choose "only while using").'],['Photo editor','#7a4fd6','camera',1,'A photo editor may need the camera to take pictures to edit. Allowing is reasonable.'],['Quiz game','#e76f51','microphone',0,'A quiz game doesn\'t need to listen to you. Deny it.']];
+let pi=0,pScore=0;const plog=[];
+function phone(){if(pi>=perms.length){$('ph').innerHTML=`<div class="dlg"><p>All done!</p><p>${pScore} of 4 wise decisions.</p><button id="pAgain">Try again</button></div>`;$('pAgain').onclick=()=>{pi=0;pScore=0;plog.length=0;$('permLog').textContent='Your decisions will appear here.';phone()};if(pScore===4&&!S.perm){S.perm=1;upd()}return}
+ const p=perms[pi];$('ph').innerHTML=`<div class="dlg" role="dialog" aria-label="${p[0]} permission request"><div class="ico" style="background:${p[1]}">${p[0][0]}</div><p>Allow <b>${p[0]}</b> to access your <b>${p[2]}</b>?</p><div class="bt"><button data-al="0">Deny</button><button data-al="1" style="background:#0d5c63;color:#fff;border-color:#0d5c63">Allow</button></div></div>`}
+$('ph').onclick=e=>{const b=e.target.closest('[data-al]');if(!b)return;const p=perms[pi],ok=+b.dataset.al===p[3];if(ok)pScore++;plog.push(`<p style="margin:4px 0"><b style="color:${ok?'#5fd68f':'#ff7b84'}">${ok?'✓':'✗'} ${p[0]} → ${p[2]}:</b> ${p[4]}</p>`);$('permLog').innerHTML=plog.join('');$('permFb').textContent=ok?'Wise choice!':'Think again about what the app really needs.';pi++;phone()};
+phone();
+
+/* ---------- oversharing profile ---------- */
+const prof=[['Name: ',''],['Sara',0],[' · Age 13',0],['\nLives at ',''],['24 Palm Street, Al Nakheel',1],['\nSchool: ',''],['Al Noor Middle School, Grade 8B',1],['\nBio: Love drawing and football ⚽',0],['\nLatest post: "Home alone all weekend, parents ',''],['travelling until Sunday!',1],['"\nPhone: ',''],['055 123 4567',1],['\nPassword hint: ',''],['my cat\'s name is Luna',1]];
+$('prof').innerHTML='<p style="margin:0;white-space:pre-wrap;line-height:1.9">'+prof.map(([t,r],i)=>r===''?esc(t):`<span class="hl" tabindex="0" role="button" data-r="${r}">${esc(t)}</span>`).join('')+'</p><p style="font-size:13px;color:#566a6e;margin:8px 0 0">Invented sample profile.</p>';
+let found=0;const profClick=e=>{const s=e.target.closest('.hl');if(!s||s.classList.contains('found')||s.dataset.done)return;s.dataset.done=1;if(s.dataset.r==='1'){s.classList.add('found');found++;$('profFb').textContent=found+' of 5 risky details found.'+(found===5?' Excellent privacy detective! Star earned.':'');if(found===5&&!S.prof){S.prof=1;upd()}}else{s.style.borderBottomColor='#1f8a4c';$('profFb').textContent='That detail is fairly safe. Keep looking!'}};
+$('prof').onclick=profClick;$('prof').onkeydown=e=>{if(e.key==='Enter')profClick(e)};
+
+/* ---------- ten aspects ---------- */
+const asp=[['Responsibility','Your words and actions online affect others'],['Respectful communication','Be positive; avoid cyberbullying'],['Privacy awareness','Use privacy settings and protect your information'],['Media literacy','Spot misinformation and check sources'],['Cybersecurity','Strong passwords; avoid phishing; update devices'],['Positive footprint','Show your skills and good contributions'],['Community engagement','Support others in online communities'],['Lifelong learning','Stay informed about new technology'],['Balance','Manage screen time and keep offline friendships'],['Global awareness','Respect diverse perspectives worldwide']];
+$('asp').innerHTML=asp.map((a,i)=>`<div><b>${i+1} · ${a[0]}</b>${a[1]}</div>`).join('');
+const self=['I think before I post or comment','I check information before I share it','I use strong passwords and privacy settings','I balance screen time with offline activities'];
+$('self').innerHTML=self.map((s,i)=>`<div class="r"><span><label for="sf${i}">${s}</label></span><input type="range" id="sf${i}" min="1" max="5" value="3"><output id="so${i}">3</output></div>`).join('');
+function selfU(){let lo=0;self.forEach((s,i)=>{$('so'+i).textContent=$('sf'+i).value;if(+$('sf'+i).value<+$('sf'+lo).value)lo=i});$('selfFb').textContent='Suggested focus: "'+self[lo]+'"'}
+self.forEach((s,i)=>$('sf'+i).addEventListener('input',selfU));selfU();
+
+/* ---------- phishing ---------- */
+const why=['Fake sender: the address misspells a real company and uses a strange domain.','Urgency and pressure: "URGENT!!!" and a 1-hour deadline push you to act without thinking.','Generic greeting: a real company would use your name.','It asks for personal details and your password. Real companies never ask for passwords by email.','Suspicious link: a shortened link hides where it really goes.'];
+let mf=new Set();
+$('mail').onclick=e=>{const f=e.target.closest('.flag');if(!f)return;const i=+f.dataset.f;f.classList.add('found');mf.add(i);$('mailFb').className='fb ok';$('mailFb').textContent=`Red flag ${mf.size} of 5: ${why[i]}`+(mf.size===5?' All found! Star earned.':'');if(mf.size===5&&!S.mail){S.mail=1;upd()}};
+document.querySelectorAll('#mail .flag').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.onkeydown=e=>{if(e.key==='Enter')f.click()}});
+
+/* ---------- role-play ---------- */
+const rps=[{t:'Fake news in the group chat',cast:['Layla: shared the story','You: in the chat','Yousef: believes it','Teacher'],q:'Layla shares a shocking story with no source. Yousef is panicking. What do you do?',o:[['Forward it to other groups, just in case',[-2,-2,-1],'The fake news spreads further and more people panic.'],['Ignore it',[0,-1,0],'The story keeps spreading. Nobody is helped.'],['Check the source, then kindly tell the group it looks fake',[2,2,2],'Layla learns to check sources; Yousef calms down. This is media literacy in action.']]},
+{t:'"Just for a minute"',cast:['Khalid: wants your password','You','Your parent'],q:'Khalid asks for your account password "just for a minute" to see a game level.',o:[['Give it, he\'s your friend',[-2,-1,-2],'Your account is no longer private. Anything done with it looks like you did it.'],['Say no politely and offer to show him the level yourself',[2,1,2],'You keep your account safe and stay friends. Strong cybersecurity!'],['Give him a fake password',[-1,-1,0],'This is dishonest and may cause an argument. Honesty works better.']]},
+{t:'Left out of the online game',cast:['Mona: new student','You: group leader','Other players'],q:'Mona, a new student, is left out of the class online game group.',o:[['Invite her and help her learn the game',[2,2,1],'Mona feels welcome. This is community engagement and empathy.'],['Do nothing, it\'s not your problem',[-2,-1,0],'Mona feels lonely and excluded.'],['Let others joke about her not knowing the game',[-2,-2,-1],'This becomes cyberbullying. It hurts Mona and the whole group.']]},
+{t:'"You won a prize!"',cast:['You','Your sister','A scammer'],q:'You receive an email saying you won a prize. It asks for your details.',o:[['Reply with your details quickly before it expires',[-2,-2,-2],'This is phishing. Your personal information could be stolen.'],['Delete it, report it as phishing and warn your sister',[2,2,2],'You stay safe and help others stay safe too.'],['Click the link to see if it\'s real',[-1,-1,-1],'Clicking unknown links can install malware or open fake login pages.']]}];
+$('rp').innerHTML=rps.map((r,i)=>`<button data-r="${i}"><b>Scenario ${i+1}</b><br>${r.t}</button>`).join('');
+let rDone=new Set();
+function rpShow(i){$('rp').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));const r=rps[i];
+ $('rpBox').innerHTML=`<h3>${r.t}</h3><div class="cast">${r.cast.map(c=>`<div>Role: ${c}</div>`).join('')}</div><p><b>${r.q}</b></p><div class="branch">${r.o.map((o,j)=>`<button data-o="${j}">${o[0]}</button>`).join('')}</div><div id="rpOut"></div>`;
+ $('rpBox').querySelector('.branch').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=r.o[+b.dataset.o],lab=['Trust','Feelings','Safety'];
+  $('rpOut').innerHTML=`<p class="fb" style="color:${o[1][0]>0?'var(--good)':'var(--bad)'}">${o[2]}</p><div class="emp">${o[1].map((v,k)=>`<div class="row"><span>${lab[k]}</span><div class="tr"><i style="width:${(v+2)*25}%;background:${v>0?'#1f8a4c':v<0?'#d9442f':'#e0b04a'}"></i></div></div>`).join('')}</div>`;if(o[1][0]>1)rDone.add(i)}}
+$('rp').onclick=e=>{const b=e.target.closest('button');if(b)rpShow(+b.dataset.r)};rpShow(0);
+
+/* ---------- thinking keys ---------- */
+const keys=[['crit','Three Why\'s Key','"We should check the source before sharing news." Why? Why? Why?'],['crit','Brick Wall Key','What walls stop people from standing up against cyberbullying? Suggest ideas to break through each wall.'],['crit','Information Key','Before installing a new app, what information do you need? Where can you find it?'],['crea','Reverse Key','How could we make the Internet as UNSAFE as possible? Now flip each answer into a rule for safety.'],['crea','Predictions Key','What will privacy look like in 2050? Will we have more or less of it? Explain.'],['crea','Inventions Key','Invent a tool or app feature that helps young people stay safe or kind online.'],['crea','BAR Key','Redesign a social media app to be more ethical. B: make something Bigger. A: Add a feature. R: Replace a harmful feature.'],['crea','In Common Key','What do a good digital citizen and a good citizen in your city have in common?']];
+$('kg').innerHTML=keys.map((k,i)=>`<div class="kc"><span class="t ${k[0]}">${k[0]==='crit'?'Critical thinking':'Creative thinking'}</span><h3>${k[1]}</h3><p>${k[2]}</p><textarea id="key${i}" rows="3" aria-label="${k[1]} answer"></textarea></div>`).join('');
+const opts=['Use facial recognition','Use student ID cards','Use a guard who knows students'];
+document.querySelector('#dec tbody').innerHTML=opts.map((d,r)=>`<tr><td>${d}</td>${[0,1,2].map(c=>`<td><select id="d${r}${c}" aria-label="${d} score ${c+1}">${[1,2,3,4,5].map(n=>`<option${n===3?' selected':''}>${n}</option>`).join('')}</select></td>`).join('')}<td><b id="dt${r}">9</b></td></tr>`).join('');
+function dec(){let best=-1,bi=0;opts.forEach((d,r)=>{const t=[0,1,2].reduce((s,c)=>s+ +$(`d${r}${c}`).value,0);$('dt'+r).textContent=t;if(t>best){best=t;bi=r}});$('decFb').textContent='Your decision: '+opts[bi]+' ('+best+' points)'}
+$('dec').addEventListener('change',dec);dec();
+
+/* ---------- Part A ---------- */
+const A=[['Ethical dilemma','Choosing between two options that involve right and wrong'],['Netiquette','The correct, polite way to communicate online'],['Fake news','False or misleading information presented as news'],['Digital footprint','Information about a person that exists online because of their activity'],['Surveillance','Close monitoring of people, including online activities'],['Data breach','Information stolen from a system without permission'],['Digital divide','The gap between people with and without access to technology'],['Media literacy','Recognising reliable sources and spotting misinformation'],['Phishing','Deceptive emails or websites that try to steal personal information'],['Empathy','Understanding how others feel']];
+const mix=[5,8,1,9,3,0,7,2,6,4];
+$('wsA').innerHTML=A.map((a,i)=>`<div class="r"><span>${i+1}. ${a[0]}</span><label for="wa${i}" class="sr">Meaning</label><select id="wa${i}" style="flex:0 1 420px"><option value="">Choose the meaning…</option>${mix.map(j=>`<option value="${j}">${A[j][1]}</option>`).join('')}</select></div>`).join('');
+$('chkA').onclick=()=>{let ok=0;A.forEach((a,i)=>{const s=$('wa'+i),g=s.value!==''&&+s.value===i;s.style.borderColor=g?'#5fd68f':'#ff7b84';ok+=g});S.A=ok;upd();$('fbA').style.color=ok===10?'#5fd68f':'#ffd166';$('fbA').textContent=ok+' of 10 correct.'};
+
+/* ---------- Part B ---------- */
+const qs=[['What is a technology ethical dilemma?',['A computer error','A choice between two options that involve right and wrong','A type of virus','A broken device'],1],
+['Which is a privacy RISK of facial recognition?',['It unlocks your phone fast','It could track where you go without you knowing','It helps find missing people','It secures buildings'],1],
+['Which of these is one of the four ethical habits?',['Share everything quickly','Stand up against cyberbullying','Never use technology','Use the same password everywhere'],1],
+['Before sharing a news post, you should first…',['Check the source','Add more emojis','Share it to many groups','Change the headline'],0],
+['What is the digital divide?',['A broken screen','The gap between people with and without access to technology','A type of software','Two people arguing online'],1],
+['Which is an environmental concern of technology?',['Telemedicine','E-waste and energy use','Online learning','Remote work'],1],
+['A flashlight app asks for your contacts. You should…',['Allow, it must need them','Deny: a flashlight doesn\'t need contacts','Delete your contacts','Share your contacts online'],1],
+['Why are targeted ads a privacy issue?',['They are too colourful','They show companies track and use your online activity','They are always fake','They slow down your phone'],1],
+['What is phishing?',['A fishing game','Deceptive emails or websites that try to steal personal information','A way to speed up the Internet','A privacy setting'],1],
+['Which is an aspect of digital citizenship?',['Media literacy','Spreading rumours','Ignoring screen time','Sharing passwords'],0],
+['Your friend asks for your password "just for a minute". The best response is…',['Give it to them','Say no politely and keep it private','Post it in the group','Write it on the board'],1],
+['Why is role-play useful in learning ethics?',['It builds empathy and helps us practise good decisions','It replaces all lessons','It is only for drama class','It avoids tough choices'],0]];
+$('mcq').innerHTML=qs.map((q,i)=>`<div class="q"><div class="qt">${i+1}. ${q[0]}</div><div class="opts" data-q="${i}">${q[1].map((o,j)=>`<button data-o="${j}">${String.fromCharCode(97+j)}. ${o}</button>`).join('')}</div><div class="fb" id="qf${i}"></div></div>`).join('');
+const done=new Set();
+$('mcq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.parentElement.dataset.q;if(done.has(g))return;done.add(g);const c=qs[g][2],ok=+b.dataset.o===c;b.parentElement.children[c].classList.add('right');if(!ok)b.classList.add('wrong');const fb=$('qf'+g);fb.style.color=ok?'#5fd68f':'#ff7b84';fb.textContent=ok?'Correct!':'The right answer is shown in green.';if(ok)S.B++;upd()};
+
+/* ---------- rubric ---------- */
+const rub=[['Ethical dilemmas','I can name a dilemma','I can explain both sides of a dilemma','I can weigh both sides and justify an ethical choice'],['Impact of technology','I can name one impact','I can give positive and negative impacts','I can judge the overall impact and suggest ways to reduce harm'],['Privacy','I know privacy matters','I can explain my digital footprint and app permissions','I protect my privacy and help others do the same'],['Digital citizenship','I know some aspects','I can explain most of the ten aspects','I show the aspects in my own online behaviour']];
+$('rub').innerHTML=rub.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${[1,2,3].map(j=>`<td><label><input type="radio" name="rb${i}" id="rb${i}${j}">${r[j]}</label></td>`).join('')}</tr>`).join('');
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
